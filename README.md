@@ -82,8 +82,10 @@ Demos:
   Card buttons read **View profile** and **Schedule**. View profile opens the provider's profile
   page (Figma Provider Connect 2027, node 85:7933; `demos/quality-badging/profile.js` and
   `profile.css`, shared by Dot and Traditional): the web layout on desktop, the mobile layout on
-  mobile. Providers with the quality tag get a blue inline banner at the top with a star and the
-  Quality copy wording ("Highest quality provider" by default). Back or Escape closes it.
+  mobile. Providers with the quality tag get it at the top, set by **Profile quality** in Configure
+  (`&profileQuality=banner`): **Label** (the default: the cards' quality tag, with its style, icon,
+  copy and info icon, at 16px) or **Banner** (the Figma's blue inline banner with a star and the
+  Quality copy wording). Back or Escape closes it.
   Quality is three menus, shown as styled text rather than a chip:
   **Quality style** (`&quality=q1`: Dark gradient, gold, green, accent purple
   (color/text/accentOne/base, #6A4CDE), or brand blue (color/text/brand/base, #0012E7)), **Quality icon** (`&qualityIcon=medal-star`: star, or the design system's

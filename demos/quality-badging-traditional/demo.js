@@ -122,6 +122,7 @@
   // q3 green with a shield, q4 accent purple (color/text/accentOne/base) with
   // a star, q5 brand blue (color/text/brand/base) with a star.
   var qualityVersion = "q1"; // "Quality style" menu: off | q1 | q2 | q3 | q4 | q5
+  var profileQuality = "label"; // "Profile quality" menu: label (the cards' tag) | banner (Figma inline banner)
   var qualityCopy = "c1"; // "Quality copy" menu: c1 | c2 | c3
 
   function qualityCopyText() {
@@ -321,7 +322,8 @@
   // The tag, only at its spot (one call per spot in the card markup): the
   // Quality style's icon and color with the Quality copy.
   function qualityText(p, spot) {
-    if (!p.preferred || qualityVersion === "off" || qualitySpot() !== spot) return "";
+    // spot "profile": the profile page's label, wherever the cards put theirs.
+    if (!p.preferred || qualityVersion === "off" || (spot !== "profile" && qualitySpot() !== spot)) return "";
     var at = " is-at-" + spot;
     var icon;
     var info;
@@ -450,6 +452,7 @@
     saveMobile = ctx.switches.saveMobile || "corner";
     qualityVersion = ctx.switches.quality || "q5";
     qualityCopy = ctx.switches.qualityCopy || "c3";
+    profileQuality = ctx.switches.profileQuality || "label";
     qualityIcon = ctx.switches.qualityIcon || "star";
     qualityPlace = ctx.switches.qualityPlace || "above-avatar";
     qualityPlaceMobile = ctx.switches.qualityPlaceMobile || "above-avatar";
@@ -1042,7 +1045,7 @@
   function openProfile(name, trigger) {
     var p = TOP_MATCHES.concat(OTHER_MATCHES, OUT_OF_NETWORK).filter(function (q) { return q.name === name; })[0];
     if (!p) return;
-    QBProfile.open(p, { quality: p.preferred && qualityVersion !== "off" ? qualityCopyText() : "", nav: primaryNav() }, trigger);
+    QBProfile.open(p, { quality: p.preferred && qualityVersion !== "off" ? qualityCopyText() : "", qualityLabel: profileQuality === "label" ? qualityText(p, "profile") : "", nav: primaryNav() }, trigger);
   }
 
   // Modal on desktop, slide-up sheet on mobile, over the frame's page area.
@@ -1617,6 +1620,20 @@
           { id: "name-line", label: "Next to the name", description: "On the name line, right after the name." },
           { id: "chips", label: "In the chip row", description: "First in the row with the copay and network chips, still as text." },
           { id: "below-address", label: "Under the address", description: "With the clinic and distance, right above the buttons." },
+        ],
+      },
+      {
+        // Profile quality: how the profile page shows the quality tag. Label
+        // is the cards' tag (style, icon, copy and info icon), larger; Banner
+        // is the Figma's blue inline banner.
+        key: "profileQuality",
+        label: "Profile quality",
+        section: "versions",
+        menu: true,
+        showIf: { key: "search", id: "providers" },
+        options: [
+          { id: "label", label: "Label (like the cards)" },
+          { id: "banner", label: "Banner" },
         ],
       },
       {

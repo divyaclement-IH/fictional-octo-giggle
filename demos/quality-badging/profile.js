@@ -3,8 +3,8 @@
    "View profile" on a card opens it over the frame's page area; Back closes it.
    Desktop frames get the web layout (a 660px column); mobile frames, and
    frames narrower than 600px, get the mobile layout (white sections on grey).
-   A provider with the quality tag gets the "Highest quality provider" banner
-   at the top, worded by the Quality copy menu. */
+   A provider with the quality tag gets it at the top: the cards' label
+   (Profile quality: Label) or the Figma's inline banner (Banner). */
 (function () {
   "use strict";
 
@@ -73,7 +73,9 @@
     var network = chip("check-circle.svg", "In network");
     return (
       '<section class="pp-section pp-header">' +
-      (opts.quality ? qualityBanner(opts.quality) : "") +
+      (opts.qualityLabel
+        ? '<div class="pp-quality-label">' + opts.qualityLabel + "</div>"
+        : opts.quality ? qualityBanner(opts.quality) : "") +
       '<div class="pp-identity">' + avatar(p) +
       '<div class="pp-identity-text"><h1 class="pp-name">' + esc(p.name) + "</h1>" +
       '<p class="pp-specialties">' + esc(p.specialties.replace(/ · /g, ", ")) + "</p>" +
@@ -205,7 +207,8 @@
     trigger = null;
   }
 
-  // opts: { quality: banner text, or "" for none; nav: web primary nav HTML }
+  // opts: { quality: banner text, or "" for none; qualityLabel: the cards'
+  // quality tag HTML, shown instead of the banner; nav: web primary nav HTML }
   function open(p, opts, from) {
     close();
     var content = document.querySelector(".frame-content");

@@ -169,6 +169,32 @@
 
 /* ---------- Header ---------- */
 
+/* Profile quality: Label. The cards' quality tag (its style, icon, copy and
+   info icon), a step up in size: Body 1 Bold, 18px icon, 16px info icon. */
+.provider-profile .pp-quality-label .quality-text {
+  display: block;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.provider-profile .pp-quality-label .quality-text > svg {
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+  margin-right: 6px;
+}
+
+.provider-profile .pp-quality-label .quality-info {
+  height: 16px;
+  margin-top: 4px;
+  margin-left: 6px;
+}
+
+.provider-profile .pp-quality-label .quality-info svg {
+  width: 16px;
+  height: 16px;
+}
+
 /* Highest quality provider: Inline Banner, Compact */
 .provider-profile .pp-quality {
   display: flex;
