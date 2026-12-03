@@ -263,7 +263,7 @@
   height: 64px;
 }
 
-/* Photo ring: the cards' ring around the photo, 3px here, in the quality
+/* Photo ring: the cards' ring around the photo, 3px on web (2px on mobile), in the quality
    style's color (or the Dark gradient). */
 .provider-profile .pp-avatar.is-ringed {
   position: relative;
@@ -273,13 +273,17 @@
   content: "";
   position: absolute;
   inset: 0;
-  padding: 3px; /* 3px on the profile's larger photo; the cards use 2px */
+  padding: 3px; /* 3px on the web profile's larger photo; mobile and the cards use 2px */
   border-radius: 50%;
   background: var(--ring);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
   pointer-events: none;
+}
+
+.provider-profile.is-mobile .pp-avatar.is-ringed::after {
+  padding: 2px;
 }
 
 .provider-profile .pp-avatar img {

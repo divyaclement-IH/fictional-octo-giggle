@@ -86,7 +86,7 @@ Demos:
   (`&profileQuality=banner`): **Label** (the default: the cards' quality tag, with its style, icon,
   copy and info icon; 16px text and star on web, 14px on mobile) or **Banner** (the Figma's blue inline banner with a star and the
   Quality copy wording). With **Photo ring** on, the profile photo gets the same ring as the
-  cards, at 3px (2px on cards). Back or Escape closes it.
+  cards, at 3px on web (2px on mobile, like the cards). Back or Escape closes it.
   Quality is three menus, shown as styled text rather than a chip:
   **Quality style** (`&quality=q1`: Dark gradient, gold, green, accent purple
   (color/text/accentOne/base, #6A4CDE), or brand blue (color/text/brand/base, #0012E7)), **Quality icon** (`&qualityIcon=medal-star`: star, or the design system's
