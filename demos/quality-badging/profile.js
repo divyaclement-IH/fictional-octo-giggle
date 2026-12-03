@@ -50,10 +50,13 @@
       .slice(0, 2);
   }
 
-  function avatar(p) {
+  // ring: the Photo ring color (the quality style's), or "" for none.
+  function avatar(p, ring) {
+    var cls = "pp-avatar" + (ring ? " is-ringed" : "");
+    var style = ring ? ' style="--ring: ' + ring + '"' : "";
     return p.photo
-      ? '<span class="pp-avatar"><img src="' + PS + 'avatar.png" alt=""></span>'
-      : '<span class="pp-avatar is-initials" aria-hidden="true">' + initials(p.name) + "</span>";
+      ? '<span class="' + cls + '"' + style + '><img src="' + PS + 'avatar.png" alt=""></span>'
+      : '<span class="' + cls + ' is-initials"' + style + ' aria-hidden="true">' + initials(p.name) + "</span>";
   }
 
   function chip(icon, label) {
@@ -76,7 +79,7 @@
       (opts.qualityLabel
         ? '<div class="pp-quality-label">' + opts.qualityLabel + "</div>"
         : opts.quality ? qualityBanner(opts.quality) : "") +
-      '<div class="pp-identity">' + avatar(p) +
+      '<div class="pp-identity">' + avatar(p, opts.ring) +
       '<div class="pp-identity-text"><h1 class="pp-name">' + esc(p.name) + "</h1>" +
       '<p class="pp-specialties">' + esc(p.specialties.replace(/ · /g, ", ")) + "</p>" +
       (mobile ? "" : '<div class="pp-chips">' + network + "</div>") +
@@ -208,7 +211,8 @@
   }
 
   // opts: { quality: banner text, or "" for none; qualityLabel: the cards'
-  // quality tag HTML, shown instead of the banner; nav: web primary nav HTML }
+  // quality tag HTML, shown instead of the banner; ring: the Photo ring color,
+  // as on the cards; nav: web primary nav HTML }
   function open(p, opts, from) {
     close();
     var content = document.querySelector(".frame-content");

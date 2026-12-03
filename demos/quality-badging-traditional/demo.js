@@ -1045,7 +1045,7 @@
   function openProfile(name, trigger) {
     var p = TOP_MATCHES.concat(OTHER_MATCHES, OUT_OF_NETWORK).filter(function (q) { return q.name === name; })[0];
     if (!p) return;
-    QBProfile.open(p, { quality: p.preferred && qualityVersion !== "off" ? qualityCopyText() : "", qualityLabel: profileQuality === "label" ? qualityText(p, "profile") : "", nav: primaryNav() }, trigger);
+    QBProfile.open(p, { quality: p.preferred && qualityVersion !== "off" ? qualityCopyText() : "", qualityLabel: profileQuality === "label" ? qualityText(p, "profile") : "", ring: photoRingAttrs(p) ? QUALITY_RING[qualityVersion] : "", nav: primaryNav() }, trigger);
   }
 
   // Modal on desktop, slide-up sheet on mobile, over the frame's page area.

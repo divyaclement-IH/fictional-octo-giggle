@@ -263,6 +263,25 @@
   height: 64px;
 }
 
+/* Photo ring: the cards' 2px ring around the photo, in the quality style's
+   color (or the Dark gradient). */
+.provider-profile .pp-avatar.is-ringed {
+  position: relative;
+}
+
+.provider-profile .pp-avatar.is-ringed::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 2px;
+  border-radius: 50%;
+  background: var(--ring);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
 .provider-profile .pp-avatar img {
   width: 100%;
   height: 100%;

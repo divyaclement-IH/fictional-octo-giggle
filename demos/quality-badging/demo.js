@@ -1487,7 +1487,7 @@
     if (profile) {
       var p = PROVIDERS.filter(function (q) { return q.name === profile.getAttribute("data-profile"); })[0];
       // The profile page (profile.js): web layout on desktop, mobile on mobile.
-      if (p) QBProfile.open(p, { quality: p.preferred && qualityVersion !== "off" ? qualityCopyText() : "", qualityLabel: profileQuality === "label" ? qualityText(p, "profile") : "" }, profile);
+      if (p) QBProfile.open(p, { quality: p.preferred && qualityVersion !== "off" ? qualityCopyText() : "", qualityLabel: profileQuality === "label" ? qualityText(p, "profile") : "", ring: photoRingAttrs(p) ? QUALITY_RING[qualityVersion] : "" }, profile);
       return;
     }
     if (e.target.closest("[data-learn-close]")) closeLearnMore();
