@@ -263,8 +263,8 @@
   height: 64px;
 }
 
-/* Photo ring: the cards' 2px ring around the photo, in the quality style's
-   color (or the Dark gradient). */
+/* Photo ring: the cards' ring around the photo, 3px here, in the quality
+   style's color (or the Dark gradient). */
 .provider-profile .pp-avatar.is-ringed {
   position: relative;
 }
@@ -273,7 +273,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  padding: 2px;
+  padding: 3px; /* 3px on the profile's larger photo; the cards use 2px */
   border-radius: 50%;
   background: var(--ring);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
