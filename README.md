@@ -84,7 +84,7 @@ Demos:
   `profile.css`, shared by Dot and Traditional): the web layout on desktop, the mobile layout on
   mobile. Providers with the quality tag get it at the top, set by **Profile quality** in Configure
   (`&profileQuality=banner`): **Label** (the default: the cards' quality tag, with its style, icon,
-  copy and info icon, at 14px) or **Banner** (the Figma's blue inline banner with a star and the
+  copy and info icon; 16px text and star on web, 14px on mobile) or **Banner** (the Figma's blue inline banner with a star and the
   Quality copy wording). Back or Escape closes it.
   Quality is three menus, shown as styled text rather than a chip:
   **Quality style** (`&quality=q1`: Dark gradient, gold, green, accent purple

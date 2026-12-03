@@ -193,6 +193,22 @@
   height: 14px;
 }
 
+/* Web: Body 1 Bold with a 16px star; the 14px info icon stays, centered. */
+.provider-profile.is-web .pp-quality-label .quality-text {
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.provider-profile.is-web .pp-quality-label .quality-text > svg {
+  width: 16px;
+  height: 16px;
+  margin-top: 4px;
+}
+
+.provider-profile.is-web .pp-quality-label .quality-info {
+  margin-top: 5px;
+}
+
 /* Highest quality provider: Inline Banner, Compact */
 .provider-profile .pp-quality {
   display: flex;
