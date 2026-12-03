@@ -170,7 +170,7 @@
 /* ---------- Header ---------- */
 
 /* Profile quality: Label. The cards' quality tag (its style, icon, copy and
-   info icon), a step up in size: Body 2 Bold, 16px icon, 14px info icon. */
+   info icon), a step up in size: Body 2 Bold, 14px icon, 14px info icon. */
 .provider-profile .pp-quality-label .quality-text {
   display: block;
   font-size: 14px;
@@ -178,9 +178,9 @@
 }
 
 .provider-profile .pp-quality-label .quality-text > svg {
-  width: 16px;
-  height: 16px;
-  margin-top: 2px;
+  width: 14px;
+  height: 14px;
+  margin-top: 3px; /* centered on the 20px line */
 }
 
 .provider-profile .pp-quality-label .quality-info {
