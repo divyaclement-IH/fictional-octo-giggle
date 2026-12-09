@@ -2,7 +2,7 @@
 title: "PCP Clinical Quality Visualization: Research & Testing Plan (v3)"
 ---
 
-**Date:** 2026-12-08 · **Status:** Draft v3.1, awaiting approval · **Replaces:** v3 · Removed patient ratings and reviews from stimuli; distance is the only trade-off for position 4. Removed availability (next available slot) from stimuli; card CTAs are "Profile" and "Schedule" (equal widths). Phase 1 cards label quality "Quality of care" (Phase 2 and the rest of this plan keep "clinical quality"). Cards now match the care search card: In-network chip, bookmark icon, and a generic clinic name with the distance to its right.
+**Date:** 2026-12-08 · **Status:** Draft v3.1, awaiting approval · **Replaces:** v3 · Removed patient ratings and reviews from stimuli; distance is the only trade-off for position 4. Removed availability (next available slot) from stimuli; card CTAs are "Profile" and "Schedule" (equal widths). Phase 1 cards label quality "Quality of care" (Phase 2 and the rest of this plan keep "clinical quality"). Cards now match the care search card: In-network chip, bookmark icon, and a generic clinic name with the distance to its right. Quality graphics use the green peer-comparison style; the icon array uses 10 person figures instead of circles.
 
 ## How to read this plan
 
@@ -122,7 +122,7 @@ Match Engine 2.0: 47 clinical quality measures in four families: (1) Prevention,
 | Arm | Format (all use the band words Below average / Average / Above average) | n |
 |---|---|---|
 | V2a | Bell curve of local PCPs, with band labels | ~60 |
-| V2b | Icon array: 10 circles, N filled, with band label. No "Better than N in 10" sentence (it can contradict the band word) | ~60 |
+| V2b | Icon array: 10 person figures, N filled, with band label. No "Better than N in 10" sentence (it can contradict the band word) | ~60 |
 | V2c | Bar split into three labeled bands, with a marker | ~60 |
 
 All three formats carry the band words because Phase 2 uses them; Phase 1 tests exactly what Phase 2 will show.
@@ -133,10 +133,10 @@ All three formats carry the band words because Phase 2 uses them; Phase 1 tests 
 2. **Five-second recall** (first, so it measures a true first glance): card shown briefly, then "What did you learn about this doctor's quality?"
 3. The assigned format on the same 5-card list used in Phase 2.
 4. Comprehension for position 2 (94th percentile; correct: "better") and position 3 (48th; correct: "about the same"): "Is this doctor better than most doctors like them, about the same, or not as good?" + "How sure are you?" (1–5).
-5. Misreading check (open text): V2a "What does the shaded area mean?"; V2b "What do the filled circles stand for?"; V2c "What does it mean that the marker is in this band?"
+5. Misreading check (open text): V2a "What does the shaded area mean?"; V2b "What do the filled-in figures stand for?"; V2c "What does it mean that the marker is in this band?"
 6. Side-by-side of all three for the same provider: "Which is easiest to understand?" and "Why?"
 
-**Icon array edge cases:** a 62nd-percentile doctor shows 6 filled circles and "Average"; a 48th-percentile doctor shows 5. Scores stay as they are, because real doctors sit near band edges and this tension will exist in production. Code "5 or 6 of 10 read as above average" as a named misreading, so we can see how much of V2b's misreading comes from it.
+**Icon array edge cases:** a 62nd-percentile doctor shows 6 filled figures and "Average"; a 48th-percentile doctor shows 5. Scores stay as they are, because real doctors sit near band edges and this tension will exist in production. Code "5 or 6 of 10 read as above average" as a named misreading, so we can see how much of V2b's misreading comes from it.
 
 **Decision rule** *(v3.2)*: highest accuracy on the **position 3 ("about the same")** doctor and lowest misreading rate wins; position 2 is a sanity check. Ties go to the lowest confident-and-wrong rate (wrong answer with certainty 4–5), then to the format that fits the 335px card best; preference only breaks a remaining tie. Full flow, data-quality rules, and pilot: `2026-12-08-phase1-maze-study-script_v4.md`.
 

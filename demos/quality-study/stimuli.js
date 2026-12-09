@@ -10,7 +10,6 @@
 
   var A = "../provider-search/assets/";
   var W = 303; // graphic width: 335px card minus 16px padding each side
-  var BRAND = "#0012E7";
 
   function heading(p) {
     return '<p class="quality-heading">Quality of care: <b>' + D.bandFor(p.percentile) + "</b></p>";
@@ -21,55 +20,78 @@
   }
 
   // Labels sit centered under each band region; x values are in px of W.
-  function bandLabels(centers) {
+  // Labels sit centered under each band region; x values are in px of W.
+  // active: the doctor's band word, shown in bold green (V2c only).
+  function bandLabels(centers, active) {
     var words = ["Below average", "Average", "Above average"];
     return '<div class="band-labels">' + words.map(function (w, i) {
-      return '<span class="band-label" style="left:' + centers[i].toFixed(1) + 'px">' + w + "</span>";
+      return '<span class="band-label' + (w === active ? " is-active" : "") + '" style="left:' + centers[i].toFixed(1) + 'px">' + w + "</span>";
     }).join("") + "</div>";
   }
 
-  // V2a: normal curve over z −2.5…2.5, area left of the doctor shaded.
-  var Z_MIN = -2.5, Z_MAX = 2.5, CURVE_H = 44, BASE_Y = 46;
+  // Visual style follows the peer-comparison alternatives (green palette,
+  // hollow markers, soft fills). Colors are CSS variables in stimuli.css.
+
+  // V2a: normal curve over z −2.5…2.5; gradient fill up to the doctor,
+  // dashed line at the peer average (z = 0).
+  var Z_MIN = -2.5, Z_MAX = 2.5, BELL_H = 58, TOP = 8, BASE_Y = 54;
   function xOfZ(z) { return ((z - Z_MIN) / (Z_MAX - Z_MIN)) * W; }
-  function yOfZ(z) { return BASE_Y - CURVE_H * Math.exp(-(z * z) / 2); }
+  function yOfZ(z) { return BASE_Y - (BASE_Y - TOP) * Math.exp(-(z * z) / 2); }
+  function pt(z) { return xOfZ(z).toFixed(1) + " " + yOfZ(z).toFixed(1); }
   function bellCurve(p) {
-    var z = D.bellZ(p.percentile), pts = [], shade = [], i, zi;
+    var z = D.bellZ(p.percentile), line = [], area = [], i, zi, id = "bellfill-" + p.pos;
     for (i = 0; i <= 60; i++) {
       zi = Z_MIN + ((Z_MAX - Z_MIN) * i) / 60;
-      pts.push(xOfZ(zi).toFixed(1) + "," + yOfZ(zi).toFixed(1));
-      if (zi <= z) shade.push(xOfZ(zi).toFixed(1) + "," + yOfZ(zi).toFixed(1));
+      line.push(pt(zi));
+      if (zi <= z) area.push(pt(zi));
     }
-    shade.push(xOfZ(z).toFixed(1) + "," + yOfZ(z).toFixed(1));
-    var mx = xOfZ(z).toFixed(1), my = yOfZ(z).toFixed(1);
+    area.push(pt(z));
+    var mx = xOfZ(z).toFixed(1), my = yOfZ(z).toFixed(1), x0 = xOfZ(0).toFixed(1);
     var lo = xOfZ(D.BAND_EDGES_Z.low), hi = xOfZ(D.BAND_EDGES_Z.high);
+    var tick = function (x) {
+      return '<line class="band-edge" x1="' + x.toFixed(1) + '" y1="' + (BASE_Y - 6) + '" x2="' + x.toFixed(1) + '" y2="' + (BASE_Y + 3) + '" stroke="var(--muted)"/>';
+    };
     var svg =
-      '<svg class="bell" width="' + W + '" height="48" viewBox="0 0 ' + W + ' 48" aria-hidden="true">' +
-      '<polygon points="0,' + BASE_Y + " " + shade.join(" ") + " " + mx + "," + BASE_Y + '" fill="' + BRAND + '" fill-opacity="0.25"/>' +
-      '<polyline points="' + pts.join(" ") + '" fill="none" stroke="#6b6b6b" stroke-width="1.5"/>' +
-      '<line x1="0" y1="' + BASE_Y + '" x2="' + W + '" y2="' + BASE_Y + '" stroke="#c6c6c6"/>' +
-      '<line class="band-edge" x1="' + lo.toFixed(1) + '" y1="' + (BASE_Y - 8) + '" x2="' + lo.toFixed(1) + '" y2="' + (BASE_Y + 2) + '" stroke="#8a8a8a"/>' +
-      '<line class="band-edge" x1="' + hi.toFixed(1) + '" y1="' + (BASE_Y - 8) + '" x2="' + hi.toFixed(1) + '" y2="' + (BASE_Y + 2) + '" stroke="#8a8a8a"/>' +
-      '<line x1="' + mx + '" y1="' + my + '" x2="' + mx + '" y2="' + BASE_Y + '" stroke="' + BRAND + '" stroke-width="2"/>' +
-      '<circle cx="' + mx + '" cy="' + my + '" r="4" fill="' + BRAND + '"/>' +
+      '<svg class="bell" width="' + W + '" height="' + BELL_H + '" viewBox="0 0 ' + W + " " + BELL_H + '" aria-hidden="true">' +
+      '<defs><linearGradient id="' + id + '" x1="0" x2="1" y1="0" y2="0">' +
+      '<stop offset="0" stop-color="var(--green-faint)"/><stop offset="1" stop-color="var(--green-mid)"/></linearGradient></defs>' +
+      '<path d="M0 ' + BASE_Y + " L" + area.join(" L") + " L" + mx + " " + BASE_Y + ' Z" fill="url(#' + id + ')" opacity="0.85"/>' +
+      '<path d="M' + line.join(" L") + '" fill="none" stroke="var(--green)" stroke-width="2"/>' +
+      '<line x1="' + x0 + '" x2="' + x0 + '" y1="' + yOfZ(0).toFixed(1) + '" y2="' + BASE_Y + '" stroke="var(--muted)" stroke-dasharray="3 3"/>' +
+      '<line x1="0" x2="' + W + '" y1="' + BASE_Y + '" y2="' + BASE_Y + '" stroke="var(--line)"/>' +
+      tick(lo) + tick(hi) +
+      '<line x1="' + mx + '" x2="' + mx + '" y1="' + my + '" y2="' + (BASE_Y + 2) + '" stroke="var(--green)" stroke-width="2"/>' +
+      '<circle cx="' + mx + '" cy="' + my + '" r="6" fill="var(--card)" stroke="var(--green)" stroke-width="2.5"/>' +
       "</svg>";
     return graphic(p, svg + bandLabels([lo / 2, (lo + hi) / 2, (hi + W) / 2]));
   }
 
-  // V2b: 10 circles, N filled. No sentence (it can contradict the band word).
+  // V2b: 10 person figures, N filled. No sentence (it can contradict the band word).
+  function person(x, filled) {
+    return '<g class="' + (filled ? "person is-filled" : "person") + '" transform="translate(' + x.toFixed(1) + ',0) scale(1.1)">' +
+      '<circle cx="10" cy="6" r="5" fill="var(' + (filled ? "--green" : "--green-soft") + ')"/>' +
+      '<path d="M1 28 Q1 14 10 14 Q19 14 19 28 Z" fill="var(' + (filled ? "--green" : "--green-soft") + ')"/></g>';
+  }
   function iconArray(p) {
-    var n = D.filledCircles(p.percentile), out = "", i;
-    for (i = 0; i < 10; i++) out += '<span class="' + (i < n ? "circle is-filled" : "circle") + '"></span>';
-    return graphic(p, '<div class="icon-array">' + out + "</div>");
+    var n = D.filledCircles(p.percentile), out = "", i, step = W / 10;
+    for (i = 0; i < 10; i++) out += person(i * step + (step - 22) / 2, i < n);
+    return graphic(p, '<svg class="icon-array" width="' + W + '" height="32" viewBox="0 0 ' + W + ' 32" aria-hidden="true">' + out + "</svg>");
   }
 
-  // V2c: three equal bands on a percentile scale, marker at p%.
+  // V2c: three bands on a percentile scale (cutoffs 33 and 66), the doctor's
+  // band in a stronger green, hollow marker at p%.
   function labeledBands(p) {
-    var seg = W / 3, mx = (p.percentile / 100) * W;
-    var bar =
-      '<div class="bands">' +
-      '<span class="band"></span><span class="band"></span><span class="band"></span>' +
-      '<span class="band-marker" style="left:' + mx.toFixed(1) + 'px"></span></div>';
-    return graphic(p, bar + bandLabels([seg / 2, seg * 1.5, seg * 2.5]));
+    var band = D.bandFor(p.percentile), X = function (v) { return (v / 100) * W; };
+    var edges = [0, 33, 66, 100], words = ["Below average", "Average", "Above average"], segs = "", centers = [], i;
+    for (i = 0; i < 3; i++) {
+      var on = words[i] === band;
+      segs += '<rect class="band' + (on ? " is-active" : "") + '" x="' + (X(edges[i]) + 1).toFixed(1) + '" y="5" width="' + (X(edges[i + 1]) - X(edges[i]) - 2).toFixed(1) +
+        '" height="10" rx="3" fill="var(' + (on ? "--green-soft" : "--green-faint") + ')"/>';
+      centers.push((X(edges[i]) + X(edges[i + 1])) / 2);
+    }
+    var svg = '<svg class="bands" width="' + W + '" height="20" viewBox="0 0 ' + W + ' 20" aria-hidden="true">' + segs +
+      '<circle cx="' + X(p.percentile).toFixed(1) + '" cy="10" r="8" fill="var(--card)" stroke="var(--green)" stroke-width="2.5"/></svg>';
+    return graphic(p, svg + bandLabels(centers, band));
   }
 
   var FORMATS = { v2a: bellCurve, v2b: iconArray, v2c: labeledBands };

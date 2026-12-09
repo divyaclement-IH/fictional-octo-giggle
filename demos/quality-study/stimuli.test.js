@@ -20,10 +20,11 @@ test("v2a and v2c label all three bands", () => {
   });
 });
 
-test("v2b fills the right number of circles", () => {
+test("v2b fills the right number of person figures", () => {
   const html = S.renderQuality("v2b", D.PROVIDERS[2]);
-  assert.equal(count(html, 'class="circle is-filled"'), 5);
-  assert.equal(count(html, 'class="circle"'), 5);
+  assert.equal(count(html, 'class="person is-filled"'), 5);
+  assert.equal(count(html, 'class="person"'), 5);
+  assert.ok(!html.includes('class="circle'));
 });
 
 test("no leaks", () => {
@@ -102,4 +103,27 @@ test("card order: header, chip, quality, divider, clinic, buttons", () => {
   const order = ['class="card-header"', 'class="chip chip-network"', 'class="quality ', 'class="card-divider"', 'class="clinic"', 'class="card-actions"'].map(at);
   order.forEach((i) => assert.ok(i >= 0));
   assert.deepEqual([...order].sort((a, b) => a - b), order);
+});
+
+test("graphics use the green peer-comparison palette, not brand blue", () => {
+  FORMATS.forEach((f) => D.PROVIDERS.forEach((p) => {
+    const html = S.renderQuality(f, p);
+    assert.ok(!/#0012e7/i.test(html), f + " pos " + p.pos + " still brand blue");
+    assert.ok(html.includes("var(--green)"), f + " pos " + p.pos + " not green");
+  }));
+});
+
+test("v2c highlights only the doctor's band", () => {
+  D.PROVIDERS.forEach((p) => {
+    const html = S.renderQuality("v2c", p);
+    assert.equal(count(html, "is-active"), 2, "pos " + p.pos + ": one band and one label");
+    assert.match(html, new RegExp('class="band-label is-active"[^>]*>' + D.bandFor(p.percentile) + "<"));
+  });
+});
+
+test("v2a gradient ids are unique per card", () => {
+  const html = S.renderScreen({ format: "v2a", view: "list" });
+  const ids = [...html.matchAll(/<linearGradient id="([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(ids.length, 5);
+  assert.equal(new Set(ids).size, 5);
 });

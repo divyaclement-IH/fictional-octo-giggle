@@ -78,6 +78,8 @@ Provider values (my call: initials avatars instead of photos, so faces can't swa
 > **Update (2026-12-08):** Removed availability (`nextSlot`) from stimuli. Card CTAs are "Profile" and "Schedule" (equal widths); no divider above them. The heading is `Quality of care: <b>{band}</b>` (and the aria-label to match) instead of `Clinical quality`, for Phase 1 only. The wording rule and Task 2 test text below show the original plan.
 >
 > **Update (2026-12-08):** Cards now match the care search card: In-network chip, bookmark icon, and a generic clinic name with the distance to its right. Card order: header (initials, name, specialty, bookmark) → chip → quality → divider → clinic name + distance → buttons. Clinics: Lakeside, Hillcrest, Maple Street, Riverside, Parkview (each "… Primary Care").
+>
+> **Update (2026-12-08):** Quality graphics use the green peer-comparison style; the icon array uses 10 person figures instead of circles. Colors from `peer-comparison-alternatives.html`: green #157a58, mid #4fa483, soft #d6ede3, faint #eef7f3, muted #66726d, line #dfe5e2. V2a: green curve, gradient fill up to the doctor, dashed line at the peer average, hollow green marker. V2b: filled figures green, empty figures soft green (faint was nearly invisible on white). V2c: faint bands, the doctor's band soft green with its label bold green, hollow marker. Replaces the brand-blue rule in Global Constraints.
 
 | pos | name | specialty | distance | rating | reviews | nextSlot | percentile | z |
 |---|---|---|---|---|---|---|---|---|

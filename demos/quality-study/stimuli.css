@@ -2,13 +2,20 @@
    demos/quality-badging-traditional/demo.css. Lower bands use the same
    neutral colors as higher ones: no alarm colors. */
 :root {
-  --brand: #0012e7;
   --text-strongest: #000;
   --text-strong: #4a4a4a;
   --border-weakest: #e1e1e1;
   --border-weak: #c6c6c6;
   --surface-weak: #f2f2f2;
   --surface-brand-strongest: #001048;
+  /* Quality graphics: palette from the peer-comparison alternatives. */
+  --card: #ffffff;
+  --muted: #66726d;
+  --line: #dfe5e2;
+  --green: #157a58;
+  --green-mid: #4fa483;
+  --green-soft: #d6ede3;
+  --green-faint: #eef7f3;
 }
 
 * { box-sizing: border-box; margin: 0; }
@@ -94,24 +101,11 @@ body {
 .band-label {
   position: absolute; top: 0;
   transform: translateX(-50%);
-  font-size: 11px; line-height: 16px; font-weight: 500;
-  color: var(--text-strong);
+  font-size: 11px; line-height: 16px; font-weight: 400;
+  color: var(--muted);
   white-space: nowrap;
 }
+.band-label.is-active { color: var(--green); font-weight: 650; }
 
-/* V2a: bell curve. */
-.bell { display: block; }
-
-/* V2b: icon array. */
-.icon-array { display: flex; gap: 6px; }
-.circle { width: 16px; height: 16px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--border-weak); }
-.circle.is-filled { background: var(--brand); box-shadow: none; }
-
-/* V2c: labeled bands. */
-.bands { position: relative; display: flex; gap: 2px; height: 12px; margin-top: 10px; }
-.band { flex: 1; border-radius: 2px; background: var(--surface-weak); box-shadow: inset 0 0 0 1px var(--border-weakest); }
-.band-marker { position: absolute; top: -8px; bottom: -2px; width: 2px; margin-left: -1px; background: var(--brand); }
-.band-marker::before {
-  content: ""; position: absolute; top: -2px; left: -5px;
-  border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 8px solid var(--brand);
-}
+.bell, .icon-array, .bands { display: block; overflow: visible; }
+.bands { margin-top: 2px; }

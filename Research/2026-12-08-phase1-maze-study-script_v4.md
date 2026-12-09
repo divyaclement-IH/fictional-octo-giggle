@@ -1,5 +1,7 @@
 # Phase 1 Maze Study Script: Format Comprehension (v4)
 
+> **Update (2026-12-08):** Quality graphics use the green peer-comparison style; the icon array uses 10 person figures instead of circles. The V2b misreading question now asks about "filled-in figures."
+
 Date: 2026-12-08 · Status: Draft for review · Plan: `2026-12-08-pcp-quality-visualization-research-plan.md` (v3.1), "Phase 1: Format comprehension study"
 
 This is the exact content for the Maze draft: every block in order, with its type, copy, options, and image. Nothing is created in Maze until you approve this.
@@ -31,13 +33,13 @@ This is the exact content for the Maze draft: every block in order, with its typ
 
 **Doctors referenced** (the same in all formats; the image files are generated from the same data file, `demos/quality-study/stimuli-data.js`, so the names, images and script can't drift apart):
 
-| Pos | Doctor | Percentile | Band | V2b circles | Used in |
+| Pos | Doctor | Percentile | Band | V2b filled figures | Used in |
 |---|---|---|---|---|---|
 | 1 | Dr. Sarah Patel | 62 | Average | 6 | Five-second test, misreading check |
 | 2 | Dr. Maya Chen | 94 | Above average | 9 | Comprehension (sanity check), side-by-side |
 | 3 | Dr. James Ortiz | 48 | Average | 5 | Comprehension (**main comparison**) |
 
-**Circle rule:** filled circles = percentile ÷ 10, rounded to the nearest whole number (48 → 5, 62 → 6, 91 → 9, 94 → 9, 30 → 3).
+**Figure rule:** filled figures = percentile ÷ 10, rounded to the nearest whole number (48 → 5, 62 → 6, 91 → 9, 94 → 9, 30 → 3).
 
 ## Screener
 
@@ -98,7 +100,7 @@ This comes before any question that calls the graphic a comparison, so answers a
 - **Image:** `<format>/card-1.png` (Dr. Sarah Patel)
 - **Question, by format:**
   - V2a: What does the shaded area mean?
-  - V2b: What do the filled circles stand for?
+  - V2b: What do the filled-in figures stand for?
   - V2c: What does it mean that the marker is in this band?
 
 #### Block 6 · Comprehension: Dr. Maya Chen (position 2)
@@ -180,7 +182,7 @@ Pilot participants are excluded from analysis and from Phase 2. If the pilot lea
 - [ ] All three formats show "Quality of care: <band>" with the band words Below average / Average / Above average.
 - [ ] V2b has no "Better than N in 10" sentence anywhere.
 - [ ] V2a shades the area *left* of the marker (the share of doctors this one is better than), matching the coding guide's "correct" code.
-- [ ] Circle counts follow the circle rule (Patel 6, Chen 9, Ortiz 5).
+- [ ] Filled figures follow the figure rule (Patel 6, Chen 9, Ortiz 5), and the empty figures are clearly visible.
 - [ ] No photo ring, no (i) icon, no quality tag, nothing about cost on any card.
 - [ ] Every image in Maze is the file named in this script; the variant images match their format.
 - [ ] `export.py` printed `OK 18 files` after the last change to the stimuli.
@@ -213,8 +215,8 @@ Pilot participants are excluded from analysis and from Phase 2. If the pilot lea
 | Correct | all | Reads the graphic as this doctor's quality of care compared with other local doctors |
 | Correct: shaded = doctors this one is better than | V2a | The share of doctors with lower scores. This is the intended reading. |
 | Misreading: shaded = this doctor's score or "how good" | V2a | Reads the area as an amount, not a comparison |
-| Misreading: 6 of 10 read as above average | V2b | Dr. Patel's 6 circles read as better than most (open text). Also measured in Block 7: a V2b participant who answers **Better** for Dr. Ortiz (5 circles, Average). |
-| Misreading: circles = star rating or reviews | V2b | Confuses quality with patient ratings |
+| Misreading: 6 of 10 read as above average | V2b | Dr. Patel's 6 filled figures read as better than most (open text). Also measured in Block 7: a V2b participant who answers **Better** for Dr. Ortiz (5 filled figures, Average). |
+| Misreading: figures = star rating, reviews, or number of patients | V2b | Confuses quality with patient ratings |
 | Misreading: band = a score range | V2c | Reads the bands as score ranges (e.g. "scored 30–60") rather than a comparison with other doctors |
 | Misreading: band = rank among the 5 listed | all | Thinks the comparison is with the doctors on screen |
 | Misreading: quality of care = service or bedside manner | all | Reads "quality of care" as how the doctor treats patients (friendliness, wait times, communication) rather than health results. Checks whether the Phase 1 wording is read too broadly. |
