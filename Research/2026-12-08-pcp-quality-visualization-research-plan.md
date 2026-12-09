@@ -2,7 +2,7 @@
 title: "PCP Clinical Quality Visualization: Research & Testing Plan (v3)"
 ---
 
-**Date:** 2026-12-08 · **Status:** Draft v3.1, awaiting approval · **Replaces:** v3 · Removed patient ratings and reviews from stimuli; distance is the only trade-off for position 4. Removed availability (next available slot) from stimuli; card CTAs are "Profile" and "Schedule" (equal widths). Phase 1 cards label quality "Quality of care" (Phase 2 and the rest of this plan keep "clinical quality").
+**Date:** 2026-12-08 · **Status:** Draft v3.1, awaiting approval · **Replaces:** v3 · Removed patient ratings and reviews from stimuli; distance is the only trade-off for position 4. Removed availability (next available slot) from stimuli; card CTAs are "Profile" and "Schedule" (equal widths). Phase 1 cards label quality "Quality of care" (Phase 2 and the rest of this plan keep "clinical quality"). Cards now match the care search card: In-network chip, bookmark icon, and a generic clinic name with the distance to its right.
 
 ## How to read this plan
 
@@ -163,7 +163,7 @@ The four-category breakdown is not a main-task arm (it's headed for the profile)
 
 ### The results list (same in every variant)
 
-- Mobile layout, 5 fictional PCPs: name, photo or initials, specialty, distance, "Profile" and "Schedule" buttons (equal widths).
+- Mobile layout, 5 fictional PCPs: name, photo or initials, specialty, bookmark icon, "In-network" chip, quality display, generic clinic name ("<Place> Primary Care") with distance to its right, "Profile" and "Schedule" buttons (equal widths).
 - High-quality PCPs at positions 2 and 4 (never 1). Position 4 (Dr. Priya Raman) has one trade-off, distance: 6.9 mi, while the others are 1.2–2.4 mi.
 - Order and all non-quality attributes identical across variants. Static screens; traditional search's vertical list; no extras (no ring, no (i) icon, no explainer).
 

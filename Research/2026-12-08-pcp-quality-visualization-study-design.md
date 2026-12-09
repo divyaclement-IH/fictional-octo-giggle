@@ -2,7 +2,7 @@
 
 Date: 2026-12-08
 Status: Draft, awaiting approval
-Change log: Removed patient ratings and reviews from stimuli; distance is the only trade-off for position 4. Removed availability (next available slot) from stimuli; card CTAs are "Profile" and "Schedule" (equal widths). Phase 1 cards label quality "Quality of care" (Phase 2 and the rest of this plan keep "clinical quality").
+Change log: Removed patient ratings and reviews from stimuli; distance is the only trade-off for position 4. Removed availability (next available slot) from stimuli; card CTAs are "Profile" and "Schedule" (equal widths). Phase 1 cards label quality "Quality of care" (Phase 2 and the rest of this plan keep "clinical quality"). Cards now match the care search card: In-network chip, bookmark icon, and a generic clinic name with the distance to its right.
 
 ## Intent and why
 
@@ -100,8 +100,10 @@ The same wording, "clinical quality", is used wherever a variant names it.
 
 ### The results list (same in every variant)
 
-- Mobile layout, one results list of 5 fictional PCPs: name, photo or initials, specialty, distance,
-  and two equal-width buttons: "Profile" and "Schedule" (for Ferry booking).
+- Mobile layout, one results list of 5 fictional PCPs. Each card shows: name, photo or initials,
+  specialty, a bookmark icon, an "In-network" chip, the quality display, a generic clinic name
+  ("<Place> Primary Care") with the distance to its right, and two equal-width buttons:
+  "Profile" and "Schedule" (for Ferry booking).
 - 2 of the 5 are high quality. Neither is in position 1. Proposed: positions 2 and 4.
 - One of the two high-quality PCPs (position 4, Dr. Priya Raman) has a trade-off: distance.
   She is 6.9 mi away; the others are 1.2–2.4 mi. So choosing her is a real decision.

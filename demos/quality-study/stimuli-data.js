@@ -8,11 +8,11 @@
   "use strict";
 
   var PROVIDERS = [
-    { pos: 1, name: "Dr. Sarah Patel, MD", initials: "SP", specialty: "Family Medicine", distance: "1.2 mi", percentile: 62, highQuality: false },
-    { pos: 2, name: "Dr. Maya Chen, MD", initials: "MC", specialty: "Family Medicine", distance: "2.1 mi", percentile: 94, highQuality: true },
-    { pos: 3, name: "Dr. James Ortiz, MD", initials: "JO", specialty: "Internal Medicine", distance: "1.8 mi", percentile: 48, highQuality: false },
-    { pos: 4, name: "Dr. Priya Raman, DO", initials: "PR", specialty: "Internal Medicine", distance: "6.9 mi", percentile: 91, highQuality: true },
-    { pos: 5, name: "Dr. Kevin Brooks, MD", initials: "KB", specialty: "Family Medicine", distance: "2.4 mi", percentile: 30, highQuality: false },
+    { pos: 1, name: "Dr. Sarah Patel, MD", initials: "SP", specialty: "Family Medicine", distance: "1.2 mi", clinic: "Lakeside Primary Care", percentile: 62, highQuality: false },
+    { pos: 2, name: "Dr. Maya Chen, MD", initials: "MC", specialty: "Family Medicine", distance: "2.1 mi", clinic: "Hillcrest Primary Care", percentile: 94, highQuality: true },
+    { pos: 3, name: "Dr. James Ortiz, MD", initials: "JO", specialty: "Internal Medicine", distance: "1.8 mi", clinic: "Maple Street Primary Care", percentile: 48, highQuality: false },
+    { pos: 4, name: "Dr. Priya Raman, DO", initials: "PR", specialty: "Internal Medicine", distance: "6.9 mi", clinic: "Riverside Primary Care", percentile: 91, highQuality: true },
+    { pos: 5, name: "Dr. Kevin Brooks, MD", initials: "KB", specialty: "Family Medicine", distance: "2.4 mi", clinic: "Parkview Primary Care", percentile: 30, highQuality: false },
   ];
 
   // z-scores for the study's fixed percentiles (standard normal).

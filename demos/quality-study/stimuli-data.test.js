@@ -33,3 +33,9 @@ test("bellZ", () => {
   assert.throws(() => D.bellZ(50));
   assert.deepEqual(D.BAND_EDGES_Z, { low: -0.44, high: 0.412 });
 });
+
+test("every provider has a distinct, generic clinic name", () => {
+  const names = D.PROVIDERS.map((p) => p.clinic);
+  assert.equal(new Set(names).size, 5);
+  names.forEach((n) => assert.match(n, / Primary Care$/));
+});

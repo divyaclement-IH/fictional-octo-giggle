@@ -53,8 +53,21 @@ body {
 .card-name { font-size: 16px; line-height: 24px; font-weight: 700; }
 .card-specialty { font-size: 14px; line-height: 20px; font-weight: 500; color: var(--text-strong); }
 
-.card-meta { display: flex; gap: 4px; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--text-strong); }
-.card-distance { color: var(--text-strongest); }
+/* Header bookmark, In-network chip, and clinic row follow the care search
+   card (demos/quality-badging-traditional/demo.css). */
+.card-title { flex: 1; }
+.bookmark { flex: none; align-self: flex-start; margin-top: 4px; }
+.chips { display: flex; gap: 4px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 4px;
+  min-height: 24px; padding: 4px 8px; border-radius: 8px;
+  font-size: 12px; line-height: 16px; font-weight: 500; white-space: nowrap;
+}
+.chip-network { background: #edf9ed; color: #004f00; }
+.card-divider { width: 100%; height: 0; margin: 0; border: 0; border-top: 1px solid var(--border-weakest); }
+.clinic { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; line-height: 20px; }
+.clinic-name { flex: 1; font-weight: 700; }
+.clinic-distance { font-weight: 700; color: #2f7d1f; white-space: nowrap; }
 
 .card-actions { display: flex; gap: 8px; }
 /* Two equal-width buttons. */
@@ -66,13 +79,13 @@ body {
   border-radius: 24px;
   font: inherit;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
 }
-.card-btn.is-outline { background: #fff; color: var(--surface-brand-strongest); box-shadow: inset 0 0 0 1px var(--surface-brand-strongest); }
+.card-btn.is-outline { background: #fff; color: #002380; box-shadow: inset 0 0 0 1.5px #002380; }
 .card-btn.is-solid { background: var(--surface-brand-strongest); color: #fff; }
 
 /* Quality block, shared by all three formats. */
-.quality { display: flex; flex-direction: column; gap: 8px; padding: 12px 0 4px; border-top: 1px solid var(--border-weakest); }
+.quality { display: flex; flex-direction: column; gap: 8px; padding: 0; }
 .quality-heading { font-size: 14px; line-height: 20px; font-weight: 500; }
 .quality-heading b { font-weight: 700; }
 .quality-graphic { width: 303px; }

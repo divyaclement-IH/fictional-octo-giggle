@@ -85,9 +85,12 @@
       '<span class="avatar"><img src="' + A + 'avatar-initials-bg.svg" width="48" height="48" alt="">' +
       '<span class="avatar-initials" aria-hidden="true">' + p.initials + "</span></span>" +
       '<div class="card-title"><p class="card-name">' + p.name + "</p>" +
-      '<p class="card-specialty">' + p.specialty + "</p></div></div>" +
-      '<p class="card-meta"><span class="card-distance">' + p.distance + "</span></p>" +
+      '<p class="card-specialty">' + p.specialty + "</p></div>" +
+      '<img class="bookmark" src="' + A + 'bookmark.svg" width="24" height="24" alt=""></div>' +
+      '<div class="chips"><span class="chip chip-network"><img src="' + A + 'check-circle.svg" width="12" height="12" alt="">In-network</span></div>' +
       renderQuality(format, p) +
+      '<hr class="card-divider">' +
+      '<div class="clinic"><p class="clinic-name">' + p.clinic + '</p><p class="clinic-distance">' + p.distance + "</p></div>" +
       '<div class="card-actions">' +
       '<button class="card-btn is-outline" type="button">Profile</button>' +
       '<button class="card-btn is-solid" type="button">Schedule</button>' +
