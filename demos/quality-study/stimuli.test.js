@@ -9,7 +9,7 @@ const count = (s, needle) => s.split(needle).length - 1;
 
 test("every format shows the band word", () => {
   FORMATS.forEach((f) => D.PROVIDERS.forEach((p) => {
-    assert.ok(S.renderQuality(f, p).includes("Clinical quality: <b>" + D.bandFor(p.percentile) + "</b>"), f + " pos " + p.pos);
+    assert.ok(S.renderQuality(f, p).includes("Quality of care: <b>" + D.bandFor(p.percentile) + "</b>"), f + " pos " + p.pos);
   }));
 });
 
@@ -53,4 +53,33 @@ test("card view shows one card", () => {
   assert.equal(count(html, "data-pos="), 1);
   assert.ok(html.includes('data-pos="4"'));
   assert.ok(!html.includes("screen-header"));
+});
+
+test("no availability on any card", () => {
+  FORMATS.forEach((f) => D.PROVIDERS.forEach((p) => {
+    const html = S.renderCard(f, p);
+    ["Next available", "available", "card-slot", "AM", "PM"].forEach((bad) =>
+      assert.ok(!html.includes(bad), f + " pos " + p.pos + " shows " + bad));
+  }));
+  D.PROVIDERS.forEach((p) => assert.ok(!("nextSlot" in p), "pos " + p.pos + " still has nextSlot"));
+});
+
+test("cards have Profile and Schedule, nothing else", () => {
+  FORMATS.forEach((f) => D.PROVIDERS.forEach((p) => {
+    const labels = [...S.renderCard(f, p).matchAll(/<button[^>]*>([^<]*)<\/button>/g)].map((m) => m[1]);
+    assert.deepEqual(labels, ["Profile", "Schedule"], f + " pos " + p.pos);
+  }));
+});
+
+test("no card says clinical quality", () => {
+  FORMATS.forEach((f) => D.PROVIDERS.forEach((p) => {
+    assert.ok(!/clinical quality/i.test(S.renderCard(f, p)), f + " pos " + p.pos);
+  }));
+});
+
+test("both buttons share one class so they get equal widths", () => {
+  const html = S.renderCard("v2a", D.PROVIDERS[0]);
+  const classes = [...html.matchAll(/<button class="([^"]*)"/g)].map((m) => m[1].split(" "));
+  assert.equal(classes.length, 2);
+  classes.forEach((c) => assert.ok(c.includes("card-btn"), c.join(" ")));
 });

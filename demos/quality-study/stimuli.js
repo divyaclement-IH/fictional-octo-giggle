@@ -13,11 +13,11 @@
   var BRAND = "#0012E7";
 
   function heading(p) {
-    return '<p class="quality-heading">Clinical quality: <b>' + D.bandFor(p.percentile) + "</b></p>";
+    return '<p class="quality-heading">Quality of care: <b>' + D.bandFor(p.percentile) + "</b></p>";
   }
 
   function graphic(p, inner) {
-    return '<div class="quality-graphic" role="img" aria-label="Clinical quality: ' + D.bandFor(p.percentile) + '">' + inner + "</div>";
+    return '<div class="quality-graphic" role="img" aria-label="Quality of care: ' + D.bandFor(p.percentile) + '">' + inner + "</div>";
   }
 
   // Labels sit centered under each band region; x values are in px of W.
@@ -88,8 +88,10 @@
       '<p class="card-specialty">' + p.specialty + "</p></div></div>" +
       '<p class="card-meta"><span class="card-distance">' + p.distance + "</span></p>" +
       renderQuality(format, p) +
-      '<p class="card-slot">Next available: <b>' + p.nextSlot + "</b></p>" +
-      '<button class="btn-book" type="button">Book</button>' +
+      '<div class="card-actions">' +
+      '<button class="card-btn is-outline" type="button">Profile</button>' +
+      '<button class="card-btn is-solid" type="button">Schedule</button>' +
+      "</div>" +
       "</article>"
     );
   }

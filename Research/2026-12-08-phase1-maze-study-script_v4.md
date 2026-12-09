@@ -177,7 +177,7 @@ Pilot participants are excluded from analysis and from Phase 2. If the pilot lea
 
 ## QA checklist (before the pilot)
 
-- [ ] All three formats show "Clinical quality: <band>" with the band words Below average / Average / Above average.
+- [ ] All three formats show "Quality of care: <band>" with the band words Below average / Average / Above average.
 - [ ] V2b has no "Better than N in 10" sentence anywhere.
 - [ ] V2a shades the area *left* of the marker (the share of doctors this one is better than), matching the coding guide's "correct" code.
 - [ ] Circle counts follow the circle rule (Patel 6, Chen 9, Ortiz 5).
@@ -210,13 +210,14 @@ Pilot participants are excluded from analysis and from Phase 2. If the pilot lea
 
 | Code | Applies to | Meaning |
 |---|---|---|
-| Correct | all | Reads the graphic as this doctor's clinical quality compared with other local doctors |
+| Correct | all | Reads the graphic as this doctor's quality of care compared with other local doctors |
 | Correct: shaded = doctors this one is better than | V2a | The share of doctors with lower scores. This is the intended reading. |
 | Misreading: shaded = this doctor's score or "how good" | V2a | Reads the area as an amount, not a comparison |
 | Misreading: 6 of 10 read as above average | V2b | Dr. Patel's 6 circles read as better than most (open text). Also measured in Block 7: a V2b participant who answers **Better** for Dr. Ortiz (5 circles, Average). |
 | Misreading: circles = star rating or reviews | V2b | Confuses quality with patient ratings |
 | Misreading: band = a score range | V2c | Reads the bands as score ranges (e.g. "scored 30–60") rather than a comparison with other doctors |
 | Misreading: band = rank among the 5 listed | all | Thinks the comparison is with the doctors on screen |
+| Misreading: quality of care = service or bedside manner | all | Reads "quality of care" as how the doctor treats patients (friendliness, wait times, communication) rather than health results. Checks whether the Phase 1 wording is read too broadly. |
 | Misreading: "Average" read as negative | all | Reads Average as bad or as a warning ("not good enough", "mediocre, avoid"). Worth knowing before Phase 2's tier tags. |
 | Misreading: about cost or price | all | Reads quality as cost (an anti-goal; flag it) |
 | Misreading: from patient reviews | all | Thinks the rating comes from reviews |
@@ -225,7 +226,7 @@ Pilot participants are excluded from analysis and from Phase 2. If the pilot lea
 **Five-second test codes:**
 - mentions a quality level (correct level = Average / incorrect level)
 - mentions a comparison with other doctors
-- mentions only non-quality details (name, distance, next available slot)
+- mentions only non-quality details (name, specialty, distance)
 - nothing recalled
 
 ## Appendix: Decision rule and gate
