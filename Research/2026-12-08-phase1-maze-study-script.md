@@ -12,7 +12,7 @@ This is the exact content for the Maze drafts: every block in order, with its ty
 | Studies | **Three, one per format** (my call): "PCP Quality · Phase 1 · V2a Bell curve", "… V2b Icon array", "… V2c Labeled bands". The copy is identical; only the images differ. If Maze supports a variant split within one study, I'll use that instead and tell you before drafting. |
 | Participants | ~60 completes per study (180 total), Maze panel |
 | Device | Mobile and desktop both allowed. Images are mobile screens. |
-| Exclusion | Each participant can take only one of the three studies. Phase 1 participants are excluded from Phase 2. |
+| Exclusion | Each participant can take only one of the three studies (how to enforce this in Maze is settled when drafting). Phase 1 participants are excluded from Phase 2. |
 | Images | `Research/stimuli/phase1/<format>/`: `list.png` and `card-1.png` … `card-5.png` |
 
 **Doctors referenced** (the same in all formats): position 2 is **Dr. Maya Chen** (94th percentile, Above average). Position 3 is **Dr. James Ortiz** (48th percentile, Average).
@@ -37,7 +37,11 @@ Quotas (my call): a soft mix across the S1 age bands, with no band over 40%. Gen
 
 ### Block 2 · Framing (Context screen)
 
-> Imagine this: your employer gives you Included Health, a service that helps you find and book care. You've just moved and need a new primary care provider. On the next screens you'll see Included Health's results for primary care providers near you.
+> Your employer gives you Included Health, a service that helps you find and book care. You've just moved and need a new primary care provider.
+>
+> First, you'll see one of the doctors for a few seconds.
+
+The first two sentences are the plan's Phase 2 scenario, word for word. Its last sentence opens Block 4, where the list appears.
 
 ### Block 3 · Five-second test
 
@@ -48,7 +52,7 @@ Quotas (my call): a soft mix across the S1 age bands, with no band over 40%. Gen
 ### Block 4 · The results list (Context screen with image)
 
 - **Image:** `<format>/list.png`
-- **Copy:** Here are Included Health's results for primary care providers near you. Take a look, then continue.
+- **Copy:** Here are Included Health's results for PCPs near you. Take a look, then continue.
 
 ### Block 5 · Comprehension: Dr. Maya Chen (position 2)
 
@@ -95,7 +99,7 @@ Quotas (my call): a soft mix across the S1 age bands, with no band over 40%. Gen
 | Correct | all | Reads the graphic as this doctor's clinical quality compared with other local doctors |
 | Correct: shaded = doctors this one is better than | V2a | The share of doctors with lower scores. This is the intended reading. |
 | Misreading: shaded = this doctor's score or "how good" | V2a | Reads the area as an amount, not a comparison |
-| Misreading: 5 or 6 of 10 read as above average | V2b | E.g. Dr. Ortiz's 5 circles read as better than most |
+| Misreading: 5 or 6 of 10 read as above average | V2b | Measured in Block 6, not from open text: a V2b participant who answers **Better** for Dr. James Ortiz in Block 6 (5 of 10 circles, Average). Compare the rate with V2a and V2c to see how much of V2b's misreading comes from it. |
 | Misreading: circles = star rating or reviews | V2b | Confuses quality with patient ratings |
 | Misreading: band = rank among the 5 listed | all | Thinks the comparison is with the doctors on screen |
 | Misreading: about cost or price | all | Reads quality as cost (an anti-goal; flag it) |

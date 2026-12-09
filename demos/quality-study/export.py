@@ -2,7 +2,8 @@
 
 Run from anywhere:
     uv run --with playwright==1.65.3 python -I demos/quality-study/export.py
-    ... export.py --check-only   (runs the checks on existing files)
+    ... export.py --check-only   (file checks only: exist, 750px wide, fresh)
+    ... export.py --block-fonts  (diagnostic: must FAIL the font check)
 
 Writes list.png and card-1.png ... card-5.png per format (18 files, 750px
 wide at 2x), then checks them. Exits non-zero if any check fails.
@@ -22,6 +23,10 @@ OUT = os.path.join(ROOT, "Research", "stimuli", "phase1")
 FORMATS = ["v2a", "v2b", "v2c"]
 VIEWS = [("list", "view=list")] + [("card-%d" % n, "view=card&pos=%d" % n) for n in range(1, 6)]
 PORT = 8765
+# document.fonts.check() is true even with no Figtree face at all, so look for
+# a loaded Figtree face instead.
+FONT_LOADED_JS = """() => [...document.fonts].some(f =>
+    f.family.replace(/["']/g, '') === 'Figtree' && f.status === 'loaded')"""
 
 
 def out_path(fmt, name):
@@ -56,19 +61,22 @@ def export(page_checks):
         with sync_playwright() as p:
             browser = p.chromium.launch(executable_path=browser_path())
             page = browser.new_page(viewport={"width": 375, "height": 812}, device_scale_factor=2)
+            if "--block-fonts" in sys.argv:  # diagnostic: proves the font check catches a missing font
+                page.route("**/fonts.css", lambda route: route.abort())
             for fmt in FORMATS:
                 os.makedirs(os.path.join(OUT, fmt), exist_ok=True)
                 for name, query in VIEWS:
                     url = "http://127.0.0.1:%d/demos/quality-study/?format=%s&%s" % (PORT, fmt, query)
                     page.goto(url)
                     page.wait_for_selector('body[data-ready="1"]')
-                    page_checks.append(("%s/%s font" % (fmt, name), page.evaluate("document.fonts.check('16px Figtree')")))
+                    page_checks.append(("%s/%s font" % (fmt, name), page.evaluate(FONT_LOADED_JS)))
                     if fmt == "v2a":
                         gaps = page.evaluate("""() => [...document.querySelectorAll('.band-labels')].map(row => {
                             const r = [...row.children].map(el => el.getBoundingClientRect());
                             return r[0].right + 4 <= r[1].left && r[1].right + 4 <= r[2].left; })""")
                         page_checks.append(("%s/%s labels clear" % (fmt, name), all(gaps) and len(gaps) > 0))
-                    page.locator(".screen").screenshot(path=out_path(fmt, name))
+                    if "--block-fonts" not in sys.argv:  # never overwrite stimuli in the diagnostic
+                        page.locator(".screen").screenshot(path=out_path(fmt, name))
             browser.close()
     finally:
         srv.shutdown()
