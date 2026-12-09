@@ -34,6 +34,14 @@ test("no leaks", () => {
   }));
 });
 
+test("no patient ratings or reviews", () => {
+  FORMATS.forEach((f) => D.PROVIDERS.forEach((p) => {
+    const html = S.renderCard(f, p);
+    assert.ok(!/review|rating|★/i.test(html), f + " pos " + p.pos + " shows a rating or reviews");
+  }));
+  FORMATS.forEach((f) => assert.ok(!/review|rating|★/i.test(S.renderScreen({ format: f, view: "list" })), f + " list"));
+});
+
 test("list shows 5 cards in order", () => {
   const html = S.renderScreen({ format: "v2c", view: "list" });
   const pos = [...html.matchAll(/data-pos="(\d)"/g)].map((m) => Number(m[1]));

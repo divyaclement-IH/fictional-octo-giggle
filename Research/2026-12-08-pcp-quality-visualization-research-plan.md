@@ -2,7 +2,7 @@
 title: "PCP Clinical Quality Visualization: Research & Testing Plan (v3)"
 ---
 
-**Date:** 2026-12-08 · **Status:** Draft v3.1, awaiting approval · **Replaces:** v3
+**Date:** 2026-12-08 · **Status:** Draft v3.1, awaiting approval · **Replaces:** v3 · Removed patient ratings and reviews from stimuli; distance is the only trade-off for position 4.
 
 ## How to read this plan
 
@@ -161,8 +161,8 @@ The four-category breakdown is not a main-task arm (it's headed for the profile)
 
 ### The results list (same in every variant)
 
-- Mobile layout, 5 fictional PCPs: name, photo, specialty, distance, star rating with review count, next available slot, Book button.
-- High-quality PCPs at positions 2 and 4 (never 1). Position 4 has a trade-off (farther away or fewer reviews).
+- Mobile layout, 5 fictional PCPs: name, photo or initials, specialty, distance, next available slot, Book button.
+- High-quality PCPs at positions 2 and 4 (never 1). Position 4 (Dr. Priya Raman) has one trade-off, distance: 6.9 mi, while the others are 1.2–2.4 mi.
 - Order and all non-quality attributes identical across variants. Static screens; traditional search's vertical list; no extras (no ring, no (i) icon, no explainer).
 
 | Position | High quality? | Percentile | Band | Breakdown, side-by-side only (Prev / Ongoing / Prescribing / Referrals) |

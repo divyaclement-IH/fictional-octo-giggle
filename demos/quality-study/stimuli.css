@@ -54,8 +54,7 @@ body {
 .card-specialty { font-size: 14px; line-height: 20px; font-weight: 500; color: var(--text-strong); }
 
 .card-meta { display: flex; gap: 4px; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--text-strong); }
-.stars { color: var(--text-strongest); font-weight: 700; }
-.card-distance { margin-left: auto; color: var(--text-strongest); }
+.card-distance { color: var(--text-strongest); }
 
 .card-slot { font-size: 14px; line-height: 20px; font-weight: 500; color: var(--text-strong); }
 .card-slot b { color: var(--text-strongest); font-weight: 700; }

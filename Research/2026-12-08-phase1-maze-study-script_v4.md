@@ -225,7 +225,7 @@ Pilot participants are excluded from analysis and from Phase 2. If the pilot lea
 **Five-second test codes:**
 - mentions a quality level (correct level = Average / incorrect level)
 - mentions a comparison with other doctors
-- mentions only non-quality details (name, distance, stars)
+- mentions only non-quality details (name, distance, next available slot)
 - nothing recalled
 
 ## Appendix: Decision rule and gate

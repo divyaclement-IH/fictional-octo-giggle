@@ -86,8 +86,7 @@
       '<span class="avatar-initials" aria-hidden="true">' + p.initials + "</span></span>" +
       '<div class="card-title"><p class="card-name">' + p.name + "</p>" +
       '<p class="card-specialty">' + p.specialty + "</p></div></div>" +
-      '<p class="card-meta"><span class="stars">★ ' + p.rating.toFixed(1) + "</span> (" + p.reviews + " reviews)" +
-      '<span class="card-distance">' + p.distance + "</span></p>" +
+      '<p class="card-meta"><span class="card-distance">' + p.distance + "</span></p>" +
       renderQuality(format, p) +
       '<p class="card-slot">Next available: <b>' + p.nextSlot + "</b></p>" +
       '<button class="btn-book" type="button">Book</button>' +

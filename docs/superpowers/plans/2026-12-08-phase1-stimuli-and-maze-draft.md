@@ -73,6 +73,8 @@
 
 Provider values (my call: initials avatars instead of photos, so faces can't sway choice; ratings close together so stars don't swamp quality):
 
+> **Update (2026-12-08):** Removed patient ratings and reviews from stimuli; distance is the only trade-off for position 4. The `rating` and `reviews` columns below are no longer on the cards. They're kept here as the original plan.
+
 | pos | name | specialty | distance | rating | reviews | nextSlot | percentile | z |
 |---|---|---|---|---|---|---|---|---|
 | 1 | Dr. Sarah Patel, MD | Family Medicine | 1.2 mi | 4.6 | 184 | Tue, 9:00 AM | 62 | 0.305 |

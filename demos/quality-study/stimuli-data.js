@@ -8,11 +8,11 @@
   "use strict";
 
   var PROVIDERS = [
-    { pos: 1, name: "Dr. Sarah Patel, MD", initials: "SP", specialty: "Family Medicine", distance: "1.2 mi", rating: 4.6, reviews: 184, nextSlot: "Tue, 9:00 AM", percentile: 62, highQuality: false },
-    { pos: 2, name: "Dr. Maya Chen, MD", initials: "MC", specialty: "Family Medicine", distance: "2.1 mi", rating: 4.7, reviews: 212, nextSlot: "Wed, 10:40 AM", percentile: 94, highQuality: true },
-    { pos: 3, name: "Dr. James Ortiz, MD", initials: "JO", specialty: "Internal Medicine", distance: "1.8 mi", rating: 4.6, reviews: 167, nextSlot: "Tue, 2:15 PM", percentile: 48, highQuality: false },
-    { pos: 4, name: "Dr. Priya Raman, DO", initials: "PR", specialty: "Internal Medicine", distance: "6.9 mi", rating: 4.7, reviews: 198, nextSlot: "Thu, 8:30 AM", percentile: 91, highQuality: true },
-    { pos: 5, name: "Dr. Kevin Brooks, MD", initials: "KB", specialty: "Family Medicine", distance: "2.4 mi", rating: 4.5, reviews: 153, nextSlot: "Wed, 3:00 PM", percentile: 30, highQuality: false },
+    { pos: 1, name: "Dr. Sarah Patel, MD", initials: "SP", specialty: "Family Medicine", distance: "1.2 mi", nextSlot: "Tue, 9:00 AM", percentile: 62, highQuality: false },
+    { pos: 2, name: "Dr. Maya Chen, MD", initials: "MC", specialty: "Family Medicine", distance: "2.1 mi", nextSlot: "Wed, 10:40 AM", percentile: 94, highQuality: true },
+    { pos: 3, name: "Dr. James Ortiz, MD", initials: "JO", specialty: "Internal Medicine", distance: "1.8 mi", nextSlot: "Tue, 2:15 PM", percentile: 48, highQuality: false },
+    { pos: 4, name: "Dr. Priya Raman, DO", initials: "PR", specialty: "Internal Medicine", distance: "6.9 mi", nextSlot: "Thu, 8:30 AM", percentile: 91, highQuality: true },
+    { pos: 5, name: "Dr. Kevin Brooks, MD", initials: "KB", specialty: "Family Medicine", distance: "2.4 mi", nextSlot: "Wed, 3:00 PM", percentile: 30, highQuality: false },
   ];
 
   // z-scores for the study's fixed percentiles (standard normal).

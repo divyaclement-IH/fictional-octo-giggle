@@ -2,6 +2,7 @@
 
 Date: 2026-12-08
 Status: Draft, awaiting approval
+Change log: Removed patient ratings and reviews from stimuli; distance is the only trade-off for position 4.
 
 ## Intent and why
 
@@ -99,11 +100,11 @@ The same wording, "clinical quality", is used wherever a variant names it.
 
 ### The results list (same in every variant)
 
-- Mobile layout, one results list of 5 fictional PCPs: name, photo, specialty, distance,
-  star rating with review count, next available slot, and a Book button for Ferry booking.
+- Mobile layout, one results list of 5 fictional PCPs: name, photo or initials, specialty, distance,
+  next available slot, and a Book button for Ferry booking.
 - 2 of the 5 are high quality. Neither is in position 1. Proposed: positions 2 and 4.
-- One of the two high-quality PCPs has a trade-off (farther away, or fewer reviews), so
-  choosing them is a real decision.
+- One of the two high-quality PCPs (position 4, Dr. Priya Raman) has a trade-off: distance.
+  She is 6.9 mi away; the others are 1.2–2.4 mi. So choosing her is a real decision.
 - List order, names, photos, and all non-quality attributes are identical across variants.
 - Static screens, no taps, so each variant is judged only on what's visible in the list.
 - **Context: traditional care search's vertical mobile list** (my call). Dot shows cards in
