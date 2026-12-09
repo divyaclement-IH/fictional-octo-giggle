@@ -163,7 +163,7 @@ The four-category breakdown is not a main-task arm (it's headed for the profile)
 
 ### The results list (same in every variant)
 
-- Mobile layout, 5 fictional PCPs. Each card: initials avatar (no photos, so gender, race, and attractiveness can't sway choice), name, specialty, distance under the specialty ("1.8 miles", green bold), a bookmark icon, a divider, a "Quality of care" header, the quality graphic (tones of brand blue, the same for every tier; the doctor's band word appears once, in bold, in the graphic), and two equal-width buttons: "Profile" and "Schedule".
+- Mobile layout, 5 fictional PCPs. Each card: initials avatar (no photos, so gender, race, and attractiveness can't sway choice), name, specialty, distance under the specialty ("1.8 miles", green bold), a bookmark icon, a divider, a "Quality of care" header, the quality graphic (tones of brand blue, the same for every tier; the doctor's band word appears once, in bold, in the graphic), and two equal-width buttons: "View profile" and "Schedule".
 - High-quality PCPs at positions 2 and 4 (never 1). Position 4 (Dr. Priya Raman) has one trade-off, distance: 6.9 mi, while the others are 1.2–2.4 mi.
 - Order and all non-quality attributes identical across variants. Static screens; traditional search's vertical list; no extras (no ring, no (i) icon, no explainer).
 

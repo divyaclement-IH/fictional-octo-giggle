@@ -100,7 +100,7 @@ The same wording, "clinical quality", is used wherever a variant names it.
 
 ### The results list (same in every variant)
 
-- Mobile layout, one results list of 5 fictional PCPs. Each card shows: initials avatar (no photos, so gender, race, and attractiveness can't sway choice), name, specialty, distance under the specialty ("1.8 miles", green bold), a bookmark icon, a divider, a "Quality of care" header, the quality graphic (tones of brand blue, the same for every tier; the doctor's band word appears once, in bold, in the graphic), and two equal-width buttons: "Profile" and "Schedule" (for Ferry booking).
+- Mobile layout, one results list of 5 fictional PCPs. Each card shows: initials avatar (no photos, so gender, race, and attractiveness can't sway choice), name, specialty, distance under the specialty ("1.8 miles", green bold), a bookmark icon, a divider, a "Quality of care" header, the quality graphic (tones of brand blue, the same for every tier; the doctor's band word appears once, in bold, in the graphic), and two equal-width buttons: "View profile" and "Schedule" (for Ferry booking).
 - 2 of the 5 are high quality. Neither is in position 1. Proposed: positions 2 and 4.
 - One of the two high-quality PCPs (position 4, Dr. Priya Raman) has a trade-off: distance.
   She is 6.9 mi away; the others are 1.2–2.4 mi. So choosing her is a real decision.

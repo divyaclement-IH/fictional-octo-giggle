@@ -116,7 +116,7 @@
       '<hr class="card-divider">' +
       renderQuality(format, p) +
       '<div class="card-actions">' +
-      '<button class="card-btn is-outline" type="button">Profile</button>' +
+      '<button class="card-btn is-outline" type="button">View profile</button>' +
       '<button class="card-btn is-solid" type="button">Schedule</button>' +
       "</div>" +
       "</article>"

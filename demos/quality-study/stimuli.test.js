@@ -59,10 +59,10 @@ test("no availability on any card", () => {
   D.PROVIDERS.forEach((p) => assert.ok(!("nextSlot" in p), "pos " + p.pos + " still has nextSlot"));
 });
 
-test("cards have Profile and Schedule, nothing else", () => {
+test("cards have View profile and Schedule, nothing else", () => {
   FORMATS.forEach((f) => D.PROVIDERS.forEach((p) => {
     const labels = [...S.renderCard(f, p).matchAll(/<button[^>]*>([^<]*)<\/button>/g)].map((m) => m[1]);
-    assert.deepEqual(labels, ["Profile", "Schedule"], f + " pos " + p.pos);
+    assert.deepEqual(labels, ["View profile", "Schedule"], f + " pos " + p.pos);
   }));
 });
 
