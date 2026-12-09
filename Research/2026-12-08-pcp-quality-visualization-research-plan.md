@@ -2,7 +2,7 @@
 title: "PCP Clinical Quality Visualization: Research & Testing Plan (v3)"
 ---
 
-**Date:** 2026-12-08 · **Status:** Draft v3.1, awaiting approval · **Replaces:** v3 · Removed patient ratings and reviews from stimuli; distance is the only trade-off for position 4. Removed availability (next available slot) from stimuli; card CTAs are "Profile" and "Schedule" (equal widths). Phase 1 cards label quality "Quality of care" (Phase 2 and the rest of this plan keep "clinical quality"). Cards now match the care search card: In-network chip, bookmark icon, and a generic clinic name with the distance to its right. Quality graphics use the green peer-comparison style; the icon array uses 10 person figures instead of circles. Removed the In-network chip from all cards; participants are told all doctors are in network.
+**Date:** 2026-12-08 · **Status:** Draft v3.1, awaiting approval · **Replaces:** v3 · Removed patient ratings and reviews from stimuli; distance is the only trade-off for position 4. Removed availability (next available slot) from stimuli; card CTAs are "Profile" and "Schedule" (equal widths). Phase 1 cards label quality "Quality of care" (Phase 2 and the rest of this plan keep "clinical quality"). Cards now match the care search card: In-network chip, bookmark icon, and a generic clinic name with the distance to its right. Quality graphics use the green peer-comparison style; the icon array uses 10 person figures instead of circles. Removed the In-network chip from all cards; participants are told all doctors are in network. Cards: initials (no photos), clinic name removed, distance under the specialty as "N miles from you" (green bold); header is "Quality of care" with the band word shown once, in the graphic; quality graphics use tones of brand blue (#0012E7), the same for every tier (no green), with solid markers.
 
 ## How to read this plan
 
@@ -115,7 +115,7 @@ Match Engine 2.0: 47 clinical quality measures in four families: (1) Prevention,
 
 **[USER RESEARCH]** Unmoderated Maze study.
 
-**Label wording:** Phase 1 cards say "Quality of care: Above average / Average / Below average." Everything else in this plan keeps "clinical quality."
+**Label wording:** Phase 1 cards have a "Quality of care" header, and the band word (Above average / Average / Below average) appears once, in the graphic. Everything else in this plan keeps "clinical quality."
 
 **Why first:** Comprehension tests are cheap and kill bad encodings early. People often *prefer* the chart they understand *least*, so we pick on misreading rate, not preference.
 
@@ -163,7 +163,7 @@ The four-category breakdown is not a main-task arm (it's headed for the profile)
 
 ### The results list (same in every variant)
 
-- Mobile layout, 5 fictional PCPs: name, photo or initials, specialty, bookmark icon, quality display, generic clinic name ("<Place> Primary Care") with distance to its right, "Profile" and "Schedule" buttons (equal widths).
+- Mobile layout, 5 fictional PCPs. Each card: initials avatar (no photos, so gender, race, and attractiveness can't sway choice), name, specialty, distance under the specialty ("1.8 miles from you", green bold), a bookmark icon, a divider, a "Quality of care" header, the quality graphic (tones of brand blue, the same for every tier; the doctor's band word appears once, in bold, in the graphic), and two equal-width buttons: "Profile" and "Schedule".
 - High-quality PCPs at positions 2 and 4 (never 1). Position 4 (Dr. Priya Raman) has one trade-off, distance: 6.9 mi, while the others are 1.2–2.4 mi.
 - Order and all non-quality attributes identical across variants. Static screens; traditional search's vertical list; no extras (no ring, no (i) icon, no explainer).
 

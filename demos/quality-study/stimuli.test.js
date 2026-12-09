@@ -7,12 +7,6 @@ const S = require("./stimuli.js");
 const FORMATS = ["v2a", "v2b", "v2c"];
 const count = (s, needle) => s.split(needle).length - 1;
 
-test("every format shows the band word", () => {
-  FORMATS.forEach((f) => D.PROVIDERS.forEach((p) => {
-    assert.ok(S.renderQuality(f, p).includes("Quality of care: <b>" + D.bandFor(p.percentile) + "</b>"), f + " pos " + p.pos);
-  }));
-});
-
 test("v2a and v2c label all three bands", () => {
   ["v2a", "v2c"].forEach((f) => {
     const html = S.renderQuality(f, D.PROVIDERS[1]);
@@ -85,34 +79,6 @@ test("both buttons share one class so they get equal widths", () => {
   classes.forEach((c) => assert.ok(c.includes("card-btn"), c.join(" ")));
 });
 
-test("card matches the care search card: clinic line, bookmark, no network chip", () => {
-  FORMATS.forEach((f) => D.PROVIDERS.forEach((p) => {
-    const html = S.renderCard(f, p);
-    assert.ok(!html.includes("chip") && !/in-network/i.test(html), f + " pos " + p.pos + " still has a network chip");
-    assert.ok(html.includes('class="bookmark"'), f + " pos " + p.pos + " bookmark");
-    const clinic = html.match(/<div class="clinic"><p class="clinic-name">([^<]+)<\/p><p class="clinic-distance">([^<]+)<\/p><\/div>/);
-    assert.ok(clinic, f + " pos " + p.pos + " clinic line");
-    assert.deepEqual([clinic[1], clinic[2]], [p.clinic, p.distance]);
-    assert.equal(html.split(p.distance).length - 1, 1, "distance appears once");
-  }));
-});
-
-test("card order: header, quality, divider, clinic, buttons", () => {
-  const html = S.renderCard("v2b", D.PROVIDERS[1]);
-  const at = (s) => html.indexOf(s);
-  const order = ['class="card-header"', 'class="quality ', 'class="card-divider"', 'class="clinic"', 'class="card-actions"'].map(at);
-  order.forEach((i) => assert.ok(i >= 0));
-  assert.deepEqual([...order].sort((a, b) => a - b), order);
-});
-
-test("graphics use the green peer-comparison palette, not brand blue", () => {
-  FORMATS.forEach((f) => D.PROVIDERS.forEach((p) => {
-    const html = S.renderQuality(f, p);
-    assert.ok(!/#0012e7/i.test(html), f + " pos " + p.pos + " still brand blue");
-    assert.ok(html.includes("var(--green)"), f + " pos " + p.pos + " not green");
-  }));
-});
-
 test("v2c highlights only the doctor's band", () => {
   D.PROVIDERS.forEach((p) => {
     const html = S.renderQuality("v2c", p);
@@ -126,4 +92,47 @@ test("v2a gradient ids are unique per card", () => {
   const ids = [...html.matchAll(/<linearGradient id="([^"]+)"/g)].map((m) => m[1]);
   assert.equal(ids.length, 5);
   assert.equal(new Set(ids).size, 5);
+});
+
+test("header is just 'Quality of care'; the band word appears once, in the visual", () => {
+  FORMATS.forEach((f) => D.PROVIDERS.forEach((p) => {
+    const html = S.renderQuality(f, p);
+    assert.ok(html.includes('<p class="quality-heading">Quality of care</p>'), f + " pos " + p.pos + " heading");
+    const active = [...html.matchAll(/class="band-label is-active"[^>]*>([^<]+)</g)].map((m) => m[1]);
+    assert.deepEqual(active, [D.bandFor(p.percentile)], f + " pos " + p.pos + " active label");
+  }));
+});
+
+test("quality graphics have no green and use one neutral color for every tier", () => {
+  FORMATS.forEach((f) => D.PROVIDERS.forEach((p) => {
+    const html = S.renderQuality(f, p);
+    assert.ok(!/green/i.test(html), f + " pos " + p.pos + " has green");
+    assert.ok(html.includes("var(--q-strong)"), f + " pos " + p.pos + " missing the neutral color");
+  }));
+});
+
+test("markers are solid indicators, not hollow handles", () => {
+  D.PROVIDERS.forEach((p) => {
+    assert.ok(!S.renderQuality("v2a", p).includes('fill="var(--card)"'), "v2a pos " + p.pos + " hollow");
+    const v2c = S.renderQuality("v2c", p);
+    assert.ok(!v2c.includes("<circle"), "v2c pos " + p.pos + " still a circle");
+    assert.ok(v2c.includes('class="band-caret"'), "v2c pos " + p.pos + " caret");
+  });
+});
+
+test("distance sits under the specialty as 'N miles from you'; no clinic name", () => {
+  FORMATS.forEach((f) => D.PROVIDERS.forEach((p) => {
+    const html = S.renderCard(f, p);
+    const miles = parseFloat(p.distance) + " miles from you";
+    assert.ok(new RegExp('<p class="card-specialty">' + p.specialty + '</p><p class="card-distance">' + miles + "</p>").test(html), f + " pos " + p.pos);
+    assert.ok(!html.includes("clinic") && !html.includes("Primary Care"), f + " pos " + p.pos + " clinic");
+    assert.ok(!/\d mi</.test(html), "old distance format");
+  }));
+});
+
+test("card order: header (with distance), divider, quality, buttons", () => {
+  const html = S.renderCard("v2b", D.PROVIDERS[1]);
+  const order = ['class="card-header"', 'class="card-distance"', 'class="card-divider"', 'class="quality ', 'class="card-actions"'].map((x) => html.indexOf(x));
+  order.forEach((i) => assert.ok(i >= 0));
+  assert.deepEqual([...order].sort((a, b) => a - b), order);
 });

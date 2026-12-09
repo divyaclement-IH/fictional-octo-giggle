@@ -34,8 +34,6 @@ test("bellZ", () => {
   assert.deepEqual(D.BAND_EDGES_Z, { low: -0.44, high: 0.412 });
 });
 
-test("every provider has a distinct, generic clinic name", () => {
-  const names = D.PROVIDERS.map((p) => p.clinic);
-  assert.equal(new Set(names).size, 5);
-  names.forEach((n) => assert.match(n, / Primary Care$/));
+test("providers have no clinic or availability fields", () => {
+  D.PROVIDERS.forEach((p) => { assert.ok(!("clinic" in p)); assert.ok(!("nextSlot" in p)); });
 });

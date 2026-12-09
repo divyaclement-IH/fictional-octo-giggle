@@ -8,14 +8,14 @@
   --border-weak: #c6c6c6;
   --surface-weak: #f2f2f2;
   --surface-brand-strongest: #001048;
-  /* Quality graphics: palette from the peer-comparison alternatives. */
+  /* Quality graphics: tones of brand blue (#0012E7), the same for every tier. */
   --card: #ffffff;
-  --muted: #66726d;
-  --line: #dfe5e2;
-  --green: #157a58;
-  --green-mid: #4fa483;
-  --green-soft: #d6ede3;
-  --green-faint: #eef7f3;
+  --muted: #6b6f72;
+  --line: #dfe1e3;
+  --q-strong: #0012e7;
+  --q-mid: #8c93f3;
+  --q-soft: #ccd0fa;
+  --q-faint: #eef0fe;
 }
 
 * { box-sizing: border-box; margin: 0; }
@@ -60,14 +60,12 @@ body {
 .card-name { font-size: 16px; line-height: 24px; font-weight: 700; }
 .card-specialty { font-size: 14px; line-height: 20px; font-weight: 500; color: var(--text-strong); }
 
-/* Header bookmark and clinic row follow the care search
-   card (demos/quality-badging-traditional/demo.css). */
+/* Header: initials, name, specialty, distance, bookmark. */
+.card-header { align-items: flex-start; }
 .card-title { flex: 1; }
-.bookmark { flex: none; align-self: flex-start; margin-top: 4px; }
+.card-distance { font-size: 14px; line-height: 20px; font-weight: 700; color: #2f7d1f; margin-top: 2px; }
+.bookmark { flex: none; margin-top: 4px; }
 .card-divider { width: 100%; height: 0; margin: 0; border: 0; border-top: 1px solid var(--border-weakest); }
-.clinic { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; line-height: 20px; }
-.clinic-name { flex: 1; font-weight: 700; }
-.clinic-distance { font-weight: 700; color: #2f7d1f; white-space: nowrap; }
 
 .card-actions { display: flex; gap: 8px; }
 /* Two equal-width buttons. */
@@ -98,7 +96,9 @@ body {
   color: var(--muted);
   white-space: nowrap;
 }
-.band-label.is-active { color: var(--green); font-weight: 650; }
+.band-label.is-active { color: var(--q-strong); font-weight: 700; }
+.band-value { margin-top: 4px; font-size: 11px; line-height: 16px; }
+.band-value .band-label { position: static; transform: none; }
 
 .bell, .icon-array, .bands { display: block; overflow: visible; }
 .bands { margin-top: 2px; }
