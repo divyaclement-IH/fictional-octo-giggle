@@ -1,0 +1,104 @@
+/* PCP quality study, Phase 1 stimuli. Card look follows .provider-card in
+   demos/quality-badging-traditional/demo.css. Lower bands use the same
+   neutral colors as higher ones: no alarm colors. */
+:root {
+  --text-strongest: #000;
+  --text-strong: #4a4a4a;
+  --border-weakest: #e1e1e1;
+  --border-weak: #c6c6c6;
+  --surface-weak: #f2f2f2;
+  --surface-brand-strongest: #001048;
+  /* Quality graphics: tones of brand blue (#0012E7), the same for every tier. */
+  --card: #ffffff;
+  --muted: #6b6f72;
+  --line: #dfe1e3;
+  --q-strong: #0012e7;
+  --q-mid: #8c93f3;
+  --q-soft: #ccd0fa;
+  --q-faint: #eef0fe;
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  font-family: "Figtree", sans-serif;
+  color: var(--text-strongest);
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+
+.screen { width: 375px; background: #fff; }
+.screen.is-list { padding: 16px 20px 24px; }
+.screen.is-card { padding: 20px; }
+
+.screen-header { display: flex; flex-direction: column; gap: 4px; margin-bottom: 16px; }
+.wordmark { align-self: flex-start; margin-bottom: 12px; }
+.screen-title { font-size: 20px; line-height: 32px; font-weight: 700; }
+.screen-subtitle { font-size: 14px; line-height: 20px; font-weight: 500; color: var(--text-strong); }
+
+.card-list { display: flex; flex-direction: column; gap: 16px; }
+
+.study-card {
+  width: 335px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 24px;
+  box-shadow: inset 0 0 0 1px var(--border-weakest);
+  background: #fff;
+}
+
+.card-header { display: flex; gap: 12px; align-items: center; }
+.avatar { position: relative; width: 48px; height: 48px; flex: none; }
+.avatar img { display: block; }
+.avatar-initials {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; line-height: 24px; font-weight: 700;
+}
+.card-name { font-size: 16px; line-height: 24px; font-weight: 700; }
+.card-specialty { font-size: 14px; line-height: 20px; font-weight: 500; color: var(--text-strong); }
+
+/* Header: initials, name, specialty, distance, bookmark. */
+.card-header { align-items: flex-start; }
+.card-title { flex: 1; }
+.card-distance { font-size: 14px; line-height: 20px; font-weight: 700; color: #2f7d1f; margin-top: 2px; }
+.bookmark { flex: none; margin-top: 4px; }
+.card-divider { width: 100%; height: 0; margin: 0; border: 0; border-top: 1px solid var(--border-weakest); }
+
+.card-actions { display: flex; gap: 8px; }
+/* Two equal-width buttons. */
+.card-btn {
+  flex: 1 1 0;
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 24px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+}
+.card-btn.is-outline { background: #fff; color: #002380; box-shadow: inset 0 0 0 1.5px #002380; }
+.card-btn.is-solid { background: var(--surface-brand-strongest); color: #fff; }
+
+/* Quality block, shared by all three formats. */
+.quality { display: flex; flex-direction: column; gap: 8px; padding: 0; }
+.quality-heading { font-size: 14px; line-height: 20px; font-weight: 500; }
+.quality-heading b { font-weight: 700; }
+.quality-graphic { width: 303px; }
+
+.band-labels { position: relative; height: 16px; margin-top: 4px; }
+.band-label {
+  position: absolute; top: 0;
+  transform: translateX(-50%);
+  font-size: 11px; line-height: 16px; font-weight: 400;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.band-label.is-active { color: var(--q-strong); font-weight: 700; }
+.band-value { margin-top: 4px; font-size: 11px; line-height: 16px; }
+.band-value .band-label { position: static; transform: none; }
+
+.bell, .icon-array, .bands { display: block; overflow: visible; }
+.bands { margin-top: 2px; }
