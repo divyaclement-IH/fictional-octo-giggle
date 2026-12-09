@@ -83,7 +83,7 @@ Provider values (my call: initials avatars instead of photos, so faces can't swa
 >
 > **Update (2026-12-08):** Removed the In-network chip from all cards; participants are told all doctors are in network. The list header still says `5 providers · In-network`; the framing screen and Phase 2 scenario add "All the doctors you'll see are in your plan's network."
 >
-> **Update (2026-12-08):** Cards: initials (no photos), clinic name removed, distance under the specialty as "N miles from you" (green bold); header is "Quality of care" with the band word shown once, in the graphic; quality graphics use tones of brand blue (#0012E7), the same for every tier (no green), with solid markers. Brand-blue tones: strong #0012E7, mid #8C93F3, soft #CCD0FA, faint #EEF0FE; inactive labels muted gray #6B6F72. Replaces the green palette above and the clinic row.
+> **Update (2026-12-08):** Cards: initials (no photos), clinic name removed, distance under the specialty as "N miles" (green bold); header is "Quality of care" with the band word shown once, in the graphic; quality graphics use tones of brand blue (#0012E7), the same for every tier (no green), with solid markers. Brand-blue tones: strong #0012E7, mid #8C93F3, soft #CCD0FA, faint #EEF0FE; inactive labels muted gray #6B6F72. Replaces the green palette above and the clinic row.
 
 | pos | name | specialty | distance | rating | reviews | nextSlot | percentile | z |
 |---|---|---|---|---|---|---|---|---|

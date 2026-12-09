@@ -1,6 +1,6 @@
 # Phase 1 Maze Study Script: Format Comprehension (v4)
 
-> **Update (2026-12-08):** Quality graphics use the green peer-comparison style; the icon array uses 10 person figures instead of circles. The V2b misreading question now asks about "filled-in figures." Removed the In-network chip from all cards; participants are told all doctors are in network. Cards: initials (no photos), clinic name removed, distance under the specialty as "N miles from you" (green bold); header is "Quality of care" with the band word shown once, in the graphic; quality graphics use tones of brand blue (#0012E7), the same for every tier (no green), with solid markers.
+> **Update (2026-12-08):** Quality graphics use the green peer-comparison style; the icon array uses 10 person figures instead of circles. The V2b misreading question now asks about "filled-in figures." Removed the In-network chip from all cards; participants are told all doctors are in network. Cards: initials (no photos), clinic name removed, distance under the specialty as "N miles" (green bold); header is "Quality of care" with the band word shown once, in the graphic; quality graphics use tones of brand blue (#0012E7), the same for every tier (no green), with solid markers.
 
 Date: 2026-12-08 · Status: Draft for review · Plan: `2026-12-08-pcp-quality-visualization-research-plan.md` (v3.1), "Phase 1: Format comprehension study"
 
@@ -184,7 +184,7 @@ Pilot participants are excluded from analysis and from Phase 2. If the pilot lea
 - [ ] V2b has no "Better than N in 10" sentence anywhere.
 - [ ] V2a shades the area *left* of the marker (the share of doctors this one is better than), matching the coding guide's "correct" code.
 - [ ] Filled figures follow the figure rule (Patel 6, Chen 9, Ortiz 5), and the empty figures are clearly visible.
-- [ ] No photo ring, no (i) icon, no quality tag, no clinic name, no availability, nothing about cost on any card. Distance reads "N miles from you".
+- [ ] No photo ring, no (i) icon, no quality tag, no clinic name, no availability, nothing about cost on any card. Distance reads "N miles".
 - [ ] Every image in Maze is the file named in this script; the variant images match their format.
 - [ ] `export.py` printed `OK 18 files` after the last change to the stimuli.
 

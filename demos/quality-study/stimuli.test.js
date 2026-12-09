@@ -120,10 +120,11 @@ test("markers are solid indicators, not hollow handles", () => {
   });
 });
 
-test("distance sits under the specialty as 'N miles from you'; no clinic name", () => {
+test("distance sits under the specialty as 'N miles'; no clinic name", () => {
   FORMATS.forEach((f) => D.PROVIDERS.forEach((p) => {
     const html = S.renderCard(f, p);
-    const miles = parseFloat(p.distance) + " miles from you";
+    const miles = parseFloat(p.distance) + " miles";
+    assert.ok(!html.includes("from you"), f + " pos " + p.pos + " still says from you");
     assert.ok(new RegExp('<p class="card-specialty">' + p.specialty + '</p><p class="card-distance">' + miles + "</p>").test(html), f + " pos " + p.pos);
     assert.ok(!html.includes("clinic") && !html.includes("Primary Care"), f + " pos " + p.pos + " clinic");
     assert.ok(!/\d mi</.test(html), "old distance format");

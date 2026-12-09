@@ -111,7 +111,7 @@
       '<span class="avatar"><img src="' + A + 'avatar-initials-bg.svg" width="48" height="48" alt="">' +
       '<span class="avatar-initials" aria-hidden="true">' + p.initials + "</span></span>" +
       '<div class="card-title"><p class="card-name">' + p.name + "</p>" +
-      '<p class="card-specialty">' + p.specialty + '</p><p class="card-distance">' + parseFloat(p.distance) + " miles from you</p></div>" +
+      '<p class="card-specialty">' + p.specialty + '</p><p class="card-distance">' + parseFloat(p.distance) + " miles</p></div>" +
       '<img class="bookmark" src="' + A + 'bookmark.svg" width="24" height="24" alt=""></div>' +
       '<hr class="card-divider">' +
       renderQuality(format, p) +
