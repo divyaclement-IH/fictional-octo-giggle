@@ -1,6 +1,6 @@
 # Phase 1 Maze Study Script: Format Comprehension (v4)
 
-> **Update (2026-12-08):** Quality graphics use the green peer-comparison style; the icon array uses 10 person figures instead of circles. The V2b misreading question now asks about "filled-in figures."
+> **Update (2026-12-08):** Quality graphics use the green peer-comparison style; the icon array uses 10 person figures instead of circles. The V2b misreading question now asks about "filled-in figures." Removed the In-network chip from all cards; participants are told all doctors are in network.
 
 Date: 2026-12-08 · Status: Draft for review · Plan: `2026-12-08-pcp-quality-visualization-research-plan.md` (v3.1), "Phase 1: Format comprehension study"
 
@@ -63,11 +63,11 @@ Quotas (my call): a soft mix across the S1 age bands, with no band over 40%. Gen
 
 ### Block 2 · Framing (Context screen)
 
-> Your employer gives you Included Health, a service that helps you find and book care. You've just moved and need a new primary care provider.
+> Your employer gives you Included Health, a service that helps you find and book care. You've just moved and need a new primary care provider. All the doctors you'll see are in your plan's network.
 >
 > First, you'll see one of the doctors for a few seconds.
 
-The first two sentences are the plan's Phase 2 scenario, word for word. Its last sentence opens Block 4, where the list appears.
+The first three sentences are the plan's Phase 2 scenario, word for word. The third tells participants that every doctor is in network, since the cards don't show it. Its last sentence opens Block 4, where the list appears.
 
 ### Variant comparison A · Format × order (each participant sees one variant)
 

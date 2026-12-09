@@ -85,10 +85,10 @@ test("both buttons share one class so they get equal widths", () => {
   classes.forEach((c) => assert.ok(c.includes("card-btn"), c.join(" ")));
 });
 
-test("card matches the care search card: chip, clinic line, bookmark", () => {
+test("card matches the care search card: clinic line, bookmark, no network chip", () => {
   FORMATS.forEach((f) => D.PROVIDERS.forEach((p) => {
     const html = S.renderCard(f, p);
-    assert.ok(html.includes('class="chip chip-network"') && html.includes("In-network"), f + " pos " + p.pos + " chip");
+    assert.ok(!html.includes("chip") && !/in-network/i.test(html), f + " pos " + p.pos + " still has a network chip");
     assert.ok(html.includes('class="bookmark"'), f + " pos " + p.pos + " bookmark");
     const clinic = html.match(/<div class="clinic"><p class="clinic-name">([^<]+)<\/p><p class="clinic-distance">([^<]+)<\/p><\/div>/);
     assert.ok(clinic, f + " pos " + p.pos + " clinic line");
@@ -97,10 +97,10 @@ test("card matches the care search card: chip, clinic line, bookmark", () => {
   }));
 });
 
-test("card order: header, chip, quality, divider, clinic, buttons", () => {
+test("card order: header, quality, divider, clinic, buttons", () => {
   const html = S.renderCard("v2b", D.PROVIDERS[1]);
   const at = (s) => html.indexOf(s);
-  const order = ['class="card-header"', 'class="chip chip-network"', 'class="quality ', 'class="card-divider"', 'class="clinic"', 'class="card-actions"'].map(at);
+  const order = ['class="card-header"', 'class="quality ', 'class="card-divider"', 'class="clinic"', 'class="card-actions"'].map(at);
   order.forEach((i) => assert.ok(i >= 0));
   assert.deepEqual([...order].sort((a, b) => a - b), order);
 });

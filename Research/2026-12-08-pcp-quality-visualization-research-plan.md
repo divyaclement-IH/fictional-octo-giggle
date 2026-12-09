@@ -2,7 +2,7 @@
 title: "PCP Clinical Quality Visualization: Research & Testing Plan (v3)"
 ---
 
-**Date:** 2026-12-08 · **Status:** Draft v3.1, awaiting approval · **Replaces:** v3 · Removed patient ratings and reviews from stimuli; distance is the only trade-off for position 4. Removed availability (next available slot) from stimuli; card CTAs are "Profile" and "Schedule" (equal widths). Phase 1 cards label quality "Quality of care" (Phase 2 and the rest of this plan keep "clinical quality"). Cards now match the care search card: In-network chip, bookmark icon, and a generic clinic name with the distance to its right. Quality graphics use the green peer-comparison style; the icon array uses 10 person figures instead of circles.
+**Date:** 2026-12-08 · **Status:** Draft v3.1, awaiting approval · **Replaces:** v3 · Removed patient ratings and reviews from stimuli; distance is the only trade-off for position 4. Removed availability (next available slot) from stimuli; card CTAs are "Profile" and "Schedule" (equal widths). Phase 1 cards label quality "Quality of care" (Phase 2 and the rest of this plan keep "clinical quality"). Cards now match the care search card: In-network chip, bookmark icon, and a generic clinic name with the distance to its right. Quality graphics use the green peer-comparison style; the icon array uses 10 person figures instead of circles. Removed the In-network chip from all cards; participants are told all doctors are in network.
 
 ## How to read this plan
 
@@ -163,7 +163,7 @@ The four-category breakdown is not a main-task arm (it's headed for the profile)
 
 ### The results list (same in every variant)
 
-- Mobile layout, 5 fictional PCPs: name, photo or initials, specialty, bookmark icon, "In-network" chip, quality display, generic clinic name ("<Place> Primary Care") with distance to its right, "Profile" and "Schedule" buttons (equal widths).
+- Mobile layout, 5 fictional PCPs: name, photo or initials, specialty, bookmark icon, quality display, generic clinic name ("<Place> Primary Care") with distance to its right, "Profile" and "Schedule" buttons (equal widths).
 - High-quality PCPs at positions 2 and 4 (never 1). Position 4 (Dr. Priya Raman) has one trade-off, distance: 6.9 mi, while the others are 1.2–2.4 mi.
 - Order and all non-quality attributes identical across variants. Static screens; traditional search's vertical list; no extras (no ring, no (i) icon, no explainer).
 
@@ -182,7 +182,7 @@ Band cutoffs (study-only): Below average under the 33rd percentile, Average 33rd
 Steps 3–10 are in fixed order so the main choice is never influenced by later blocks.
 
 1. **Screener** (see Participants).
-2. **Scenario:** "Your employer gives you Included Health, a service that helps you find and book care. You've just moved and need a new primary care provider. Here are Included Health's results for PCPs near you."
+2. **Scenario:** "Your employer gives you Included Health, a service that helps you find and book care. You've just moved and need a new primary care provider. All the doctors you'll see are in your plan's network. Here are Included Health's results for PCPs near you."
 3. **Choice:** "Which provider would you book?" Click a card, or "I wouldn't book any of these."
     - **If "I wouldn't book any of these":** one open question, "What would you need to see to book one of these?", then skip to step 7. This group is the harm signal, so their answers get coded first.
 4. **Next action** (lift signal): "What would you do next?" Book this doctor now / Save them and keep looking / Look somewhere else.

@@ -109,7 +109,6 @@
       '<div class="card-title"><p class="card-name">' + p.name + "</p>" +
       '<p class="card-specialty">' + p.specialty + "</p></div>" +
       '<img class="bookmark" src="' + A + 'bookmark.svg" width="24" height="24" alt=""></div>' +
-      '<div class="chips"><span class="chip chip-network"><img src="' + A + 'check-circle.svg" width="12" height="12" alt="">In-network</span></div>' +
       renderQuality(format, p) +
       '<hr class="card-divider">' +
       '<div class="clinic"><p class="clinic-name">' + p.clinic + '</p><p class="clinic-distance">' + p.distance + "</p></div>" +
