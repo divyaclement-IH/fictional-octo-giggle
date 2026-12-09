@@ -1,0 +1,104 @@
+/* PCP quality study, Phase 1 stimuli. Card look follows .provider-card in
+   demos/quality-badging-traditional/demo.css. Lower bands use the same
+   neutral colors as higher ones: no alarm colors. */
+:root {
+  --brand: #0012e7;
+  --text-strongest: #000;
+  --text-strong: #4a4a4a;
+  --border-weakest: #e1e1e1;
+  --border-weak: #c6c6c6;
+  --surface-weak: #f2f2f2;
+  --surface-brand-strongest: #001048;
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  font-family: "Figtree", sans-serif;
+  color: var(--text-strongest);
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+
+.screen { width: 375px; background: #fff; }
+.screen.is-list { padding: 16px 20px 24px; }
+.screen.is-card { padding: 20px; }
+
+.screen-header { display: flex; flex-direction: column; gap: 4px; margin-bottom: 16px; }
+.wordmark { align-self: flex-start; margin-bottom: 12px; }
+.screen-title { font-size: 20px; line-height: 32px; font-weight: 700; }
+.screen-subtitle { font-size: 14px; line-height: 20px; font-weight: 500; color: var(--text-strong); }
+
+.card-list { display: flex; flex-direction: column; gap: 16px; }
+
+.study-card {
+  width: 335px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 24px;
+  box-shadow: inset 0 0 0 1px var(--border-weakest);
+  background: #fff;
+}
+
+.card-header { display: flex; gap: 12px; align-items: center; }
+.avatar { position: relative; width: 48px; height: 48px; flex: none; }
+.avatar img { display: block; }
+.avatar-initials {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; line-height: 24px; font-weight: 700;
+}
+.card-name { font-size: 16px; line-height: 24px; font-weight: 700; }
+.card-specialty { font-size: 14px; line-height: 20px; font-weight: 500; color: var(--text-strong); }
+
+.card-meta { display: flex; gap: 4px; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--text-strong); }
+.stars { color: var(--text-strongest); font-weight: 700; }
+.card-distance { margin-left: auto; color: var(--text-strongest); }
+
+.card-slot { font-size: 14px; line-height: 20px; font-weight: 500; color: var(--text-strong); }
+.card-slot b { color: var(--text-strongest); font-weight: 700; }
+
+.btn-book {
+  min-height: 40px;
+  border: 0;
+  border-radius: 24px;
+  background: var(--surface-brand-strongest);
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Quality block, shared by all three formats. */
+.quality { display: flex; flex-direction: column; gap: 8px; padding: 12px 0; border-top: 1px solid var(--border-weakest); border-bottom: 1px solid var(--border-weakest); }
+.quality-heading { font-size: 14px; line-height: 20px; font-weight: 500; }
+.quality-heading b { font-weight: 700; }
+.quality-graphic { width: 303px; }
+
+.band-labels { position: relative; height: 16px; margin-top: 4px; }
+.band-label {
+  position: absolute; top: 0;
+  transform: translateX(-50%);
+  font-size: 11px; line-height: 16px; font-weight: 500;
+  color: var(--text-strong);
+  white-space: nowrap;
+}
+
+/* V2a: bell curve. */
+.bell { display: block; }
+
+/* V2b: icon array. */
+.icon-array { display: flex; gap: 6px; }
+.circle { width: 16px; height: 16px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--border-weak); }
+.circle.is-filled { background: var(--brand); box-shadow: none; }
+
+/* V2c: labeled bands. */
+.bands { position: relative; display: flex; gap: 2px; height: 12px; margin-top: 10px; }
+.band { flex: 1; border-radius: 2px; background: var(--surface-weak); box-shadow: inset 0 0 0 1px var(--border-weakest); }
+.band-marker { position: absolute; top: -8px; bottom: -2px; width: 2px; margin-left: -1px; background: var(--brand); }
+.band-marker::before {
+  content: ""; position: absolute; top: -2px; left: -5px;
+  border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 8px solid var(--brand);
+}

@@ -43,6 +43,12 @@ Demos:
   separately. Its **Traditional** side is `demos/crown-castle-traditional/`; like the original,
   the bare link opens on Traditional.
 
+- `demos/quality-study/`: static stimuli for the PCP quality visualization study (Phase 1:
+  bell curve, icon array, labeled bands; plan in `Research/`). No side panel;
+  `?format=v2a|v2b|v2c&view=list|card&pos=1-5`. Export the PNGs to `Research/stimuli/phase1/` with
+  `uv run --with playwright==1.65.3 python -I demos/quality-study/export.py`.
+  Tests: `node --test demos/quality-study/*.test.js`.
+
 - `demos/quality-badging/`: "Provider Quality Badging", a copy of the tiering demo to try
   quality badging for clients without provider tiers (no Preferred / Standard anywhere), and to try
   versions of the provider card. Its **Traditional** side is `demos/quality-badging-traditional/`.
