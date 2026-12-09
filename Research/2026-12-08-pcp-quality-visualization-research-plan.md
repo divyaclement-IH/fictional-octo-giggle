@@ -136,7 +136,7 @@ All three formats carry the band words because Phase 2 uses them; Phase 1 tests 
 
 **Icon array edge cases:** a 62nd-percentile doctor shows 6 filled circles and "Average"; a 48th-percentile doctor shows 5. Scores stay as they are, because real doctors sit near band edges and this tension will exist in production. Code "5 or 6 of 10 read as above average" as a named misreading, so we can see how much of V2b's misreading comes from it.
 
-**Decision rule:** highest accuracy on *both* doctors and lowest misreading rate wins; ties go to the format that fits the 335px card best; preference only breaks a remaining tie.
+**Decision rule** *(v3.2)*: highest accuracy on the **position 3 ("about the same")** doctor and lowest misreading rate wins; position 2 is a sanity check. Ties go to the lowest confident-and-wrong rate (wrong answer with certainty 4–5), then to the format that fits the 335px card best; preference only breaks a remaining tie. Full flow, data-quality rules, and pilot: `2026-12-08-phase1-maze-study-script_v4.md`.
 
 **What 60 per arm can do:** separate formats that differ by about 25 points in accuracy. Enough to pick between a decent and a weaker format; two close formats may tie, in which case the tiebreakers apply.
 
