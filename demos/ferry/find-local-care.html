@@ -773,6 +773,13 @@ html.embed .device .sheet-layer{--home-room:0px}
 .rs-gather{flex:none;align-self:center;min-height:36px;padding:var(--space-xs) var(--space-m);border:0;border-radius:24px;background:var(--surface-brand-strongest);font:var(--type-body-2-medium);color:#fff;white-space:nowrap}
 .rs-gather:hover{background:var(--surface-brand-strong)}
 .rs-gather.m-only{align-self:flex-start;margin-top:var(--space-s)}
+/* V2: the map on the left (458 × 718, no plan key), the other providers on the right */
+.device.desktop .rs-cols.v2 .rs-head{padding:0}
+.device.desktop .rs-cols.v2 .rs-list.rest{margin-top:14px}
+.rs-side.v2{margin-top:0}
+.rs-dmap.tall{height:718px}
+.rs-dmap.tall img{left:-1178.16px;top:-412.05px;width:2081.21px;height:1363.21px}
+.device.mobile .rs-cols.v2 .rs-list.rest{padding:0 20px}
 .rs-reco.other{background:var(--surface-neutral-weakest);border-top:1px solid #CDCDCD;border-bottom:1px solid #CDCDCD}
 .rs-track{position:relative}
 .rc.cmp{transition:box-shadow .2s ease}
@@ -2031,7 +2038,7 @@ go(0); fit(); setTimeout(applyScreenLink, 0);
   /* Results page version (Ferry › Configure): v1 Top matches list (node 103:2393) · v2 Recommended carousel (node 176:3711).
      V2's carousel mixes why each provider is recommended: the closest provider (Dr. Johnson, 0.6 mi, also preferred), a nearby
      standard provider (Dr. Okafor, 1.1 mi) and preferred providers. The rest are listed below it, beside the map. */
-  let RESULTS = /^v[12]$/.test(new URLSearchParams(location.search).get("results") || "") ? new URLSearchParams(location.search).get("results") : "v1";
+  let RESULTS = /^v[123]$/.test(new URLSearchParams(location.search).get("results") || "") ? new URLSearchParams(location.search).get("results") : "v1";
   const RECO = [TOP[0], TOP[2], TOP[1], OTHER[2]];   // the top choices (distinctive pins on the map): preferred providers first, the standard provider last
   const REST = [OTHER[0], OTHER[1], OTHER[3]];
   const specWord = q => /ortho/i.test(q) ? "orthopedic" : String(q || "").trim().toLowerCase();
@@ -2046,7 +2053,7 @@ go(0); fit(); setTimeout(applyScreenLink, 0);
       <span class="rs-right">${img("map-trifold.svg", 24, 24, "m-only")}</span>
     </div></div>
     <div class="rs-filters d-only"><div class="rs-fwrap">${filter("Gender", "Any")}${filter("Distance", "Best nearby")}${filter("Languages spoken", "Any")}</div></div>
-    <div class="scroll rs-scroll">${RESULTS === "v2" ? v2Body(where) : `
+    <div class="scroll rs-scroll">${RESULTS === "v3" ? v3Body(where) : RESULTS === "v2" ? v2Body(where) : `
       <div class="rs-map m-only"><img class="rs-map-img" src="${A}map-mobile.png" alt="Map of provider locations"><div class="rs-addr-pill">${img("location-pin.svg", 24, 24)}<span>${where}</span></div></div>
       <div class="rs-cols">
         <div class="rs-main">
@@ -2133,7 +2140,24 @@ go(0); fit(); setTimeout(applyScreenLink, 0);
   }
   // Gather availability: Ferry Health checks every top choice at once (Ferry opens its booking flow for the whole group)
   const gatherBtn = cls => `<button type="button" class="rs-gather ${cls}" data-gather>Gather availability</button>`;
+  /* V2 (Figma GFlC7abN5hL56L0LRkSyJd node 176:3711): the top choices in a carousel, then the map (left) and the other providers (right).
+     Mobile: the map first, then the sheet with the carousel at its top and the other providers below. */
   function v2Body(where){
+    const w = specWord(S.prompt), top = band("top", `Top ${w} doctors near you`, RECO);
+    return `<div class="rs-v2">${mode !== "mobile" ? top : ""}
+      <div class="rs-map m-only"><img class="rs-map-img" src="${A}map-mobile.png" alt="Map of provider locations"><div class="rs-addr-pill">${img("location-pin.svg", 24, 24)}<span>${where}</span></div></div>
+      <div class="rs-cols v2">
+        <aside class="rs-side v2 d-only"><div class="rs-dmap tall"><img src="${A}map-web.png" alt="Map of provider locations"></div></aside>
+        <div class="rs-main">
+          <div class="rs-grab m-only" aria-hidden="true"><i></i></div>
+          ${mode === "mobile" ? top : ""}
+          <div class="rs-head"><div class="rs-tt"><h2>Other ${esc(w)} providers</h2><button type="button" class="rs-filt m-only">Filter</button></div></div>
+          <div class="rs-list rest">${REST.map(p => card(p)).join("")}</div>
+        </div>
+      </div></div>`;
+  }
+  // V3 (Figma Kly5kjB5lTUOjS5V9kq6ew node 493:6743): the wide map, then the two carousels
+  function v3Body(where){
     const w = specWord(S.prompt);
     return `<div class="rs-v2">${mapV2(where)}${band("top", `Top ${w} doctors near you`, RECO)}${band("other", `More ${w} providers`, REST)}</div>`;
   }
@@ -2173,10 +2197,10 @@ go(0); fit(); setTimeout(applyScreenLink, 0);
     document.querySelectorAll("#flcResults .rc-hi").forEach(x => x.classList.remove("rc-hi"));
     c.classList.add("rc-hi"); setTimeout(() => c.classList.remove("rc-hi"), 1800);
   }
-  addEventListener("resize", () => { const b = $("#flcResults"); if (b && RESULTS === "v2") placePins(b); });
+  addEventListener("resize", () => { const b = $("#flcResults"); if (b && RESULTS === "v3") placePins(b); });
   // the map's framing and pin sizes follow the device, so V2 redraws on a device switch
   const modeBase = applyMode;
-  applyMode = function(m){ const was = mode; modeBase(m); if (m !== was && RESULTS === "v2" && S.mode !== "ai") renderConvo(); };
+  applyMode = function(m){ const was = mode; modeBase(m); if (m !== was && RESULTS !== "v1" && S.mode !== "ai") renderConvo(); };
   const baseConvo = renderConvo;
   renderConvo = function(){
     baseConvo();
@@ -2188,7 +2212,7 @@ go(0); fit(); setTimeout(applyScreenLink, 0);
     const sc = box.querySelector(".rs-scroll"), top = sc ? sc.scrollTop : 0;
     box.innerHTML = resultsHTML();
     box.querySelector(".rs-scroll").scrollTop = top;
-    if (RESULTS === "v2") v2After(box);
+    if (RESULTS !== "v1") v2After(box);
   };
   $("#convo").addEventListener("click", e => {
     if (e.target.closest(".rs-back")){ go(stepId("classic"), true); return; }
