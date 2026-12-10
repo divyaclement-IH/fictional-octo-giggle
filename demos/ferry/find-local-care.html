@@ -742,7 +742,7 @@ html.embed .device .sheet-layer{--home-room:0px}
 .rs-reco{background:var(--surface-brand-weakest);padding:40px 0 var(--space-l)}
 .rs-reco-h{display:flex;align-items:flex-start;gap:var(--space-m)}
 .device.desktop .rs-reco-h{width:1120px;margin:0 auto var(--space-l);padding:0 var(--space-l);box-sizing:border-box}
-.device.mobile .rs-reco{margin-top:var(--space-2xs);padding:var(--space-l) 0}
+.device.mobile .rs-reco{padding:var(--space-l) 0}
 .device.mobile .rs-reco-h{margin:0 0 var(--space-m);padding:0 20px}
 .rs-reco-t{flex:1 0 0;min-width:0;display:flex;flex-direction:column}
 .rs-reco-t h2{font:var(--type-title-3);color:var(--text-primary)}
@@ -768,12 +768,32 @@ html.embed .device .sheet-layer{--home-room:0px}
 .rc.cmp .rc-addr{gap:0}
 .rc.cmp .rc-dist{color:var(--text-success-base)}
 .rc.cmp .rbtn.sec{color:var(--text-brand-strong)}
-.device.desktop .rs-cols.v2 .rs-head{padding:0}
-.device.desktop .rs-cols.v2 .rs-list.rest{margin-top:14px}
-.rs-side.v2{margin-top:0}
-.rs-dmap.tall{height:718px}
-.rs-dmap.tall img{left:-1178.16px;top:-412.05px;width:2081.21px;height:1363.21px}
-.device.mobile .rs-cols.v2 .rs-list.rest{padding:0 20px}
+/* V2 groupings (Figma Kly5kjB5lTUOjS5V9kq6ew node 493:6743): the second band is neutral weakest with #CDCDCD hairlines above and below */
+.rs-v2{position:relative}
+.rs-reco.other{background:var(--surface-neutral-weakest);border-top:1px solid #CDCDCD;border-bottom:1px solid #CDCDCD}
+.rs-track{position:relative}
+.rc.cmp{transition:box-shadow .2s ease}
+.rc.rc-hi{box-shadow:0 0 0 2px var(--border-brand-base)}
+/* full-width map above the carousels: an illustration with pins placed by placePins() */
+.rs-wmap{position:relative;height:360px;overflow:hidden;background:#EEF0EA;border-bottom:1px solid var(--border-weakest)}
+.device.mobile .rs-wmap{height:260px}
+.rs-wmap-art{position:absolute;inset:0;display:block;width:100%;height:100%}
+.mpin{position:absolute;z-index:1;display:grid;place-items:center;width:32px;height:32px;margin:0;padding:0;box-sizing:border-box;transform:translate(-50%, calc(-100% - 8px));transform-origin:50% calc(100% + 8px);
+  border:2px solid var(--border-brand-base);border-radius:50%;background:var(--surface-neutral-primary);box-shadow:0 1px 4px rgba(0,0,0,.18);font:700 12px/16px var(--ff);color:var(--text-brand-base);transition:scale .15s ease}
+.mpin::after{content:"";position:absolute;left:50%;bottom:-10px;width:2px;height:8px;margin-left:-1px;background:var(--border-brand-base)}
+.mpin.top{z-index:2;width:42px;height:42px;transform:translate(-50%, calc(-100% - 11px));transform-origin:50% calc(100% + 11px);border:3px solid #fff;background:var(--surface-brand-strongest);box-shadow:0 2px 8px rgba(0,16,72,.35);font-size:14px;color:#fff}
+.mpin.top::after{bottom:-14px;width:3px;height:10px;margin-left:-1.5px;background:var(--surface-brand-strongest)}
+.mpin .mstar{position:absolute;top:-7px;right:-7px;display:grid;place-items:center;width:18px;height:18px;box-sizing:border-box;border:2px solid #fff;border-radius:50%;background:var(--surface-accentOne-base)}
+.mpin:hover,.mpin.on{z-index:3;scale:1.12}
+.rs .mpin:focus-visible{outline-offset:3px}
+.device.mobile .mpin{width:28px;height:28px;font-size:11px}
+.device.mobile .mpin.top{width:36px;height:36px;font-size:12px}
+.myou{position:absolute;width:16px;height:16px;box-sizing:border-box;transform:translate(-50%,-50%);border:3px solid #fff;border-radius:50%;background:var(--surface-brand-base);box-shadow:0 0 0 6px rgba(0,18,231,.15),0 1px 3px rgba(0,0,0,.3)}
+.mlegend{position:absolute;right:12px;bottom:12px;z-index:4;display:flex;gap:var(--space-m);padding:var(--space-xs) var(--space-s);border-radius:12px;background:var(--surface-neutral-primary);box-shadow:0 1px 4px rgba(0,0,0,.12);font:500 12px/16px var(--ff);color:var(--text-secondary)}
+.mlegend span{display:flex;align-items:center;gap:6px}
+.rs-wmap .rs-addr-pill{z-index:4}
+.mlegend .lg{display:grid;place-items:center;width:14px;height:14px;box-sizing:border-box;border:2px solid var(--border-brand-base);border-radius:50%;background:var(--surface-neutral-primary)}
+.mlegend .lg.top{width:16px;height:16px;border:0;background:var(--surface-brand-strongest)}
 </style>
 </head>
 <body>
@@ -1997,7 +2017,7 @@ go(0); fit(); setTimeout(applyScreenLink, 0);
         <span class="rc-t"><b>${esc(p.name)}</b><span>${esc(p.spec)}</span></span></span>
         <button type="button" class="rc-bm" data-rc-save="${esc(p.name)}" aria-pressed="${SAVED_NOW.has(p.name)}" aria-label="Save ${esc(p.name)}">${c ? markC(p) : mark(p)}</button>
       </div>
-      <div class="rc-chips">${p.pref ? `<span class="rchip pref">Preferred provider: <b>$${COPAY.pref} copay</b></span>` : `<span class="rchip std">Standard Provider: $${COPAY.std} copay</span>`}<span class="rchip net">${img("check-circle.svg", 12, 12)}In-network</span></div>
+      <div class="rc-chips">${p.pref ? `<span class="rchip pref">Preferred provider: <b>$${COPAY.pref} copay</b></span>` : (c ? `<span class="rchip std">Standard provider: <b>$${COPAY.std} copay</b></span>` : `<span class="rchip std">Standard Provider: $${COPAY.std} copay</span>`)}<span class="rchip net">${img("check-circle.svg", 12, 12)}In-network</span></div>
       <p class="rc-sum">${esc(p.summary)}</p>
       <div class="rc-div" role="presentation"></div>
       <div class="rc-loc"><span class="rc-addr"><b>${esc(p.clinic)}</b><span>${esc(p.address)}</span></span><b class="rc-dist">${p.dist}</b></div>
@@ -2009,10 +2029,10 @@ go(0); fit(); setTimeout(applyScreenLink, 0);
      V2's carousel mixes why each provider is recommended: the closest provider (Dr. Johnson, 0.6 mi, also preferred), a nearby
      standard provider (Dr. Okafor, 1.1 mi) and preferred providers. The rest are listed below it, beside the map. */
   let RESULTS = /^v[12]$/.test(new URLSearchParams(location.search).get("results") || "") ? new URLSearchParams(location.search).get("results") : "v1";
-  const RECO = [TOP[0], OTHER[2], TOP[2], TOP[1]];
+  const RECO = [TOP[0], OTHER[2], TOP[2], TOP[1]];   // the top choices: distinctive pins on the map
   const REST = [OTHER[0], OTHER[1], OTHER[3]];
   const specWord = q => /ortho/i.test(q) ? "orthopedic" : String(q || "").trim().toLowerCase();
-  let carX = 0;
+  const carX = { top:0, other:0 };
   function resultsHTML(){
     const title = esc(S.prompt || "Search results"), where = esc(S.prefs.location || FERRY_CITY);
     const filter = (l, v) => `<button type="button" class="rs-filter"><span class="lbl">${l}</span><span class="val">${v}<span class="chev">${img("chevron-filter.svg", 13.3333, 13.3333)}</span></span></button>`;
@@ -2023,10 +2043,9 @@ go(0); fit(); setTimeout(applyScreenLink, 0);
       <span class="rs-right">${img("map-trifold.svg", 24, 24, "m-only")}</span>
     </div></div>
     <div class="rs-filters d-only"><div class="rs-fwrap">${filter("Gender", "Any")}${filter("Distance", "Best nearby")}${filter("Languages spoken", "Any")}</div></div>
-    <div class="scroll rs-scroll">
-      ${RESULTS === "v2" && mode !== "mobile" ? recoHTML() : ""}
+    <div class="scroll rs-scroll">${RESULTS === "v2" ? v2Body(where) : `
       <div class="rs-map m-only"><img class="rs-map-img" src="${A}map-mobile.png" alt="Map of provider locations"><div class="rs-addr-pill">${img("location-pin.svg", 24, 24)}<span>${where}</span></div></div>
-      ${RESULTS === "v2" ? colsV2() : `<div class="rs-cols">
+      <div class="rs-cols">
         <div class="rs-main">
           <div class="rs-grab m-only" aria-hidden="true"><i></i></div>
           <div class="rs-head"><div class="rs-tt"><h2>Top matches</h2><button type="button" class="rs-link d-only">How this works</button><button type="button" class="rs-filt m-only">Filter</button></div>
@@ -2051,38 +2070,108 @@ go(0); fit(); setTimeout(applyScreenLink, 0);
       </div>`}
     </div>`;
   }
-  // V2: recommended providers in a horizontal carousel (174:3565), above the list and map
-  function recoHTML(){
-    const w = specWord(S.prompt);
-    return `<section class="rs-reco" aria-label="Recommended providers">
+  /* V2 (Ferry Agentic Scheduling, Figma Kly5kjB5lTUOjS5V9kq6ew node 493:6743): a full-width map above two provider carousels,
+     "Top … doctors near you" (band 493:6757, brand weakest) and "Other … providers" (band 493:8442, neutral weakest with hairlines).
+     The map is an illustration of Pittsburgh drawn here (rivers, parks, main roads, neighborhoods), not a map service, so it can run
+     wider than the V1 map image. Pins sit on top as buttons: top choices get a filled navy pin with a star, other providers the outline pin. */
+  const smooth = () => matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+  const GEO = {   // where each clinic sits in the illustration's 1600 × 480 space
+    "Dr. Alex Johnson, MD":[632,252], "Dr. Daniel Okafor, MD":[752,224], "Dr. Emily Tran, NP":[712,284], "Dr. Jessica Yu, MD":[905,306],
+    "Dr. Hannah Kim, MD":[455,420], "Dr. Marcus Reed, DO":[1010,238], "Dr. Rachel Green, PA-C":[548,392] };
+  const YOU = [668, 262];   // Riley's location: Pittsburgh, PA
+  const VIEW = { desktop:[0, 0, 1600, 480], mobile:[380, 0, 700, 480] };   // web shows the whole width; mobile frames the pins
+  const STAR = s => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg>`;
+  const MAP_ART = (() => {
+    const path = (d, w, c, x = "") => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${x}/>`;
+    let grid = "";   // a faint street grid; the rivers drawn after it cover the parts in the water
+    for (let x = -200; x < 1800; x += 46) grid += `<path d="M${x} -10 l-120 500"/>`;
+    for (let y = 10; y < 540; y += 42) grid += `<path d="M-10 ${y} l1620 -64"/>`;
+    const OHIO = "M560 248 C470 226 380 200 300 196 S120 170 -20 150";
+    const ALLEGHENY = "M560 248 C640 214 700 196 790 172 S980 128 1100 118 S1400 70 1620 52";
+    const MON = "M560 248 C640 300 700 340 790 360 S960 400 1080 420 S1380 450 1620 470";
+    const hwy = d => path(d, 12, "#E3D8C0") + path(d, 8, "#FFFFFF");
+    const label = (x, y, t) => `<text x="${x}" y="${y}" text-anchor="middle">${t}</text>`;
+    const river = (x, y, r, t) => `<text x="${x}" y="${y}" text-anchor="middle" transform="rotate(${r} ${x} ${y})">${t}</text>`;
+    return `<rect x="-400" y="-200" width="2400" height="900" fill="#EEF0EA"/>
+      <g stroke="#FFFFFF" stroke-width="2.2" fill="none" opacity=".85">${grid}</g>
+      <g fill="#D6E9CF"><ellipse cx="700" cy="88" rx="56" ry="30"/><ellipse cx="1180" cy="168" rx="56" ry="26"/><ellipse cx="975" cy="336" rx="60" ry="28"/><ellipse cx="1150" cy="330" rx="40" ry="52"/><ellipse cx="300" cy="300" rx="70" ry="36"/><ellipse cx="1400" cy="250" rx="80" ry="40"/><circle cx="572" cy="248" r="12"/></g>
+      ${path(OHIO, 44, "#B6D5E8")}${path(ALLEGHENY, 34, "#B6D5E8")}${path(MON, 38, "#B6D5E8")}
+      ${hwy("M620 262 C760 300 860 300 960 310 S1200 330 1620 345")}${hwy("M590 262 C520 300 440 330 330 360 S120 420 -20 450")}${hwy("M600 232 C590 170 570 110 540 -20")}${hwy("M610 196 C720 160 860 120 1000 96 S1300 50 1620 14")}${hwy("M600 290 C590 340 560 380 530 420 S480 480 470 500")}
+      ${path("M640 240 C760 226 900 228 1010 225 S1200 205 1400 200", 5, "#FFFFFF")}${path("M650 268 C760 285 860 296 960 300 S1100 290 1250 300", 5, "#FFFFFF")}
+      <g font-family="Figtree, sans-serif" font-size="12" font-weight="600" letter-spacing=".08em" fill="#69747A">
+        ${label(520, 176, "NORTH SIDE")}${label(830, 196, "STRIP DISTRICT")}${label(975, 170, "LAWRENCEVILLE")}${label(948, 258, "BLOOMFIELD")}
+        ${label(1070, 270, "SHADYSIDE")}${label(1180, 222, "EAST LIBERTY")}${label(890, 345, "OAKLAND")}${label(1080, 372, "SQUIRREL HILL")}
+        ${label(850, 432, "SOUTH SIDE")}${label(600, 336, "MT. WASHINGTON")}${label(430, 290, "WEST END")}${label(600, 452, "MT. LEBANON")}
+      </g>
+      <g font-family="Figtree, sans-serif" font-size="12" font-style="italic" font-weight="500" fill="#4E86A8">
+        ${river(1260, 84, -8, "Allegheny River")}${river(1250, 448, 5, "Monongahela River")}${river(330, 188, 7, "Ohio River")}
+      </g>`;
+  })();
+  const pinHTML = (p, top) => { const [x, y] = GEO[p.name] || YOU;
+    return `<button type="button" class="mpin${top ? " top" : ""}" data-pin="${esc(p.name)}" data-x="${x}" data-y="${y}" aria-label="${esc(p.name)}${top ? ", top choice" : ""}, ${p.dist}">${top ? `<i class="mstar">${STAR(10)}</i>` : ""}<span>${initials(p.name.split(",")[0])}</span></button>`; };
+  function mapV2(where){
+    const [vx, vy, vw, vh] = VIEW[mode === "mobile" ? "mobile" : "desktop"];
+    return `<div class="rs-wmap" role="region" aria-label="Map of provider locations">
+      <svg class="rs-wmap-art" viewBox="${vx} ${vy} ${vw} ${vh}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${MAP_ART}</svg>
+      <span class="myou" data-x="${YOU[0]}" data-y="${YOU[1]}" aria-hidden="true"></span>
+      ${REST.map(p => pinHTML(p, false)).join("")}${RECO.map(p => pinHTML(p, true)).join("")}
+      <div class="rs-addr-pill m-only">${img("location-pin.svg", 24, 24)}<span>${where}</span></div>
+      <div class="mlegend"><span><i class="lg top">${STAR(8)}</i>Top choices</span><span><i class="lg"></i>Other providers</span></div>
+    </div>`;
+  }
+  function band(g, title, list){
+    return `<section class="rs-reco ${g}" aria-label="${esc(title)}">
       <div class="rs-reco-h">
-        <div class="rs-reco-t"><h2>Top ${esc(w)} doctors near you</h2><p>We rank providers based on how well they match your preferences and their overall quality of care.</p></div>
-        <div class="rs-arrows d-only"><button type="button" class="rs-arw prev" data-car="-1" aria-label="Previous providers">${img("arrow-right.svg", 16, 16)}</button><button type="button" class="rs-arw next" data-car="1" aria-label="Next providers">${img("arrow-right.svg", 16, 16)}</button></div>
+        <div class="rs-reco-t"><h2>${esc(title)}</h2><p>We rank providers based on how well they match your preferences and their overall quality of care.</p></div>
+        <div class="rs-arrows d-only"><button type="button" class="rs-arw prev" data-rcar="-1" data-group="${g}" aria-label="Previous providers">${img("arrow-right.svg", 16, 16)}</button><button type="button" class="rs-arw next" data-rcar="1" data-group="${g}" aria-label="Next providers">${img("arrow-right.svg", 16, 16)}</button></div>
       </div>
-      <div class="rs-track" tabindex="0" aria-label="Top ${esc(w)} doctors, scroll sideways for more">${RECO.map(p => card(p, true)).join("")}</div>
+      <div class="rs-track" data-group="${g}" tabindex="0" aria-label="${esc(title)}, scroll sideways for more">${list.map(p => card(p, true)).join("")}</div>
     </section>`;
   }
-  // V2: the other providers (176:4809) beside a taller map (176:3869); no plan key
-  function colsV2(){
+  function v2Body(where){
     const w = specWord(S.prompt);
-    return `<div class="rs-cols v2">
-        <div class="rs-main">
-          <div class="rs-grab m-only" aria-hidden="true"><i></i></div>
-          ${mode === "mobile" ? recoHTML() : ""}
-          <div class="rs-head"><div class="rs-tt"><h2>Other ${esc(w)} providers</h2><button type="button" class="rs-filt m-only">Filter</button></div></div>
-          <div class="rs-list rest">${REST.map(p => card(p)).join("")}</div>
-        </div>
-        <aside class="rs-side v2 d-only"><div class="rs-dmap tall"><img src="${A}map-web.png" alt="Map of provider locations"></div></aside>
-      </div>`;
+    return `<div class="rs-v2">${mapV2(where)}${band("top", `Top ${w} doctors near you`, RECO)}${band("other", `Other ${w} providers`, REST)}</div>`;
   }
-  // V2 places the carousel by device: above the list and map on web, at the top of the sheet under the map on mobile
+  // pins: the SVG fills the map with "slice", so a clinic's spot is its map position scaled the same way
+  function placePins(box){
+    const map = box.querySelector(".rs-wmap"); if (!map) return;
+    const [vx, vy, vw, vh] = VIEW[mode === "mobile" ? "mobile" : "desktop"];
+    const W = map.clientWidth, H = map.clientHeight, k = Math.max(W / vw, H / vh);
+    const ox = (W - vw * k) / 2 - vx * k, oy = (H - vh * k) / 2 - vy * k;
+    map.querySelectorAll("[data-x]").forEach(el => { el.style.left = (ox + el.dataset.x * k) + "px"; el.style.top = (oy + el.dataset.y * k) + "px"; });
+  }
+  const carSync = t => {
+    const max = t.scrollWidth - t.clientWidth - 1;
+    document.querySelectorAll(`#flcResults [data-rcar][data-group="${t.dataset.group}"]`).forEach(b => { b.disabled = b.dataset.rcar < 0 ? t.scrollLeft <= 0 : t.scrollLeft >= max; });
+  };
+  const pinFor = name => document.querySelector(`#flcResults [data-pin="${CSS.escape(name)}"]`);
+  function v2After(box){
+    box.querySelectorAll(".rs-track").forEach(t => {
+      const g = t.dataset.group; t.scrollLeft = carX[g] || 0;
+      t.addEventListener("scroll", () => { carX[g] = t.scrollLeft; carSync(t); }, { passive:true });
+      requestAnimationFrame(() => carSync(t));
+    });
+    // a card and its pin light up together
+    box.querySelectorAll(".rs-track .rc").forEach(c => {
+      const on = v => { const p = pinFor(c.getAttribute("aria-label")); if (p) p.classList.toggle("on", v); };
+      c.addEventListener("mouseenter", () => on(true)); c.addEventListener("mouseleave", () => on(false));
+    });
+    placePins(box); requestAnimationFrame(() => placePins(box));
+  }
+  // tapping a pin brings its card into view in its carousel
+  function showOnCard(name){
+    const c = document.querySelector(`#flcResults .rs-track .rc[aria-label="${CSS.escape(name)}"]`); if (!c) return;
+    const t = c.closest(".rs-track"), sec = c.closest(".rs-reco"), sc = $("#flcResults .rs-scroll");
+    t.scrollTo({ left: c.offsetLeft - parseFloat(getComputedStyle(t).paddingLeft), behavior: smooth() });
+    const bottom = sec.offsetTop + sec.offsetHeight;
+    if (sec.offsetTop < sc.scrollTop || bottom > sc.scrollTop + sc.clientHeight) sc.scrollTo({ top: Math.max(0, Math.min(sec.offsetTop, bottom - sc.clientHeight)), behavior: smooth() });
+    document.querySelectorAll("#flcResults .rc-hi").forEach(x => x.classList.remove("rc-hi"));
+    c.classList.add("rc-hi"); setTimeout(() => c.classList.remove("rc-hi"), 1800);
+  }
+  addEventListener("resize", () => { const b = $("#flcResults"); if (b && RESULTS === "v2") placePins(b); });
+  // the map's framing and pin sizes follow the device, so V2 redraws on a device switch
   const modeBase = applyMode;
   applyMode = function(m){ const was = mode; modeBase(m); if (m !== was && RESULTS === "v2" && S.mode !== "ai") renderConvo(); };
-  const carSync = () => {
-    const t = $("#flcResults .rs-track"); if (!t) return;
-    const max = t.scrollWidth - t.clientWidth - 1;
-    document.querySelectorAll("#flcResults .rs-arw").forEach(b => { const off = b.dataset.car < 0 ? t.scrollLeft <= 0 : t.scrollLeft >= max; b.disabled = off; });
-  };
   const baseConvo = renderConvo;
   renderConvo = function(){
     baseConvo();
@@ -2094,14 +2183,14 @@ go(0); fit(); setTimeout(applyScreenLink, 0);
     const sc = box.querySelector(".rs-scroll"), top = sc ? sc.scrollTop : 0;
     box.innerHTML = resultsHTML();
     box.querySelector(".rs-scroll").scrollTop = top;
-    const t = box.querySelector(".rs-track");
-    if (t){ t.scrollLeft = carX; t.addEventListener("scroll", () => { carX = t.scrollLeft; carSync(); }, { passive:true }); requestAnimationFrame(carSync); }
+    if (RESULTS === "v2") v2After(box);
   };
   $("#convo").addEventListener("click", e => {
     if (e.target.closest(".rs-back")){ go(stepId("classic"), true); return; }
     const sv = e.target.closest("[data-rc-save]"); if (sv){ const n = sv.dataset.rcSave; SAVED_NOW.has(n) ? SAVED_NOW.delete(n) : SAVED_NOW.add(n); renderConvo(); return; }
     if (e.target.closest(".rs-other")){ otherOpen = !otherOpen; renderConvo(); return; }
-    const arw = e.target.closest("[data-car]"); if (arw){ const t = $("#flcResults .rs-track"); if (t) t.scrollBy({ left: arw.dataset.car * 2 * 328, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); return; }
+    const arw = e.target.closest("[data-rcar]"); if (arw){ const t = $(`#flcResults .rs-track[data-group="${arw.dataset.group}"]`); if (t) t.scrollBy({ left: arw.dataset.rcar * 2 * 328, behavior: smooth() }); return; }
+    const pin = e.target.closest("[data-pin]"); if (pin){ showOnCard(pin.dataset.pin); return; }
   });
   render();
   if (!EMBED) return;
@@ -2109,13 +2198,13 @@ go(0); fit(); setTimeout(applyScreenLink, 0);
   const stepGo = go;
   go = function(i, keep){
     stepGo(i, keep);
-    if (!keep && STEPS[step].id === "results"){ const sc = $("#flcResults .rs-scroll"); if (sc) sc.scrollTop = 0; const t = $("#flcResults .rs-track"); if (t) t.scrollLeft = carX = 0; }
+    if (!keep && STEPS[step].id === "results"){ const sc = $("#flcResults .rs-scroll"); if (sc) sc.scrollTop = 0; carX.top = carX.other = 0; document.querySelectorAll("#flcResults .rs-track").forEach(t => t.scrollLeft = 0); }
     up({ at: STEPS[step].id });
   };
   addEventListener("message", e => {
     const d = e.data; if (!d || !d.ferry) return;
     if (d.mode && d.mode !== mode) applyMode(d.mode);
-    if (d.results && d.results !== RESULTS){ RESULTS = d.results; carX = 0; if (S.mode !== "ai") renderConvo(); }
+    if (d.results && d.results !== RESULTS){ RESULTS = d.results; carX.top = carX.other = 0; if (S.mode !== "ai") renderConvo(); }
     if (d.go){ const k = stepId(d.go); if (k >= 0) go(k); }
   });
   // Ferry runs the walkthrough: its keys (→ ← R M) go to Ferry instead of this page's own steps
