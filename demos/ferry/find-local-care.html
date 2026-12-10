@@ -735,6 +735,45 @@ html.embed .device .sheet-layer{--home-room:0px}
 .rbtn.sec:hover{background:var(--surface-brand-weakest)}
 .rbtn.pri:hover{background:var(--surface-brand-strong)}
 .rs button:focus-visible{outline:2px solid var(--border-brand-strong);outline-offset:2px}
+
+/* ===== V2 results: recommended carousel (Figma node 176:3711 "V5 Web - Pagination") =====
+   Carousel band 174:3565 (brand weakest, header 176:3755, arrows 176:4776 / 176:4780, 316 cards 12 apart),
+   then 176:4810: Other providers (600) beside the map (458 × 718, no plan key). Web only in the design; mobile follows V1's map and sheet. */
+.rs-reco{background:var(--surface-brand-weakest);padding:40px 0 var(--space-l)}
+.rs-reco-h{display:flex;align-items:flex-start;gap:var(--space-m)}
+.device.desktop .rs-reco-h{width:1120px;margin:0 auto var(--space-l);padding:0 var(--space-l);box-sizing:border-box}
+.device.mobile .rs-reco{padding:var(--space-l) 0}
+.device.mobile .rs-reco-h{margin:0 0 var(--space-m);padding:0 20px}
+.rs-reco-t{flex:1 0 0;min-width:0;display:flex;flex-direction:column}
+.rs-reco-t h2{font:var(--type-title-3);color:var(--text-primary)}
+.rs-reco-t p{font:500 16px/24px var(--ff);color:var(--text-primary)}
+.device.mobile .rs-reco-t p{font:var(--type-body-2-medium)}
+.rs-arrows{display:flex!important;gap:var(--space-m);align-self:center}
+.rs-arw{display:grid;place-items:center;width:32px;height:32px;padding:0;border:1px solid var(--text-primary);border-radius:var(--radius-2xl);background:var(--surface-neutral-primary)}
+.rs-arw.prev img{transform:rotate(180deg)}
+.rs-arw:hover:not(:disabled){background:var(--surface-brand-weakest)}
+.rs-arw:disabled{opacity:.35;cursor:default}
+.rs-track{display:flex;align-items:stretch;gap:var(--space-s);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;outline:none}
+.rs-track::-webkit-scrollbar{display:none}
+.device.desktop .rs-track{padding:0 calc((100% - 1120px) / 2 + var(--space-l));scroll-padding:0 calc((100% - 1120px) / 2 + var(--space-l))}
+.device.mobile .rs-track{padding:0 20px;scroll-padding:0 20px}
+.rs-track:focus-visible{outline:2px solid var(--border-brand-strong);outline-offset:-2px}
+.rc.cmp{flex:0 0 316px;box-sizing:border-box;scroll-snap-align:start}
+.device.mobile .rc.cmp{flex-basis:300px}
+.rc.cmp .rc-c{flex:1 0 auto}
+.rc.cmp .rc-h{align-items:flex-start}
+.rc.cmp .rc-who{gap:var(--space-s);align-self:center}
+.rc.cmp .rc-bm{width:40px;height:40px;padding:0;justify-content:center;border-radius:var(--radius-2xl)}
+.rc.cmp.pref .rc-chips{gap:6px}
+.rc.cmp .rc-addr{gap:0}
+.rc.cmp .rc-dist{color:var(--text-success-base)}
+.rc.cmp .rbtn.sec{color:var(--text-brand-strong)}
+.device.desktop .rs-cols.v2 .rs-head{padding:0}
+.device.desktop .rs-cols.v2 .rs-list.rest{margin-top:14px}
+.rs-side.v2{margin-top:0}
+.rs-dmap.tall{height:718px}
+.rs-dmap.tall img{left:-1178.16px;top:-412.05px;width:2081.21px;height:1363.21px}
+.device.mobile .rs-cols.v2 .rs-list.rest{padding:0 20px}
 </style>
 </head>
 <body>
@@ -1950,21 +1989,30 @@ go(0); fit(); setTimeout(applyScreenLink, 0);
   const both = (d, m) => `<span class="d-only">${d}</span><span class="m-only">${m}</span>`;
   const mark = p => SAVED_NOW.has(p.name) ? fresh(ICON["bookmark-filled"].replace('width="24" height="24"', 'width="24" height="24" class="d-only"')) + fresh(ICON["bookmark-filled"].replace('width="24" height="24"', 'width="20" height="20" class="m-only"'))
                                          : img("bookmark-web.svg", 24, 24, "d-only") + img("bookmark-mobile.svg", 20, 20, "m-only");
-  const card = p => `<article class="rc ${p.pref ? "pref" : "std"}" aria-label="${esc(p.name)}">
+  const markC = p => SAVED_NOW.has(p.name) ? fresh(ICON["bookmark-filled"].replace('width="24" height="24"', 'width="20" height="20"')) : img("bookmark-mobile.svg", 20, 20);
+  const card = (p, c) => `<article class="rc ${p.pref ? "pref" : "std"}${c ? " cmp" : ""}" aria-label="${esc(p.name)}">
     <div class="rc-c">
       <div class="rc-h">
-        <span class="rc-who"><span class="rc-av">${p.photo ? `<img class="ph" src="${A}photo-${p.photo}.jpg" alt="">` : `<span class="in" aria-hidden="true">${initials(p.name.split(",")[0])}</span>`}${p.pref ? img("badge-verified-web.svg", 16.0256, 16.6718, "bd d-only") + img("badge-verified-mobile.svg", 16, 16.2173, "bd m-only") : ""}</span>
+        <span class="rc-who"><span class="rc-av">${p.photo ? `<img class="ph" src="${A}photo-${p.photo}.jpg" alt="">` : `<span class="in" aria-hidden="true">${initials(p.name.split(",")[0])}</span>`}${p.pref ? (c ? img("badge-verified-mobile.svg", 16, 16.2173, "bd") : img("badge-verified-web.svg", 16.0256, 16.6718, "bd d-only") + img("badge-verified-mobile.svg", 16, 16.2173, "bd m-only")) : ""}</span>
         <span class="rc-t"><b>${esc(p.name)}</b><span>${esc(p.spec)}</span></span></span>
-        <button type="button" class="rc-bm" data-rc-save="${esc(p.name)}" aria-pressed="${SAVED_NOW.has(p.name)}" aria-label="Save ${esc(p.name)}">${mark(p)}</button>
+        <button type="button" class="rc-bm" data-rc-save="${esc(p.name)}" aria-pressed="${SAVED_NOW.has(p.name)}" aria-label="Save ${esc(p.name)}">${c ? markC(p) : mark(p)}</button>
       </div>
       <div class="rc-chips">${p.pref ? `<span class="rchip pref">Preferred provider: <b>$${COPAY.pref} copay</b></span>` : `<span class="rchip std">Standard Provider: $${COPAY.std} copay</span>`}<span class="rchip net">${img("check-circle.svg", 12, 12)}In-network</span></div>
       <p class="rc-sum">${esc(p.summary)}</p>
       <div class="rc-div" role="presentation"></div>
       <div class="rc-loc"><span class="rc-addr"><b>${esc(p.clinic)}</b><span>${esc(p.address)}</span></span><b class="rc-dist">${p.dist}</b></div>
     </div>
-    <div class="rc-btns"><button type="button" class="rbtn sec" data-provider="${esc(p.name)}">${both("View full profile", "View profile")}</button><button type="button" class="rbtn pri" data-provider="${esc(p.name)}" data-schedule>${both("Schedule appointment", "Schedule")}</button></div>
+    <div class="rc-btns"><button type="button" class="rbtn sec" data-provider="${esc(p.name)}">${c ? "View profile" : both("View full profile", "View profile")}</button><button type="button" class="rbtn pri" data-provider="${esc(p.name)}" data-schedule>${c ? "Schedule" : both("Schedule appointment", "Schedule")}</button></div>
   </article>`;
   let otherOpen = true;
+  /* Results page version (Ferry › Configure): v1 Top matches list (node 103:2393) · v2 Recommended carousel (node 176:3711).
+     V2's carousel mixes why each provider is recommended: the closest provider (Dr. Johnson, 0.6 mi, also preferred), a nearby
+     standard provider (Dr. Okafor, 1.1 mi) and preferred providers. The rest are listed below it, beside the map. */
+  let RESULTS = /^v[12]$/.test(new URLSearchParams(location.search).get("results") || "") ? new URLSearchParams(location.search).get("results") : "v1";
+  const RECO = [TOP[0], OTHER[2], TOP[2], TOP[1]];
+  const REST = [OTHER[0], OTHER[1], OTHER[3]];
+  const specWord = q => /ortho/i.test(q) ? "orthopedic" : String(q || "").trim().toLowerCase();
+  let carX = 0;
   function resultsHTML(){
     const title = esc(S.prompt || "Search results"), where = esc(S.prefs.location || FERRY_CITY);
     const filter = (l, v) => `<button type="button" class="rs-filter"><span class="lbl">${l}</span><span class="val">${v}<span class="chev">${img("chevron-filter.svg", 13.3333, 13.3333)}</span></span></button>`;
@@ -1976,8 +2024,9 @@ go(0); fit(); setTimeout(applyScreenLink, 0);
     </div></div>
     <div class="rs-filters d-only"><div class="rs-fwrap">${filter("Gender", "Any")}${filter("Distance", "Best nearby")}${filter("Languages spoken", "Any")}</div></div>
     <div class="scroll rs-scroll">
+      ${RESULTS === "v2" ? recoHTML() : ""}
       <div class="rs-map m-only"><img class="rs-map-img" src="${A}map-mobile.png" alt="Map of provider locations"><div class="rs-addr-pill">${img("location-pin.svg", 24, 24)}<span>${where}</span></div></div>
-      <div class="rs-cols">
+      ${RESULTS === "v2" ? colsV2() : `<div class="rs-cols">
         <div class="rs-main">
           <div class="rs-grab m-only" aria-hidden="true"><i></i></div>
           <div class="rs-head"><div class="rs-tt"><h2>Top matches</h2><button type="button" class="rs-link d-only">How this works</button><button type="button" class="rs-filt m-only">Filter</button></div>
@@ -1999,9 +2048,37 @@ go(0); fit(); setTimeout(applyScreenLink, 0);
           </div>
           <div class="rs-dmap"><img src="${A}map-web.png" alt="Map of provider locations"></div>
         </aside>
-      </div>
+      </div>`}
     </div>`;
   }
+  // V2: recommended providers in a horizontal carousel (174:3565), above the list and map
+  function recoHTML(){
+    const w = specWord(S.prompt);
+    return `<section class="rs-reco" aria-label="Recommended providers">
+      <div class="rs-reco-h">
+        <div class="rs-reco-t"><h2>Top ${esc(w)} doctors near you</h2><p>We rank providers based on how well they match your preferences and their overall quality of care.</p></div>
+        <div class="rs-arrows d-only"><button type="button" class="rs-arw prev" data-car="-1" aria-label="Previous providers">${img("arrow-right.svg", 16, 16)}</button><button type="button" class="rs-arw next" data-car="1" aria-label="Next providers">${img("arrow-right.svg", 16, 16)}</button></div>
+      </div>
+      <div class="rs-track" tabindex="0" aria-label="Top ${esc(w)} doctors, scroll sideways for more">${RECO.map(p => card(p, true)).join("")}</div>
+    </section>`;
+  }
+  // V2: the other providers (176:4809) beside a taller map (176:3869); no plan key
+  function colsV2(){
+    const w = specWord(S.prompt);
+    return `<div class="rs-cols v2">
+        <div class="rs-main">
+          <div class="rs-grab m-only" aria-hidden="true"><i></i></div>
+          <div class="rs-head"><div class="rs-tt"><h2>Other ${esc(w)} providers</h2><button type="button" class="rs-filt m-only">Filter</button></div></div>
+          <div class="rs-list rest">${REST.map(p => card(p)).join("")}</div>
+        </div>
+        <aside class="rs-side v2 d-only"><div class="rs-dmap tall"><img src="${A}map-web.png" alt="Map of provider locations"></div></aside>
+      </div>`;
+  }
+  const carSync = () => {
+    const t = $("#flcResults .rs-track"); if (!t) return;
+    const max = t.scrollWidth - t.clientWidth - 1;
+    document.querySelectorAll("#flcResults .rs-arw").forEach(b => { const off = b.dataset.car < 0 ? t.scrollLeft <= 0 : t.scrollLeft >= max; b.disabled = off; });
+  };
   const baseConvo = renderConvo;
   renderConvo = function(){
     baseConvo();
@@ -2013,11 +2090,14 @@ go(0); fit(); setTimeout(applyScreenLink, 0);
     const sc = box.querySelector(".rs-scroll"), top = sc ? sc.scrollTop : 0;
     box.innerHTML = resultsHTML();
     box.querySelector(".rs-scroll").scrollTop = top;
+    const t = box.querySelector(".rs-track");
+    if (t){ t.scrollLeft = carX; t.addEventListener("scroll", () => { carX = t.scrollLeft; carSync(); }, { passive:true }); requestAnimationFrame(carSync); }
   };
   $("#convo").addEventListener("click", e => {
     if (e.target.closest(".rs-back")){ go(stepId("classic"), true); return; }
     const sv = e.target.closest("[data-rc-save]"); if (sv){ const n = sv.dataset.rcSave; SAVED_NOW.has(n) ? SAVED_NOW.delete(n) : SAVED_NOW.add(n); renderConvo(); return; }
     if (e.target.closest(".rs-other")){ otherOpen = !otherOpen; renderConvo(); return; }
+    const arw = e.target.closest("[data-car]"); if (arw){ const t = $("#flcResults .rs-track"); if (t) t.scrollBy({ left: arw.dataset.car * 2 * 328, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); return; }
   });
   render();
   if (!EMBED) return;
@@ -2025,12 +2105,13 @@ go(0); fit(); setTimeout(applyScreenLink, 0);
   const stepGo = go;
   go = function(i, keep){
     stepGo(i, keep);
-    if (!keep && STEPS[step].id === "results"){ const sc = $("#flcResults .rs-scroll"); if (sc) sc.scrollTop = 0; }
+    if (!keep && STEPS[step].id === "results"){ const sc = $("#flcResults .rs-scroll"); if (sc) sc.scrollTop = 0; const t = $("#flcResults .rs-track"); if (t) t.scrollLeft = carX = 0; }
     up({ at: STEPS[step].id });
   };
   addEventListener("message", e => {
     const d = e.data; if (!d || !d.ferry) return;
     if (d.mode && d.mode !== mode) applyMode(d.mode);
+    if (d.results && d.results !== RESULTS){ RESULTS = d.results; carX = 0; if (S.mode !== "ai") renderConvo(); }
     if (d.go){ const k = stepId(d.go); if (k >= 0) go(k); }
   });
   // Ferry runs the walkthrough: its keys (→ ← R M) go to Ferry instead of this page's own steps

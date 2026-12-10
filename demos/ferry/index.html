@@ -1341,6 +1341,11 @@ button.h-send{border:0;padding:0;cursor:pointer}
 .fb-label{display:block;margin:0 0 4px;font:700 12px/16px Figtree,sans-serif;color:#3B3B3B}
 .fb-note,.fb-out{width:100%;border:1px solid #C6C6C6;border-radius:12px;padding:8px 12px;font:400 14px/20px Figtree,sans-serif;color:#000;resize:vertical;outline:none;background:#fff}
 .fb-note{height:96px}
+.cfg-sel{position:relative;margin:0 0 24px}
+.cfg-sel select{appearance:none;-webkit-appearance:none;width:100%;height:48px;border:1px solid #C6C6C6;border-radius:12px;padding:0 40px 0 12px;font:500 16px/24px Figtree,sans-serif;color:#000;background:#fff;cursor:pointer;outline:none}
+.cfg-sel select:focus-visible{border-color:#0012E7}
+.cfg-sel::after{content:"";position:absolute;right:16px;top:50%;width:8px;height:8px;margin-top:-6px;border-right:1.5px solid #000;border-bottom:1.5px solid #000;transform:rotate(45deg);pointer-events:none}
+label.seg-label{display:block}
 .fb-note:focus{border-color:#0012E7}
 .fb-out{height:120px;margin-top:8px;font-size:12px;line-height:16px;color:#3B3B3B}
 .fb-out[hidden]{display:none}
@@ -1810,6 +1815,11 @@ body.demo-mode #secFeedback,body.demo-mode #secSpecs{display:none}
           <button type="button" data-ins="onfile" aria-pressed="true">On file</button>
           <button type="button" data-ins="missing" aria-pressed="false">Missing</button>
         </div>
+        <label class="seg-label" for="flcResultsSel">Find Local Care results page</label>
+        <div class="cfg-sel"><select id="flcResultsSel">
+          <option value="v1">V1 · Top matches list</option>
+          <option value="v2">V2 · Recommended carousel</option>
+        </select></div>
         <p class="seg-label" id="fuLabel">Suggested follow-ups</p>
         <div class="seg seg-fu" role="group" aria-label="Suggested follow-up style" id="fuSeg">
           <button type="button" data-fu="links" aria-pressed="true">Links</button>
@@ -2695,7 +2705,8 @@ const FLC_HINT = {
 let flcAt = "search", flcReady = false;   // the step the Find Local Care page is on, as it last reported
 const flcStarted = () => actions.some(a => a.t === "flcOpen");
 const flcPost = m => { const f = document.getElementById("flcFrame"); if (flcReady && f && f.contentWindow) f.contentWindow.postMessage({ferry:1, ...m}, "*"); };
-const flcGo = () => flcPost({go:flcAt, mode});
+let flcResults = "v1";   // Configure › Find Local Care results page: v1 Top matches list · v2 Recommended carousel
+const flcGo = () => flcPost({go:flcAt, mode, results:flcResults});
 function flcStepId(){
   const t = [...FLC_FY].reverse().map(x => "ps" + x).find(psDid); if (t) return "flc" + t.slice(2);
   if (psDid("psProfile")) return "flcProfile";
@@ -2948,7 +2959,7 @@ function renderPanel(note){
   else if (!e && flcStarted()) txt = "That’s the end of Find Local Care 2.0: Riley is back on the search results while Ferry checks Dr. Johnson’s availability.";
   else if (e && e.t === "flcOpen") txt = "That’s the end of Book Appointment. Next, Find Local Care 2.0: back on the homepage, Riley taps “Search for local care” under Get care. (Next opens it.)";
   else if (e && e.t === "flcStep") txt = FLC_HINT[e.id];
-  else if (e && flcStarted() && e.t === "psProfile") txt = "Tap “View full profile” on Dr. Alex Johnson’s card, the first top match (“View profile” on mobile). (Next opens it.)";
+  else if (e && flcStarted() && e.t === "psProfile") txt = flcResults === "v2" ? "Tap “View profile” on Dr. Alex Johnson’s card, the first one in the carousel. (Next opens it.)" : "Tap “View full profile” on Dr. Alex Johnson’s card, the first top match (“View profile” on mobile). (Next opens it.)";
   else if (e && flcStarted() && e.t === "psBack") txt = "Tap the back arrow at the top of Dr. Johnson’s profile to return to the search results. (Next taps it.)";
   else if (!e && psStarted()) txt = (psDid("psWhy") ? "That’s the end of Facility Search." : psDid("psLabs") ? "That’s as far as Facility Search goes for now. Try the quick prompts under the facilities; the steps after this are coming soon." : psDid("psContinue") ? "That’s the end of Book Appointment: Riley is back in the chat while Ferry checks Dr. Johnson’s availability." : "That’s as far as Provider Search goes for now. Try the quick prompts under the matches; the steps after this are coming soon.");
   else if (e.t === "psPhone") txt = "Riley enters their phone number. Tap Next to type it, or type it in the field yourself.";
@@ -3659,7 +3670,7 @@ function nudge(label){
 addEventListener("message", ev => {
   const f = document.getElementById("flcFrame"); if (!f || ev.source !== f.contentWindow) return;
   const d = ev.data || {}; if (!d.flc) return;
-  if (d.ready){ flcReady = true; flcPost({mode}); if (flcStarted()) flcGo(); }
+  if (d.ready){ flcReady = true; flcPost({mode, results:flcResults}); if (flcStarted()) flcGo(); }
   if (d.at && d.at !== flcAt && flcStarted() && !psDid("psProfile")){ flcAt = d.at; renderPanel(); }
   if (d.exit && !busy && !introPlaying){ jumpTo("home"); renderPanel(); }
   if (d.provider && !busy && !introPlaying){
@@ -4812,6 +4823,7 @@ function setFu(s){
   document.querySelectorAll("[data-fu]").forEach(b => b.setAttribute("aria-pressed", b.dataset.fu === s));
 }
 document.querySelectorAll("[data-fu]").forEach(b => b.addEventListener("click", () => setFu(b.dataset.fu)));
+$("#flcResultsSel").addEventListener("change", e => { flcResults = e.target.value; flcPost({results:flcResults}); renderPanel(); });
 setFu("links");
 
 /* ---------- device mode + scaling ---------- */
