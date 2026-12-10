@@ -742,7 +742,7 @@ html.embed .device .sheet-layer{--home-room:0px}
 .rs-reco{background:var(--surface-brand-weakest);padding:40px 0 var(--space-l)}
 .rs-reco-h{display:flex;align-items:flex-start;gap:var(--space-m)}
 .device.desktop .rs-reco-h{width:1120px;margin:0 auto var(--space-l);padding:0 var(--space-l);box-sizing:border-box}
-.device.mobile .rs-reco{padding:var(--space-l) 0}
+.device.mobile .rs-reco{margin-top:var(--space-2xs);padding:var(--space-l) 0}
 .device.mobile .rs-reco-h{margin:0 0 var(--space-m);padding:0 20px}
 .rs-reco-t{flex:1 0 0;min-width:0;display:flex;flex-direction:column}
 .rs-reco-t h2{font:var(--type-title-3);color:var(--text-primary)}
@@ -2024,7 +2024,7 @@ go(0); fit(); setTimeout(applyScreenLink, 0);
     </div></div>
     <div class="rs-filters d-only"><div class="rs-fwrap">${filter("Gender", "Any")}${filter("Distance", "Best nearby")}${filter("Languages spoken", "Any")}</div></div>
     <div class="scroll rs-scroll">
-      ${RESULTS === "v2" ? recoHTML() : ""}
+      ${RESULTS === "v2" && mode !== "mobile" ? recoHTML() : ""}
       <div class="rs-map m-only"><img class="rs-map-img" src="${A}map-mobile.png" alt="Map of provider locations"><div class="rs-addr-pill">${img("location-pin.svg", 24, 24)}<span>${where}</span></div></div>
       ${RESULTS === "v2" ? colsV2() : `<div class="rs-cols">
         <div class="rs-main">
@@ -2068,12 +2068,16 @@ go(0); fit(); setTimeout(applyScreenLink, 0);
     return `<div class="rs-cols v2">
         <div class="rs-main">
           <div class="rs-grab m-only" aria-hidden="true"><i></i></div>
+          ${mode === "mobile" ? recoHTML() : ""}
           <div class="rs-head"><div class="rs-tt"><h2>Other ${esc(w)} providers</h2><button type="button" class="rs-filt m-only">Filter</button></div></div>
           <div class="rs-list rest">${REST.map(p => card(p)).join("")}</div>
         </div>
         <aside class="rs-side v2 d-only"><div class="rs-dmap tall"><img src="${A}map-web.png" alt="Map of provider locations"></div></aside>
       </div>`;
   }
+  // V2 places the carousel by device: above the list and map on web, at the top of the sheet under the map on mobile
+  const modeBase = applyMode;
+  applyMode = function(m){ const was = mode; modeBase(m); if (m !== was && RESULTS === "v2" && S.mode !== "ai") renderConvo(); };
   const carSync = () => {
     const t = $("#flcResults .rs-track"); if (!t) return;
     const max = t.scrollWidth - t.clientWidth - 1;
