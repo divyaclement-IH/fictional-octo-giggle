@@ -770,6 +770,9 @@ html.embed .device .sheet-layer{--home-room:0px}
 .rc.cmp .rbtn.sec{color:var(--text-brand-strong)}
 /* V2 groupings (Figma Kly5kjB5lTUOjS5V9kq6ew node 493:6743): the second band is neutral weakest with #CDCDCD hairlines above and below */
 .rs-v2{position:relative}
+.rs-gather{flex:none;align-self:center;min-height:36px;padding:var(--space-xs) var(--space-m);border:0;border-radius:24px;background:var(--surface-brand-strongest);font:var(--type-body-2-medium);color:#fff;white-space:nowrap}
+.rs-gather:hover{background:var(--surface-brand-strong)}
+.rs-gather.m-only{align-self:flex-start;margin-top:var(--space-s)}
 .rs-reco.other{background:var(--surface-neutral-weakest);border-top:1px solid #CDCDCD;border-bottom:1px solid #CDCDCD}
 .rs-track{position:relative}
 .rc.cmp{transition:box-shadow .2s ease}
@@ -2029,7 +2032,7 @@ go(0); fit(); setTimeout(applyScreenLink, 0);
      V2's carousel mixes why each provider is recommended: the closest provider (Dr. Johnson, 0.6 mi, also preferred), a nearby
      standard provider (Dr. Okafor, 1.1 mi) and preferred providers. The rest are listed below it, beside the map. */
   let RESULTS = /^v[12]$/.test(new URLSearchParams(location.search).get("results") || "") ? new URLSearchParams(location.search).get("results") : "v1";
-  const RECO = [TOP[0], OTHER[2], TOP[2], TOP[1]];   // the top choices: distinctive pins on the map
+  const RECO = [TOP[0], TOP[2], TOP[1], OTHER[2]];   // the top choices (distinctive pins on the map): preferred providers first, the standard provider last
   const REST = [OTHER[0], OTHER[1], OTHER[3]];
   const specWord = q => /ortho/i.test(q) ? "orthopedic" : String(q || "").trim().toLowerCase();
   const carX = { top:0, other:0 };
@@ -2122,15 +2125,17 @@ go(0); fit(); setTimeout(applyScreenLink, 0);
   function band(g, title, list){
     return `<section class="rs-reco ${g}" aria-label="${esc(title)}">
       <div class="rs-reco-h">
-        <div class="rs-reco-t"><h2>${esc(title)}</h2><p>We rank providers based on how well they match your preferences and their overall quality of care.</p></div>
-        <div class="rs-arrows d-only"><button type="button" class="rs-arw prev" data-rcar="-1" data-group="${g}" aria-label="Previous providers">${img("arrow-right.svg", 16, 16)}</button><button type="button" class="rs-arw next" data-rcar="1" data-group="${g}" aria-label="Next providers">${img("arrow-right.svg", 16, 16)}</button></div>
+        <div class="rs-reco-t"><h2>${esc(title)}</h2><p>We rank providers based on how well they match your preferences and their overall quality of care.</p>${g === "top" ? gatherBtn("m-only") : ""}</div>
+        ${g === "top" ? gatherBtn("d-only") : ""}<div class="rs-arrows d-only"><button type="button" class="rs-arw prev" data-rcar="-1" data-group="${g}" aria-label="Previous providers">${img("arrow-right.svg", 16, 16)}</button><button type="button" class="rs-arw next" data-rcar="1" data-group="${g}" aria-label="Next providers">${img("arrow-right.svg", 16, 16)}</button></div>
       </div>
       <div class="rs-track" data-group="${g}" tabindex="0" aria-label="${esc(title)}, scroll sideways for more">${list.map(p => card(p, true)).join("")}</div>
     </section>`;
   }
+  // Gather availability: Ferry Health checks every top choice at once (Ferry opens its booking flow for the whole group)
+  const gatherBtn = cls => `<button type="button" class="rs-gather ${cls}" data-gather>Gather availability</button>`;
   function v2Body(where){
     const w = specWord(S.prompt);
-    return `<div class="rs-v2">${mapV2(where)}${band("top", `Top ${w} doctors near you`, RECO)}${band("other", `Other ${w} providers`, REST)}</div>`;
+    return `<div class="rs-v2">${mapV2(where)}${band("top", `Top ${w} doctors near you`, RECO)}${band("other", `More ${w} providers`, REST)}</div>`;
   }
   // pins: the SVG fills the map with "slice", so a clinic's spot is its map position scaled the same way
   function placePins(box){
@@ -2218,6 +2223,7 @@ go(0); fit(); setTimeout(applyScreenLink, 0);
     // Go back on the search page, and Home or the logo in the desktop header, return to Ferry's homepage
     if (e.target.closest("#search .navbtn.back, .pnav .logo, .pnav nav a:first-child")){ e.preventDefault(); e.stopImmediatePropagation(); up({ exit:1 }); return; }
     const r = e.target.closest("[data-provider]"); if (r) up({ provider: r.dataset.provider, schedule: r.hasAttribute("data-schedule") });
+    if (e.target.closest("[data-gather]")) up({ gather: RECO.map(p => p.name) });
   }, true);
   up({ ready:1, at: STEPS[step].id });
 })();
