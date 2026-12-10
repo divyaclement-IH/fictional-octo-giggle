@@ -1858,7 +1858,8 @@ body.demo-mode #secFeedback,body.demo-mode #secSpecs{display:none}
         <label class="seg-label" for="flcResultsSel">Find Local Care results page</label>
         <div class="cfg-sel"><select id="flcResultsSel">
           <option value="v1">V1 · Top matches list</option>
-          <option value="v2">V2 · Recommended carousel</option>
+          <option value="v2">V2 · Top carousel, map and list</option>
+          <option value="v3">V3 · Wide map and two carousels</option>
         </select></div>
         <label class="seg-label" for="ferryVSel">Ferry experience</label>
         <div class="cfg-sel"><select id="ferryVSel">
@@ -2802,7 +2803,7 @@ const FLC_HINT = {
 let flcAt = "search", flcReady = false;   // the step the Find Local Care page is on, as it last reported
 const flcStarted = () => actions.some(a => a.t === "flcOpen");
 const flcPost = m => { const f = document.getElementById("flcFrame"); if (flcReady && f && f.contentWindow) f.contentWindow.postMessage({ferry:1, ...m}, "*"); };
-let flcResults = "v1";   // Configure › Find Local Care results page: v1 Top matches list · v2 Recommended carousel
+let flcResults = "v1";   // Configure › Find Local Care results page: v1 Top matches list · v2 top carousel, map and list · v3 wide map and two carousels
 const flcGo = () => flcPost({go:flcAt, mode, results:flcResults});
 function flcStepId(){
   const t = [...FLC_FY].reverse().map(x => "ps" + x).find(psDid); if (t) return "flc" + t.slice(2);
@@ -3056,7 +3057,7 @@ function renderPanel(note){
   else if (!e && flcStarted()) txt = "That’s the end of Find Local Care 2.0: Riley is back on the search results while Ferry checks Dr. Johnson’s availability.";
   else if (e && e.t === "flcOpen") txt = "That’s the end of Book Appointment. Next, Find Local Care 2.0: back on the homepage, Riley taps “Search for local care” under Get care. (Next opens it.)";
   else if (e && e.t === "flcStep") txt = FLC_HINT[e.id];
-  else if (e && flcStarted() && e.t === "psProfile") txt = flcResults === "v2" ? "Tap “View profile” on Dr. Alex Johnson’s card, the first one in the carousel. (Next opens it.)" : "Tap “View full profile” on Dr. Alex Johnson’s card, the first top match (“View profile” on mobile). (Next opens it.)";
+  else if (e && flcStarted() && e.t === "psProfile") txt = flcResults !== "v1" ? "Tap “View profile” on Dr. Alex Johnson’s card, the first one in the carousel. (Next opens it.)" : "Tap “View full profile” on Dr. Alex Johnson’s card, the first top match (“View profile” on mobile). (Next opens it.)";
   else if (e && flcStarted() && e.t === "psBack") txt = "Tap the back arrow at the top of Dr. Johnson’s profile to return to the search results. (Next taps it.)";
   else if (!e && psStarted()) txt = (psDid("psWhy") ? "That’s the end of Facility Search." : psDid("psLabs") ? "That’s as far as Facility Search goes for now. Try the quick prompts under the facilities; the steps after this are coming soon." : psDid("psContinue") ? "That’s the end of Book Appointment: Riley is back in the chat while Ferry checks Dr. Johnson’s availability." : "That’s as far as Provider Search goes for now. Try the quick prompts under the matches; the steps after this are coming soon.");
   else if (e.t === "psPhone") txt = "Riley enters their phone number. Tap Next to type it, or type it in the field yourself.";
