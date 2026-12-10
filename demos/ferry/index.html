@@ -2948,7 +2948,7 @@ function renderPanel(note){
   else if (!e && flcStarted()) txt = "That’s the end of Find Local Care 2.0: Riley is back on the search results while Ferry checks Dr. Johnson’s availability.";
   else if (e && e.t === "flcOpen") txt = "That’s the end of Book Appointment. Next, Find Local Care 2.0: back on the homepage, Riley taps “Search for local care” under Get care. (Next opens it.)";
   else if (e && e.t === "flcStep") txt = FLC_HINT[e.id];
-  else if (e && flcStarted() && e.t === "psProfile") txt = "Tap Dr. Alex Johnson in the results to open their profile. (Next opens it.)";
+  else if (e && flcStarted() && e.t === "psProfile") txt = "Tap “View full profile” on Dr. Alex Johnson’s card, the first top match (“View profile” on mobile). (Next opens it.)";
   else if (e && flcStarted() && e.t === "psBack") txt = "Tap the back arrow at the top of Dr. Johnson’s profile to return to the search results. (Next taps it.)";
   else if (!e && psStarted()) txt = (psDid("psWhy") ? "That’s the end of Facility Search." : psDid("psLabs") ? "That’s as far as Facility Search goes for now. Try the quick prompts under the facilities; the steps after this are coming soon." : psDid("psContinue") ? "That’s the end of Book Appointment: Riley is back in the chat while Ferry checks Dr. Johnson’s availability." : "That’s as far as Provider Search goes for now. Try the quick prompts under the matches; the steps after this are coming soon.");
   else if (e.t === "psPhone") txt = "Riley enters their phone number. Tap Next to type it, or type it in the field yourself.";
@@ -3662,7 +3662,12 @@ addEventListener("message", ev => {
   if (d.ready){ flcReady = true; flcPost({mode}); if (flcStarted()) flcGo(); }
   if (d.at && d.at !== flcAt && flcStarted() && !psDid("psProfile")){ flcAt = d.at; renderPanel(); }
   if (d.exit && !busy && !introPlaying){ jumpTo("home"); renderPanel(); }
-  if (d.provider){ const e = expected(); if (e && e.t === "psProfile" && d.provider === PS_PROFILE) act({t:"psProfile"}); else openProviderProfile(d.provider); }
+  if (d.provider && !busy && !introPlaying){
+    // View profile opens the provider's profile; Schedule opens it with Ferry booking. The walkthrough's own taps are recorded as steps.
+    let e = expected();
+    if (e && e.t === "psProfile" && d.provider === PS_PROFILE){ act({t:"psProfile"}); e = expected(); } else openProviderProfile(d.provider);
+    if (d.schedule){ if (e && e.t === "psFerry" && d.provider === PS_PROFILE) act({t:"psFerry"}); else openFerry(d.provider); }
+  }
   if (d.key) document.dispatchEvent(new KeyboardEvent("keydown", {key:d.key, bubbles:true}));
 });
 document.addEventListener("click", ev => {

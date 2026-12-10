@@ -616,14 +616,125 @@ html.embed .scaler{position:static;translate:none;transform:none!important;width
 html.embed .device.mobile,html.embed .device.desktop{width:100%;height:100%;border-radius:0;box-shadow:none!important}
 html.embed .device .fstatus,html.embed .device .fhome,html.embed .device .winbar{display:none!important}
 html.embed .device .sheet-layer{--home-room:0px}
-/* Classic results: provider rows (the Dot provider card, as on Saved providers), each opens the provider's profile in Ferry */
-.screen .res-h{margin:var(--space-xl) 0 var(--space-s);font:var(--type-title-4);color:var(--text-primary)}
-.device.desktop .res{max-width:704px;margin:0 auto}
-.res-list{display:flex;flex-direction:column;gap:var(--space-s)}
-button.res-card{width:100%;text-align:left;cursor:pointer;font-family:var(--ff);color:inherit}
-button.res-card:hover{background:var(--surface-neutral-weakest)}
-button.res-card:focus-visible{outline:2px solid var(--border-brand-strong);outline-offset:-1px}
-.res-card .clinic{font:var(--type-body-2);color:var(--text-secondary)}
+
+/* ===== Classic results: Provider Connect 2027 (Figma GFlC7abN5hL56L0LRkSyJd, node 103:2393) =====
+   Web "V5 Web - Pagination" (63:5015) · mobile "V5A Mobile" (63:5135) · cards "preferred / web / copay only" (86:7948),
+   "preferred / mobile / copay only" (63:5154), "standard / mobile / copay only" (63:5167) */
+#convo.rs-on > .scroll{display:none}
+#convo .rs{display:flex;flex-direction:column;flex:1;min-height:0}
+#convo .rs[hidden]{display:none}
+#convo .rs .scroll.rs-scroll{display:block;flex:1;min-height:0;overflow-y:auto}
+.device.desktop .rs .m-only,.device.mobile .rs .d-only{display:none!important}
+.rs button{font-family:var(--ff);cursor:pointer}
+.rs img{display:block}
+.rs h1,.rs h2,.rs p{margin:0}
+/* secondary nav: back + centered title (web 64 · Title 3) · back + title + map (mobile 56 · Title 4 · 0.5px #C6C6C6 divider) */
+.rs-nav{flex:0 0 64px;border-bottom:1px solid var(--border-weakest);background:var(--surface-neutral-primary)}
+.rs-nav .navc{position:relative;display:flex;align-items:center;justify-content:space-between;height:100%;box-sizing:border-box}
+.device.desktop .rs-nav .navc{width:1120px;margin:0 auto;padding:0 var(--space-l)}
+.rs-back{display:flex;align-items:center;min-width:48px;height:48px;padding:0;border:0;background:none}
+.rs-nav h1{position:absolute;left:50%;transform:translateX(-50%);max-width:403px;font:var(--type-title-3);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text-primary)}
+.rs-right{display:flex;justify-content:flex-end;min-width:48px}
+.device.mobile .rs-nav{flex-basis:56px;border-bottom:.5px solid var(--border-weak)}
+.device.mobile .rs-nav .navc{padding:var(--space-m) var(--space-l)}
+.device.mobile .rs-back{min-width:24px;width:24px;height:24px;justify-content:center}
+.device.mobile .rs-right{min-width:24px}
+.device.mobile .rs-nav h1{font:var(--type-title-4);max-width:230px}
+/* filters bar (web) */
+.rs-filters{flex:0 0 64px;border-bottom:1px solid var(--border-weakest);background:var(--surface-neutral-primary);display:flex!important;align-items:center}
+.rs-fwrap{width:1120px;margin:0 auto;padding:0 var(--space-l);box-sizing:border-box;display:flex;gap:var(--space-l)}
+.rs-filter{flex:1 0 0;min-width:0;display:flex;flex-direction:column;align-items:flex-start;padding:0;border:0;background:none;text-align:left}
+.rs-filter .lbl{font:500 16px/24px var(--ff);color:var(--text-secondary)}
+.rs-filter .val{display:flex;align-items:center;gap:var(--space-xs);font:700 16px/24px var(--ff);color:var(--text-primary)}
+.rs-filter .chev{display:flex;align-items:center;justify-content:center;width:16px;height:16px;transform:rotate(-90deg)}
+/* layout: web two columns in the 1120 container (list 600 · gap 60 · plan key and map 458); mobile map, then a sheet */
+.device.desktop .rs-cols{width:1120px;margin:0 auto;padding:var(--space-l) 0 var(--space-3xl);display:flex;gap:60px;align-items:flex-start}
+.device.desktop .rs-main{flex:0 0 600px}
+.rs-side{flex:0 0 458px;margin-top:15px;display:flex!important;flex-direction:column;gap:32px}
+.device.desktop .rs-side{display:flex}
+.rs-head{padding:0 var(--space-l);display:flex;flex-direction:column;gap:var(--space-2xs)}
+.rs-tt{display:flex;align-items:center;gap:10px}
+.rs-tt h2{flex:1 0 0;min-width:0;font:var(--type-title-3);color:var(--text-primary)}
+.rs-head p{font:var(--type-body-2-medium);color:var(--text-primary)}
+.rs-link{align-self:flex-start;padding:0;border:0;background:none;font:700 14px/20px var(--ff);color:var(--text-brand-base);text-decoration:underline;white-space:nowrap}
+.rs-filt{padding:0;border:0;background:none;font:var(--type-body-2-medium);color:var(--text-primary)}
+.rs-list{display:flex;flex-direction:column;gap:var(--space-s)}
+.device.desktop .rs-list{width:572px;box-sizing:border-box;margin:var(--space-l) 0 0 var(--space-l);padding:10px}   /* the design's 572 frame with 10px around 552 cards */
+.device.desktop .rs-list.other{margin-top:var(--space-s)}
+.rs-list[data-closed]{display:none}
+.rs-other{display:flex!important;align-items:flex-start;gap:var(--space-s);width:552px;margin:var(--space-s) var(--space-l) 0;padding:0;border:0;background:none;text-align:left}
+.rs-other .rs-ot{flex:1 0 0;padding:0 var(--space-l)}
+.rs-other h2{font:var(--type-title-3);color:var(--text-primary)}
+.rs-other img{transition:transform .2s ease}
+.rs-other[aria-expanded="false"] img{transform:rotate(180deg)}
+/* plan key (63:5113) and map (63:5131) */
+.rs-key{display:flex;flex-direction:column;gap:var(--space-s);padding:14px var(--space-m);border:1px solid var(--border-weak);border-radius:4px}
+.rs-key-t{font:700 16px/24px var(--ff);color:var(--text-primary)}
+.rs-key-s{font:var(--type-body-2-medium);color:var(--text-primary)}
+.rs-key-rows{display:flex;flex-direction:column;gap:var(--space-s)}
+.rs-key-row{display:flex;align-items:center;gap:var(--space-xs);font:var(--type-body-2-medium);color:var(--text-secondary);white-space:nowrap}
+.rs-key-row.std{gap:var(--space-m)}
+.kchip{padding:var(--space-2xs) var(--space-s);border-radius:var(--radius-s);font:var(--type-body-2-medium)}
+.kchip.pref{background:var(--surface-accentOne-weak);color:var(--surface-accentOne-strong)}
+.kchip.std{background:var(--surface-warning-weak);color:var(--text-warning-base)}
+.rs-dmap{position:relative;height:582px;overflow:hidden}
+.rs-dmap img{position:absolute;left:-955px;top:-334px;width:1687px;height:1105px;max-width:none;object-fit:cover}
+/* mobile: map (63:5136) with the address (63:5170), then the sheet (63:5138) over it */
+.rs-map{position:relative;height:198px;overflow:hidden}
+.rs-map-img{position:absolute;left:-73px;top:-260px;width:520px;height:1132px;max-width:none;object-fit:cover}
+.rs-addr-pill{position:absolute;left:12px;right:12px;top:17px;display:flex;align-items:center;gap:var(--space-xs);padding:var(--space-m);border-radius:16px;background:#fff;filter:drop-shadow(0 1px 4px #0000000a);font:var(--type-body-2-medium);color:var(--text-secondary)}
+.device.mobile .rs-main{position:relative;margin-top:-108.66px;padding-bottom:var(--space-xl);border-radius:20px 20px 0 0;background:var(--surface-neutral-primary)}
+.rs-grab{height:21px;display:flex!important;justify-content:center}
+.rs-grab i{width:36px;height:5px;margin-top:8px;border-radius:100px;background:#CCCCCC}
+.device.mobile .rs-head{margin-top:var(--space-l);padding:0 28px}
+.device.mobile .rs-head p{margin-bottom:var(--space-2xs)}
+.device.mobile .rs-head .rs-link{margin-top:var(--space-2xs)}
+.device.mobile .rs-head.other{margin-top:var(--space-m);padding:0 20px;display:flex!important}
+.device.mobile .rs-head.other p{max-width:300px;margin-bottom:0}
+.device.mobile .rs-head.other .rs-link{margin-top:2px}
+.device.mobile .rs-list{margin-top:var(--space-m);padding:0 29.5px}
+.device.mobile .rs-list.other{padding:0 20px}
+/* provider card */
+.rc{display:flex;flex-direction:column;gap:var(--space-m);padding:var(--space-m);border:1px solid var(--border-weakest);border-radius:var(--radius-2xl);background:var(--surface-neutral-primary)}
+.rc-c{display:flex;flex-direction:column;gap:var(--space-s)}
+.rc-h{display:flex;align-items:center;gap:var(--space-xs)}
+.rc-who{flex:1 0 0;min-width:0;display:flex;align-items:center;gap:var(--space-xs)}
+.device.mobile .rc-h{align-items:flex-start}
+.device.mobile .rc-who{gap:var(--space-s)}
+.rc-av{position:relative;flex:0 0 48px;width:48px;height:48px;border-radius:46px;display:flex;align-items:flex-end;justify-content:flex-end;box-sizing:border-box}
+.rc.pref .rc-av{border:1px solid var(--border-weakest)}
+.rc-av .ph{position:absolute;inset:0;width:100%;height:100%;border-radius:46px;object-fit:cover}
+.rc-av .in{position:absolute;inset:0;border-radius:46px;display:grid;place-items:center;background:var(--surface-neutral-weak);font:700 20px/32px var(--ff);color:var(--text-primary)}
+.rc-av .bd{position:relative}
+.rc-t{flex:1 0 0;min-width:0;display:flex;flex-direction:column}
+.rc-t b{font:700 16px/24px var(--ff);color:var(--text-primary)}
+.rc-t span{font:var(--type-body-2-medium);color:var(--text-secondary)}
+.rc-bm{flex:none;display:flex;align-items:center;padding:12px 0;border:0;background:none;color:var(--text-primary)}
+.device.mobile .rc-bm{width:40px;height:40px;padding:0;justify-content:center;border-radius:var(--radius-2xl)}
+.rc-chips{display:flex;align-items:center;flex-wrap:wrap;gap:var(--space-2xs)}
+.device.mobile .rc.pref .rc-chips{gap:6px}
+.rchip{display:flex;align-items:center;gap:var(--space-2xs);min-height:24px;box-sizing:border-box;padding:var(--space-2xs) var(--space-xs);border-radius:var(--radius-s);font:500 12px/16px var(--ff);white-space:nowrap}
+.rchip b{font-weight:700}
+.rchip.pref{background:var(--surface-accentOne-weak);color:var(--surface-accentOne-strong)}
+.rchip.std{background:var(--surface-warning-weak);color:var(--text-warning-strong)}
+.rchip.net{background:var(--surface-success-weak);color:var(--text-success-strong)}
+.rc-sum{font:var(--type-body-2-medium);color:var(--text-secondary)}
+.rc-div{height:0;border-top:1px solid var(--border-weakest)}
+.rc-loc{display:flex;align-items:flex-start;gap:var(--space-s);font:14px/20px var(--ff)}
+.rc-addr{flex:1 0 0;min-width:0;display:flex;flex-direction:column;gap:2px}
+.device.mobile .rc-addr{gap:0}
+.rc-addr b{font-weight:700;color:var(--text-primary)}
+.rc-addr span{font-weight:500;color:var(--text-secondary)}
+.rc-dist{font-weight:700;color:var(--text-success-strongest);white-space:nowrap}
+.device.mobile .rc-dist{color:var(--text-success-base)}
+.rc-btns{display:flex;gap:var(--space-xs)}
+.rbtn{flex:1 0 0;min-width:0;min-height:36px;padding:var(--space-xs) var(--space-s);border-radius:24px;font:var(--type-body-2-medium);text-align:center;white-space:nowrap}
+.rbtn.sec{border:1.5px solid var(--border-brand-strong);background:none;color:var(--text-brand-strongest)}
+.device.mobile .rbtn.sec{color:var(--text-brand-strong)}
+.rbtn.pri{border:0;background:var(--surface-brand-strongest);color:#fff}
+.rbtn.sec:hover{background:var(--surface-brand-weakest)}
+.rbtn.pri:hover{background:var(--surface-brand-strong)}
+.rs button:focus-visible{outline:2px solid var(--border-brand-strong);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -1804,7 +1915,9 @@ go(0); fit(); setTimeout(applyScreenLink, 0);
 /* ===== Ferry demo copy (fictional-octo-giggle, demos/ferry) =====
    This is a copy of ConsultingMD/find-local-care-2.0 demos/find-local-care-demo.html (V5), set up to run inside the Ferry demo:
    · Riley's story: the search presets are the shoulder injury from tennis, and the location is Pittsburgh, PA (the Ferry providers)
-   · Classic results list orthopedic providers; tapping one opens that provider's profile in Ferry, where Schedule appointment starts Ferry booking
+   · Classic results follow Provider Connect 2027 (Figma GFlC7abN5hL56L0LRkSyJd, node 103:2393): Top matches and Other top matches
+     provider cards, the plan key and map on web, the map and a sheet on mobile. View profile opens the provider's profile in Ferry;
+     Schedule opens it with Ferry booking
    · ?embed=1: no side panel or device frame (Ferry supplies them); Ferry drives the steps and the device mode by postMessage */
 (function(){
   const EMBED = document.documentElement.classList.contains("embed");
@@ -1816,32 +1929,105 @@ go(0); fit(); setTimeout(applyScreenLink, 0);
   PRESET.dot     = () => { PRESET.build(); S.prompt = query(); S.chat = []; };
   PRESET.classic = () => Object.assign(S, { mode:"classic", selected:[], draft:"Orthopedics" });
   PRESET.results = () => { PRESET.classic(); S.prompt = query(); };
-  /* The same providers, names and clinics as Ferry's Provider Search (PS_PROVIDERS in demos/ferry/index.html) */
-  const RESULTS = [
-    { name:"Dr. Alex Johnson, MD",  spec:"Orthopedic Surgery · Sports Medicine", clinic:"Steel City Orthopedics & Sports Medicine", dist:"0.6 mi", badges:["In-network", "Telehealth"] },
-    { name:"Dr. Daniel Okafor, MD", spec:"Orthopedic Surgery · Sports Medicine", clinic:"Riverside Orthopedic Associates",         dist:"1.1 mi", badges:["In-network"] },
-    { name:"Dr. Emily Tran, NP",    spec:"Orthopedics · Sports Medicine",        clinic:"Healthy Motion Orthopedics",              dist:"1.4 mi", badges:["In-network"] },
-    { name:"Dr. Jessica Yu, MD",    spec:"Orthopedic Surgery · Shoulder & Elbow", clinic:"Three Rivers Orthopedics",               dist:"3 mi",   badges:["In-network"] }
+
+  /* Providers: the same names, clinics, copays and summaries as Ferry's Provider Search (PS_PROVIDERS, PS_COPAY in demos/ferry/index.html) */
+  const A = "assets/find-local-care/";
+  const P = (name, pref, spec, summary, clinic, address, dist, photo) => ({ name, pref, spec, summary, clinic, address, dist, photo });
+  const TOP = [
+    P("Dr. Alex Johnson, MD", true, "Orthopedic Surgery · Sports Medicine", "Specializes in shoulder and sports injuries, starting with conservative care like physical therapy before considering surgery.", "Steel City Orthopedics & Sports Medicine", "425 Penn Ave, Pittsburgh, PA 15222", "0.6 mi", "alex"),
+    P("Dr. Jessica Yu, MD", true, "Orthopedic Surgery · Shoulder & Elbow", "Treats shoulder pain from rotator cuff and labral injuries to arthritis, and walks you through every option before you decide.", "Three Rivers Orthopedics", "3600 Forbes Ave, Pittsburgh, PA 15213", "3 mi"),
+    P("Dr. Emily Tran, NP", true, "Orthopedics · Sports Medicine", "Helps active patients recover from overuse injuries like tennis shoulder with home exercise plans and steady follow-up.", "Healthy Motion Orthopedics", "1350 Locust St, Pittsburgh, PA 15219", "1.4 mi")
   ];
-  const ok = () => fresh(ICON["check-circle-filled"].replace('width="24" height="24"', 'width="12" height="12"'));
+  const OTHER = [
+    P("Dr. Hannah Kim, MD", true, "Orthopedic Surgery · Arthroscopy", "Performs minimally invasive shoulder arthroscopy and guides patients through recovery and getting back to activity.", "South Hills Orthopedic Institute", "1050 Bower Hill Rd, Pittsburgh, PA 15243", "7 mi"),
+    P("Dr. Marcus Reed, DO", false, "Sports Medicine · Orthopedics", "Focuses on non-surgical treatment for joint and muscle injuries, with same-week visits for new shoulder and elbow pain.", "East End Sports Medicine", "5200 Centre Ave, Pittsburgh, PA 15232", "4 mi", "marcus"),
+    P("Dr. Daniel Okafor, MD", false, "Orthopedic Surgery · Sports Medicine", "Sees athletes with shoulder and knee injuries, with on-site X-ray so you can get answers in one visit.", "Riverside Orthopedic Associates", "2000 Smallman St, Pittsburgh, PA 15222", "1.1 mi", "daniel"),
+    P("Dr. Rachel Green, PA-C", false, "Orthopedics · Shoulder", "Focuses on rotator cuff strains and shoulder pain from overuse, with physical therapy-first care plans.", "Mt. Lebanon Orthopedics", "650 Washington Rd, Pittsburgh, PA 15228", "6 mi")
+  ];
+  const COPAY = { pref:40, std:300 };
+  const SAVED_NOW = new Set();
+  const img = (f, w, h, cls) => `<img src="${A}${f}" width="${w}" height="${h}" alt=""${cls ? ` class="${cls}"` : ""}>`;
+  const both = (d, m) => `<span class="d-only">${d}</span><span class="m-only">${m}</span>`;
+  const mark = p => SAVED_NOW.has(p.name) ? fresh(ICON["bookmark-filled"].replace('width="24" height="24"', 'width="24" height="24" class="d-only"')) + fresh(ICON["bookmark-filled"].replace('width="24" height="24"', 'width="20" height="20" class="m-only"'))
+                                         : img("bookmark-web.svg", 24, 24, "d-only") + img("bookmark-mobile.svg", 20, 20, "m-only");
+  const card = p => `<article class="rc ${p.pref ? "pref" : "std"}" aria-label="${esc(p.name)}">
+    <div class="rc-c">
+      <div class="rc-h">
+        <span class="rc-who"><span class="rc-av">${p.photo ? `<img class="ph" src="${A}photo-${p.photo}.jpg" alt="">` : `<span class="in" aria-hidden="true">${initials(p.name.split(",")[0])}</span>`}${p.pref ? img("badge-verified-web.svg", 16.0256, 16.6718, "bd d-only") + img("badge-verified-mobile.svg", 16, 16.2173, "bd m-only") : ""}</span>
+        <span class="rc-t"><b>${esc(p.name)}</b><span>${esc(p.spec)}</span></span></span>
+        <button type="button" class="rc-bm" data-rc-save="${esc(p.name)}" aria-pressed="${SAVED_NOW.has(p.name)}" aria-label="Save ${esc(p.name)}">${mark(p)}</button>
+      </div>
+      <div class="rc-chips">${p.pref ? `<span class="rchip pref">Preferred provider: <b>$${COPAY.pref} copay</b></span>` : `<span class="rchip std">Standard Provider: $${COPAY.std} copay</span>`}<span class="rchip net">${img("check-circle.svg", 12, 12)}In-network</span></div>
+      <p class="rc-sum">${esc(p.summary)}</p>
+      <div class="rc-div" role="presentation"></div>
+      <div class="rc-loc"><span class="rc-addr"><b>${esc(p.clinic)}</b><span>${esc(p.address)}</span></span><b class="rc-dist">${p.dist}</b></div>
+    </div>
+    <div class="rc-btns"><button type="button" class="rbtn sec" data-provider="${esc(p.name)}">${both("View full profile", "View profile")}</button><button type="button" class="rbtn pri" data-provider="${esc(p.name)}" data-schedule>${both("Schedule appointment", "Schedule")}</button></div>
+  </article>`;
+  let otherOpen = true;
+  function resultsHTML(){
+    const title = esc(S.prompt || "Search results"), where = esc(S.prefs.location || FERRY_CITY);
+    const filter = (l, v) => `<button type="button" class="rs-filter"><span class="lbl">${l}</span><span class="val">${v}<span class="chev">${img("chevron-filter.svg", 13.3333, 13.3333)}</span></span></button>`;
+    return `<header class="pnav d-only">${$("#search header.pnav").innerHTML}</header>
+    <div class="rs-nav"><div class="navc">
+      <button type="button" class="rs-back" aria-label="Back to search">${img("arrow-left-web.svg", 22, 22, "d-only")}${img("arrow-left-mobile.svg", 20, 20, "m-only")}</button>
+      <h1>${title}</h1>
+      <span class="rs-right">${img("map-trifold.svg", 24, 24, "m-only")}</span>
+    </div></div>
+    <div class="rs-filters d-only"><div class="rs-fwrap">${filter("Gender", "Any")}${filter("Distance", "Best nearby")}${filter("Languages spoken", "Any")}</div></div>
+    <div class="scroll rs-scroll">
+      <div class="rs-map m-only"><img class="rs-map-img" src="${A}map-mobile.png" alt="Map of provider locations"><div class="rs-addr-pill">${img("location-pin.svg", 24, 24)}<span>${where}</span></div></div>
+      <div class="rs-cols">
+        <div class="rs-main">
+          <div class="rs-grab m-only" aria-hidden="true"><i></i></div>
+          <div class="rs-head"><div class="rs-tt"><h2>Top matches</h2><button type="button" class="rs-link d-only">How this works</button><button type="button" class="rs-filt m-only">Filter</button></div>
+            <p>We rank providers based on how well they match your preferences and their overall quality of care.</p><button type="button" class="rs-link m-only">How this works</button></div>
+          <div class="rs-list top">${TOP.map(card).join("")}</div>
+          <button type="button" class="rs-other d-only" aria-expanded="${otherOpen}"><span class="rs-ot"><h2>Other top matches</h2></span>${img("arrow-down.svg", 24, 24)}</button>
+          <div class="rs-head other m-only"><div class="rs-tt"><h2>Other top matches</h2><button type="button" class="rs-filt">Filter</button></div>
+            <p>Providers are ranked based on your preferences</p><button type="button" class="rs-link">How this works</button></div>
+          <div class="rs-list other"${otherOpen ? "" : " data-closed"}>${OTHER.map(card).join("")}</div>
+        </div>
+        <aside class="rs-side d-only">
+          <div class="rs-key">
+            <p class="rs-key-t">Included Health Plan Key*</p>
+            <p class="rs-key-s">Both tiers shown below are in-network.</p>
+            <div class="rs-key-rows">
+              <div class="rs-key-row"><span class="kchip pref">Preferred provider</span>${img("plan-key-badge.svg", 16, 16)}<span>Highest quality standards, lower copay</span></div>
+              <div class="rs-key-row std"><span class="kchip std">Standard provider</span><span>Covered, usually a higher copay</span></div>
+            </div>
+          </div>
+          <div class="rs-dmap"><img src="${A}map-web.png" alt="Map of provider locations"></div>
+        </aside>
+      </div>
+    </div>`;
+  }
   const baseConvo = renderConvo;
   renderConvo = function(){
     baseConvo();
+    const convo = $("#convo"), on = S.mode !== "ai";
     let box = $("#flcResults");
-    if (!box){ box = document.createElement("section"); box.id = "flcResults"; box.className = "res"; box.setAttribute("aria-label", "Search results"); $("#convo .cstart").after(box); }
-    box.hidden = S.mode === "ai";
-    if (box.hidden) return;
-    box.innerHTML = `<h2 class="res-h">${RESULTS.length} providers near ${esc(S.prefs.location || FERRY_CITY)}</h2><div class="res-list">` +
-      RESULTS.map(p => `<button type="button" class="pcard res-card" data-provider="${esc(p.name)}" aria-label="View ${esc(p.name)}’s profile">
-        <span class="ph"><span class="av" aria-hidden="true">${initials(p.name.split(",")[0])}</span><span class="pt"><b>${esc(p.name)}</b><span>${esc(p.spec)}</span></span></span>
-        <span class="clinic">${esc(p.clinic)}</span>
-        <span class="tags">${p.badges.map(b => `<span class="tag ok">${ok()}${b}</span>`).join("")}<span class="tag">${p.dist}</span></span></button>`).join("") + `</div>`;
+    if (!box){ box = document.createElement("div"); box.id = "flcResults"; box.className = "rs"; convo.append(box); }
+    convo.classList.toggle("rs-on", on); box.hidden = !on;
+    if (!on) return;
+    const sc = box.querySelector(".rs-scroll"), top = sc ? sc.scrollTop : 0;
+    box.innerHTML = resultsHTML();
+    box.querySelector(".rs-scroll").scrollTop = top;
   };
+  $("#convo").addEventListener("click", e => {
+    if (e.target.closest(".rs-back")){ go(stepId("classic"), true); return; }
+    const sv = e.target.closest("[data-rc-save]"); if (sv){ const n = sv.dataset.rcSave; SAVED_NOW.has(n) ? SAVED_NOW.delete(n) : SAVED_NOW.add(n); renderConvo(); return; }
+    if (e.target.closest(".rs-other")){ otherOpen = !otherOpen; renderConvo(); return; }
+  });
   render();
   if (!EMBED) return;
   const up = m => { if (parent !== window) parent.postMessage({ flc:1, ...m }, "*"); };
   const stepGo = go;
-  go = function(i, keep){ stepGo(i, keep); up({ at: STEPS[step].id }); };
+  go = function(i, keep){
+    stepGo(i, keep);
+    if (!keep && STEPS[step].id === "results"){ const sc = $("#flcResults .rs-scroll"); if (sc) sc.scrollTop = 0; }
+    up({ at: STEPS[step].id });
+  };
   addEventListener("message", e => {
     const d = e.data; if (!d || !d.ferry) return;
     if (d.mode && d.mode !== mode) applyMode(d.mode);
@@ -1857,7 +2043,7 @@ go(0); fit(); setTimeout(applyScreenLink, 0);
   document.addEventListener("click", e => {
     // Go back on the search page, and Home or the logo in the desktop header, return to Ferry's homepage
     if (e.target.closest("#search .navbtn.back, .pnav .logo, .pnav nav a:first-child")){ e.preventDefault(); e.stopImmediatePropagation(); up({ exit:1 }); return; }
-    const r = e.target.closest("[data-provider]"); if (r) up({ provider: r.dataset.provider });
+    const r = e.target.closest("[data-provider]"); if (r) up({ provider: r.dataset.provider, schedule: r.hasAttribute("data-schedule") });
   }, true);
   up({ ready:1, at: STEPS[step].id });
 })();
