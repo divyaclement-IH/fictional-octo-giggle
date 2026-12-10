@@ -775,11 +775,12 @@ html.embed .device .sheet-layer{--home-room:0px}
 .rs-gather.m-only{align-self:flex-start;margin-top:var(--space-s)}
 /* V2: the map on the left (458 × 718, no plan key), the other providers on the right */
 .device.desktop .rs-cols.v2 .rs-head{padding:0}
-.device.desktop .rs-cols.v2 .rs-list.rest{margin-top:14px}
+.device.desktop .rs-cols.v2 .rs-list.rest{margin:14px 0 0 -10px}   /* the cards' left edge lines up with the header (the list keeps its 10px around the cards) */
 .rs-side.v2{margin-top:0}
 .rs-dmap.tall{height:718px}
 .rs-dmap.tall img{left:-1178.16px;top:-412.05px;width:2081.21px;height:1363.21px}
 .device.mobile .rs-cols.v2 .rs-list.rest{padding:0 20px}
+.device.mobile .rs-cols.v2 .rs-head{padding:0 20px}
 .rs-reco.other{background:var(--surface-neutral-weakest);border-top:1px solid #CDCDCD;border-bottom:1px solid #CDCDCD}
 .rs-track{position:relative}
 .rc.cmp{transition:box-shadow .2s ease}
