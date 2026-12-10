@@ -5046,6 +5046,7 @@ document.getElementById("axToggle").addEventListener("change", e => { AX = e.tar
 renderComposer();
 fit();
 renderPanel();
+if (innerWidth > 700) applyMode("desktop");   // the demo opens in the web view; phones (and share links that say mobile) get the mobile view
 if (!location.hash) ferryStart();
 syncAXControl();
 /* View: Demo or Prototype, switched at the bottom of the side panel. Opens in Prototype for now.
