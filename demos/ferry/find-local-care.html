@@ -2020,7 +2020,7 @@ go(0); fit(); setTimeout(applyScreenLink, 0);
   const mark = p => SAVED_NOW.has(p.name) ? fresh(ICON["bookmark-filled"].replace('width="24" height="24"', 'width="24" height="24" class="d-only"')) + fresh(ICON["bookmark-filled"].replace('width="24" height="24"', 'width="20" height="20" class="m-only"'))
                                          : img("bookmark-web.svg", 24, 24, "d-only") + img("bookmark-mobile.svg", 20, 20, "m-only");
   const markC = p => SAVED_NOW.has(p.name) ? fresh(ICON["bookmark-filled"].replace('width="24" height="24"', 'width="20" height="20"')) : img("bookmark-mobile.svg", 20, 20);
-  const card = (p, c) => `<article class="rc ${p.pref ? "pref" : "std"}${c ? " cmp" : ""}" aria-label="${esc(p.name)}">
+  const card = (p, c, noSched) => `<article class="rc ${p.pref ? "pref" : "std"}${c ? " cmp" : ""}" aria-label="${esc(p.name)}">
     <div class="rc-c">
       <div class="rc-h">
         <span class="rc-who"><span class="rc-av">${p.photo ? `<img class="ph" src="${A}photo-${p.photo}.jpg" alt="">` : `<span class="in" aria-hidden="true">${initials(p.name.split(",")[0])}</span>`}${p.pref ? (c ? img("badge-verified-mobile.svg", 16, 16.2173, "bd") : img("badge-verified-web.svg", 16.0256, 16.6718, "bd d-only") + img("badge-verified-mobile.svg", 16, 16.2173, "bd m-only")) : ""}</span>
@@ -2032,7 +2032,7 @@ go(0); fit(); setTimeout(applyScreenLink, 0);
       <div class="rc-div" role="presentation"></div>
       <div class="rc-loc"><span class="rc-addr"><b>${esc(p.clinic)}</b><span>${esc(p.address)}</span></span><b class="rc-dist">${p.dist}</b></div>
     </div>
-    <div class="rc-btns"><button type="button" class="rbtn sec" data-provider="${esc(p.name)}">${c ? "View profile" : both("View full profile", "View profile")}</button><button type="button" class="rbtn pri" data-provider="${esc(p.name)}" data-schedule>${c ? "Schedule" : both("Schedule appointment", "Schedule")}</button></div>
+    <div class="rc-btns"><button type="button" class="rbtn sec" data-provider="${esc(p.name)}">${c ? "View profile" : both("View full profile", "View profile")}</button>${noSched ? "" : `<button type="button" class="rbtn pri" data-provider="${esc(p.name)}" data-schedule>${c ? "Schedule" : both("Schedule appointment", "Schedule")}</button>`}</div>
   </article>`;
   let otherOpen = true;
   /* Results page version (Ferry › Configure): v1 Top matches list (node 103:2393) · v2 Recommended carousel (node 176:3711).
@@ -2129,13 +2129,13 @@ go(0); fit(); setTimeout(applyScreenLink, 0);
       <div class="mlegend"><span><i class="lg top">${STAR(8)}</i>Top choices</span><span><i class="lg"></i>Other providers</span></div>
     </div>`;
   }
-  function band(g, title, list){
+  function band(g, title, list, noSched){
     return `<section class="rs-reco ${g}" aria-label="${esc(title)}">
       <div class="rs-reco-h">
         <div class="rs-reco-t"><h2>${esc(title)}</h2><p>We rank providers based on how well they match your preferences and their overall quality of care.</p>${g === "top" ? gatherBtn("m-only") : ""}</div>
         ${g === "top" ? gatherBtn("d-only") : ""}<div class="rs-arrows d-only"><button type="button" class="rs-arw prev" data-rcar="-1" data-group="${g}" aria-label="Previous providers">${img("arrow-right.svg", 16, 16)}</button><button type="button" class="rs-arw next" data-rcar="1" data-group="${g}" aria-label="Next providers">${img("arrow-right.svg", 16, 16)}</button></div>
       </div>
-      <div class="rs-track" data-group="${g}" tabindex="0" aria-label="${esc(title)}, scroll sideways for more">${list.map(p => card(p, true)).join("")}</div>
+      <div class="rs-track" data-group="${g}" tabindex="0" aria-label="${esc(title)}, scroll sideways for more">${list.map(p => card(p, true, noSched)).join("")}</div>
     </section>`;
   }
   // Gather availability: Ferry Health checks every top choice at once (Ferry opens its booking flow for the whole group)
@@ -2143,7 +2143,7 @@ go(0); fit(); setTimeout(applyScreenLink, 0);
   /* V2 (Figma GFlC7abN5hL56L0LRkSyJd node 176:3711): the top choices in a carousel, then the map (left) and the other providers (right).
      Mobile: the map first, then the sheet with the carousel at its top and the other providers below. */
   function v2Body(where){
-    const w = specWord(S.prompt), top = band("top", `Top ${w} doctors near you`, RECO);
+    const w = specWord(S.prompt), top = band("top", `Top ${w} doctors near you`, RECO, true);   // V2: no Schedule on each top card; Gather availability schedules the group
     return `<div class="rs-v2">${mode !== "mobile" ? top : ""}
       <div class="rs-map m-only"><img class="rs-map-img" src="${A}map-mobile.png" alt="Map of provider locations"><div class="rs-addr-pill">${img("location-pin.svg", 24, 24)}<span>${where}</span></div></div>
       <div class="rs-cols v2">
