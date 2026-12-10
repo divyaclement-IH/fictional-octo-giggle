@@ -18,6 +18,9 @@ button{font:inherit;color:inherit}
 /* side panel: 300 incl. 1px #E1E1E1 divider · white · padding 48/24/24 · scrolls */
 .panel{background:#fff;border-right:1px solid #E1E1E1;min-height:0;overflow-y:auto}
 .panel-in{padding:48px 24px 24px}
+.all-demos{display:inline-block;margin:0 0 16px;font:700 14px/20px Figtree,sans-serif;color:#0012E7;text-decoration:underline}
+.all-demos:hover{color:#002380}
+.all-demos:focus-visible{outline:2px solid #0012E7;outline-offset:2px;border-radius:4px}
 .panel h1{margin:0;font:700 24px/32px Figtree,sans-serif;color:#000;text-wrap:balance}
 .panel .summary{margin:8px 0 24px;font:400 16px/24px Figtree,sans-serif;color:#3B3B3B}
 /* switches */
@@ -1762,6 +1765,7 @@ body.demo-mode #secFeedback,body.demo-mode #secSpecs{display:none}
     <button type="button" class="panel-toggle" id="panelHide" aria-label="Hide side panel" aria-expanded="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="2.75" y="3.75" width="14.5" height="12.5" rx="2.25" stroke="#000" stroke-width="1.5"/><path d="M7.75 3.75v12.5" stroke="#000" stroke-width="1.5"/></svg></button>
     <button type="button" class="panel-tab" id="panelShow" aria-label="Show side panel"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="2.75" y="3.75" width="14.5" height="12.5" rx="2.25" stroke="#000" stroke-width="1.5"/><path d="M7.75 3.75v12.5" stroke="#000" stroke-width="1.5"/></svg></button>
     <div class="panel-in">
+    <a class="all-demos" href="../../">&larr; All demos</a>
     <h1 id="pathTitle">Ferry Health Scheduling Demo</h1>
     <p class="summary" id="pathDesc">Riley, a Crown Castle member, gets started on their Included Health plan: onboarding with Dot, a Wellbeing Visit, and finding care for a shoulder injury.</p>
     <div class="seg" role="group" aria-label="Device">
