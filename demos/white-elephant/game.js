@@ -7,12 +7,15 @@
       phase: 'setup',
       nextId: 1,
       players: [],
-      settings: { lockAfter: 3, finalSwap: true },
+      settings: { lockAfter: 3, finalSwap: true, secondRound: true },
       order: [],
       gifts: [],
       turnIndex: 0,
       activeId: null,
       blockedGiftId: null,
+      round2Order: [],
+      round2Index: 0,
+      takeBack: null, // { playerId, giftId }: gift that player may not take back on their round 2 turn
       log: [],
     };
   }
@@ -64,7 +67,8 @@
     }));
     return {
       ...s, phase: 'playing', order: order, gifts: gifts,
-      turnIndex: 0, activeId: order[0], blockedGiftId: null, log: [],
+      turnIndex: 0, activeId: order[0], blockedGiftId: null,
+      round2Order: [], round2Index: 0, takeBack: null, log: [],
     };
   }
 
@@ -94,7 +98,7 @@
     return s.gifts.filter(g => g.opened && !g.locked && g.ownerId !== first);
   }
 
-  function openGift(s, giftId) {
+  function openGift(s, giftId, rng = Math.random) {
     const g = findGift(s, giftId);
     if (s.phase !== 'playing') throw new Error('Not playing');
     if (!g || g.opened) throw new Error('That present is already open');
@@ -107,6 +111,14 @@
     };
     if (next.turnIndex < next.order.length) {
       next.activeId = next.order[next.turnIndex];
+    } else if (next.settings.secondRound) {
+      const round2Order = shuffled(next.order, rng);
+      next.phase = 'round2';
+      next.round2Order = round2Order;
+      next.round2Index = 0;
+      next.takeBack = null;
+      next.activeId = round2Order[0];
+      next.log = [...next.log, 'Round 2 begins — new order'];
     } else if (next.settings.finalSwap && swapTargets(next).length > 0) {
       next.phase = 'finalSwap';
       next.activeId = next.order[0];
@@ -179,6 +191,51 @@
     };
   }
 
+  // ---- Round 2: one straight trade or keep per person, in a new order ----
+
+  function round2Targets(s) {
+    if (s.phase !== 'round2') return [];
+    const mine = giftOf(s, s.activeId);
+    if (mine && mine.locked) return [];
+    const blocked = s.takeBack && s.takeBack.playerId === s.activeId ? s.takeBack.giftId : null;
+    return s.gifts.filter(g => g.opened && !g.locked && g.ownerId !== s.activeId && g.id !== blocked);
+  }
+
+  function round2Move(s, giftId) {
+    if (s.phase !== 'round2') throw new Error('Not in round 2');
+    const me = s.activeId;
+    const mine = giftOf(s, me);
+    let gifts = s.gifts;
+    let takeBack = null;
+    let line;
+    if (giftId === null) {
+      line = 'Round 2: ' + nameOf(s, me) + ' kept ' + (mine ? giftLabel(s, mine) : 'nothing');
+    } else {
+      const target = findGift(s, giftId);
+      if (!round2Targets(s).includes(target)) throw new Error("Can't swap for that gift");
+      const other = target.ownerId;
+      const steals = target.steals + 1;
+      const locked = steals >= s.settings.lockAfter;
+      gifts = s.gifts.map(g => {
+        if (g.id === target.id) return { ...g, ownerId: me, steals: steals, locked: locked };
+        if (mine && g.id === mine.id) return { ...g, ownerId: other };
+        return g;
+      });
+      takeBack = { playerId: other, giftId: target.id };
+      line = 'Round 2: ' + nameOf(s, me) + ' swapped ' + (mine ? giftLabel(s, mine) : 'nothing') +
+        ' for ' + giftLabel(s, target) + ' with ' + nameOf(s, other) + (locked ? ' — locked!' : '');
+    }
+    const round2Index = s.round2Index + 1;
+    const finished = round2Index >= s.round2Order.length;
+    return {
+      ...s, gifts: gifts, takeBack: finished ? null : takeBack,
+      round2Index: round2Index,
+      phase: finished ? 'done' : 'round2',
+      activeId: finished ? null : s.round2Order[round2Index],
+      log: [...s.log, line],
+    };
+  }
+
   function results(s) {
     return s.order.map(pid => {
       const g = giftOf(s, pid);
@@ -200,7 +257,7 @@
     createState, addPlayer, updatePlayer, removePlayer, playingPlayers,
     shuffleOrder, canStart, startGame,
     giftOf, giftLabel, openGift, canSteal, stealGift, canSkip, skipPlayer,
-    swapTargets, finalSwap, results, slackText,
+    swapTargets, finalSwap, round2Targets, round2Move, results, slackText,
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.WEGame = api;

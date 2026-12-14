@@ -22,7 +22,7 @@ function started(n, settings = {}, giftNames = {}) {
   let s = createState();
   for (let i = 0; i < n; i++) s = addPlayer(s, { name: String.fromCharCode(65 + i) });
   for (const p of s.players) s = updatePlayer(s, p.id, { hasPhoto: true, giftName: giftNames[p.id] || '' });
-  s = { ...s, settings: { ...s.settings, ...settings } };
+  s = { ...s, settings: { ...s.settings, secondRound: false, ...settings } };
   return startGame(s, NO_SHUFFLE);
 }
 module.exports = { started };
@@ -201,4 +201,92 @@ test('skipped final swap explains itself in the log', () => {
   s = G.stealGift(s, 'gp1'); s = G.openGift(s, 'gp2');
   assert.equal(s.phase, 'done');
   assert.match(s.log.at(-1), /No gifts left to swap — A keeps theirs/);
+});
+
+// ---- Round 2 ----
+const R2 = { secondRound: true };
+// Open all gifts in order with no steals: pK holds gpK. Round 2 order is reversed by the rng below.
+const REVERSE = () => 0;  // Fisher–Yates with rng 0 always swaps i with 0 → deterministic permutation
+function round2(n, settings = {}) {
+  let s = started(n, { ...R2, ...settings });
+  for (let k = 1; k <= n; k++) s = G.openGift(s, 'gp' + k, REVERSE);
+  return s;
+}
+
+test('secondRound defaults on in a new game', () => {
+  assert.equal(createState().settings.secondRound, true);
+});
+test('last open enters round 2 with a new order of the same players', () => {
+  const s = round2(4);
+  assert.equal(s.phase, 'round2');
+  assert.deepEqual([...s.round2Order].sort(), ['p1', 'p2', 'p3', 'p4']);
+  assert.notDeepEqual(s.round2Order, s.order);
+  assert.equal(s.activeId, s.round2Order[0]);
+  assert.equal(s.round2Index, 0);
+  assert.match(s.log.at(-1), /Round 2 begins/);
+});
+test('second round replaces the final swap', () => {
+  const s = round2(2, { finalSwap: true });
+  assert.equal(s.phase, 'round2');
+});
+test('round 2 keep advances to the next player', () => {
+  let s = round2(3); const first = s.activeId;
+  s = G.round2Move(s, null);
+  assert.equal(s.activeId, s.round2Order[1]);
+  assert.equal(G.giftOf(s, first).id, 'g' + first);
+  assert.match(s.log.at(-1), new RegExp('Round 2: .* kept'));
+});
+test('round 2 swap is a straight trade and counts as a steal', () => {
+  let s = round2(3); const me = s.activeId;
+  const target = G.round2Targets(s)[0]; const other = target.ownerId;
+  s = G.round2Move(s, target.id);
+  assert.equal(G.giftOf(s, me).id, target.id);
+  assert.equal(G.giftOf(s, other).id, 'g' + me);
+  assert.equal(s.gifts.find(g => g.id === target.id).steals, 1);
+  assert.equal(s.activeId, s.round2Order[1]);
+  assert.match(s.log.at(-1), /Round 2: .* swapped .* for .* with /);
+});
+test('round 2 swap can lock a gift', () => {
+  let s = round2(3, { lockAfter: 1 });
+  const target = G.round2Targets(s)[0];
+  s = G.round2Move(s, target.id);
+  assert.equal(s.gifts.find(g => g.id === target.id).locked, true);
+  assert.equal(G.round2Targets(s).some(g => g.id === target.id), false);
+});
+test('a gift locked to you cannot be swapped away in round 2', () => {
+  let s = round2(3, { lockAfter: 1 });
+  const target = G.round2Targets(s)[0];
+  s = G.round2Move(s, target.id);           // first player now holds a locked gift
+  const forced = { ...s, activeId: s.round2Order[0] };
+  assert.deepEqual(G.round2Targets(forced), []);
+});
+test('no immediate take-back on the next turn only', () => {
+  let s = round2(3);
+  const order = s.round2Order;
+  // first player swaps with the second player in round 2 order
+  const victim = order[1];
+  const taken = G.giftOf(s, victim).id;
+  s = G.round2Move(s, taken);
+  assert.equal(s.activeId, victim);
+  assert.equal(G.round2Targets(s).some(g => g.id === taken), false);
+  assert.throws(() => G.round2Move(s, taken));
+  s = G.round2Move(s, null);                 // victim keeps; take-back cleared
+  assert.equal(s.takeBack, null);
+});
+test('round 2 ends in done after everyone has a turn', () => {
+  let s = round2(3);
+  for (let i = 0; i < 3; i++) s = G.round2Move(s, null);
+  assert.equal(s.phase, 'done');
+  assert.equal(s.activeId, null);
+  assert.throws(() => G.round2Move(s, null));
+});
+test('round 2 state survives JSON round-trip', () => {
+  let s = round2(3); const victim = s.round2Order[1]; const taken = G.giftOf(s, victim).id;
+  s = G.round2Move(s, taken);
+  const r = JSON.parse(JSON.stringify(s));
+  assert.equal(r.activeId, victim);
+  assert.equal(G.round2Targets(r).some(g => g.id === taken), false);
+});
+test('cannot use round 2 moves during round 1', () => {
+  assert.throws(() => G.round2Move(started(3, R2), null));
 });
