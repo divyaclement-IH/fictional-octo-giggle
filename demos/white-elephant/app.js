@@ -248,7 +248,12 @@
     if (focus) focus.focus();
   }
 
+  // Ignore board clicks briefly after an overlay closes, so the second click
+  // of a double-click can't open or steal whatever sat under the button.
+  let clickGuardUntil = 0;
+
   function closeOverlay() {
+    if (!overlay.hidden) clickGuardUntil = Date.now() + 400;
     overlay.hidden = true;
     overlay.innerHTML = '';
   }
@@ -317,8 +322,15 @@
         setState({ ...G.updatePlayer(state, id, { playing: t.checked }), order: [] });
       } else {
         const value = t.value.trim();
-        if (t.dataset.field === 'name' && !value) { render(); return; }
-        setState(G.updatePlayer(state, id, { [t.dataset.field]: value }));
+        if (t.dataset.field === 'name' && !value) {
+          t.value = nameOf(id);
+          return;
+        }
+        // Save without re-rendering: rebuilding the page here would drop focus
+        // and swallow the click that caused this change.
+        state = G.updatePlayer(state, id, { [t.dataset.field]: value });
+        persist();
+        refreshSetupText();
       }
       return;
     }
@@ -329,6 +341,13 @@
       setState({ ...state, settings: { ...state.settings, finalSwap: t.checked } });
     }
   });
+
+  // Update the names shown in the turn order and the "needs a photo" hint in place.
+  function refreshSetupText() {
+    app.querySelectorAll('.order-list li').forEach((li, i) => { li.textContent = nameOf(state.order[i]); });
+    const hint = app.querySelector('.hint');
+    if (hint) hint.textContent = missingText();
+  }
 
   function addPhoto(id, file) {
     Store.resizeImage(file).then(dataUrl => {
@@ -363,7 +382,7 @@
 
   app.addEventListener('click', e => {
     const b = e.target.closest('[data-action]');
-    if (!b || b.disabled || busy) return;
+    if (!b || b.disabled || busy || !overlay.hidden || Date.now() < clickGuardUntil) return;
     const action = b.dataset.action;
     const giftId = b.dataset.gift;
 
@@ -440,7 +459,10 @@
       if (e.key === 'Escape') { overlay.onclick = null; closeOverlay(); }
       return;
     }
-    if (!typing && (e.key === 'z' || e.key === 'Z') && !e.metaKey && !e.ctrlKey && state.phase !== 'setup') undo();
+    if (!typing && (e.key === 'z' || e.key === 'Z') && (e.metaKey || e.ctrlKey) && !e.shiftKey && state.phase !== 'setup') {
+      e.preventDefault();
+      undo();
+    }
   });
 
   render();

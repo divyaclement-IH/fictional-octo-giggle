@@ -89,6 +89,8 @@
 
   function swapTargets(s) {
     const first = s.order[0];
+    const mine = giftOf(s, first);
+    if (mine && mine.locked) return []; // a locked gift stays with its owner
     return s.gifts.filter(g => g.opened && !g.locked && g.ownerId !== first);
   }
 
@@ -109,6 +111,9 @@
       next.phase = 'finalSwap';
       next.activeId = next.order[0];
     } else {
+      if (next.settings.finalSwap) {
+        next.log = [...next.log, 'No gifts left to swap — ' + nameOf(s, next.order[0]) + ' keeps theirs'];
+      }
       next.phase = 'done';
       next.activeId = null;
     }

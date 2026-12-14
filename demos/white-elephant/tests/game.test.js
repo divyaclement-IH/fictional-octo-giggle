@@ -184,3 +184,21 @@ test('results and slackText name winner, gift and giver', () => {
   assert.deepEqual(r[0], { playerId: 'p1', playerName: 'A', giftId: 'gp1', giftName: 'Mug', number: 1, giverName: 'A' });
   assert.equal(G.slackText(s), 'White elephant results\nA got Mug (from A)\nB got Gift #2 (from B)');
 });
+
+// ---- Final review fixes ----
+test('player 1 cannot swap away a gift locked to them', () => {
+  let s = started(3, { lockAfter: 1 });
+  s = G.openGift(s, 'gp1');             // p1:gp1, p2 active
+  s = G.openGift(s, 'gp2');             // p2:gp2, p3 active
+  s = G.stealGift(s, 'gp1');            // p3:gp1 locked, p1 active
+  s = G.stealGift(s, 'gp2');            // p1:gp2 locked, p2 active
+  s = G.openGift(s, 'gp3');             // all open; p1 holds locked gp2
+  assert.deepEqual(G.swapTargets(s), []);
+  assert.equal(s.phase, 'done');
+});
+test('skipped final swap explains itself in the log', () => {
+  let s = started(2, { lockAfter: 1 }); s = G.openGift(s, 'gp1');
+  s = G.stealGift(s, 'gp1'); s = G.openGift(s, 'gp2');
+  assert.equal(s.phase, 'done');
+  assert.match(s.log.at(-1), /No gifts left to swap — A keeps theirs/);
+});
