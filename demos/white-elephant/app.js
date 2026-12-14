@@ -12,6 +12,8 @@
 
   const saved = Store.load();
   let state = (saved && saved.state) || G.createState();
+  // Games saved before a setting existed get its default.
+  state = { ...G.createState(), ...state, settings: { ...G.createState().settings, ...state.settings } };
   let history = (saved && saved.history) || [];
   let saveFailed = false;
   const photoErrors = {}; // playerId -> message (not saved)
@@ -124,7 +126,9 @@
       '<section class="card side-card">' +
         '<h2>Rules</h2>' +
         '<label class="rule">Gift locks after <input type="number" min="1" max="9" value="' + state.settings.lockAfter + '" data-setting="lockAfter"> steals</label>' +
-        '<label class="rule"><input type="checkbox" data-setting="finalSwap"' + (state.settings.finalSwap ? ' checked' : '') + '> Player 1 gets a final swap</label>' +
+        '<label class="rule"><input type="checkbox" data-setting="secondRound"' + (state.settings.secondRound ? ' checked' : '') + '> Second round (new order: swap or keep)</label>' +
+        (state.settings.secondRound ? '' :
+          '<label class="rule"><input type="checkbox" data-setting="finalSwap"' + (state.settings.finalSwap ? ' checked' : '') + '> Player 1 gets a final swap</label>') +
         '<h2>Turn order</h2>' +
         (orderNames.length
           ? '<ol class="order-list">' + orderNames.map(n => '<li>' + esc(n) + '</li>').join('') + '</ol>'
@@ -140,6 +144,16 @@
 
   function bannerHtml() {
     const name = esc(nameOf(state.activeId));
+    if (state.phase === 'round2') {
+      const nextId = state.round2Order[state.round2Index + 1];
+      const hasTargets = G.round2Targets(state).length > 0;
+      return '<div class="turn"><span class="round-tag">Round 2</span> ' + name + '\'s turn</div>' +
+        '<div class="sub">' + (hasTargets ? 'Swap with any unlocked gift, or keep yours.' : 'Nothing to swap for. Keep your gift.') + '</div>' +
+        '<div class="banner-actions">' +
+          (nextId ? '<div class="next">Up next: ' + esc(nameOf(nextId)) + '</div>' : '') +
+          '<button class="btn primary" data-action="keep2">Keep my gift</button>' +
+        '</div>';
+    }
     if (state.phase === 'finalSwap') {
       return '<div class="turn">' + name + ', final swap!</div>' +
         '<div class="sub">Trade with any unlocked gift, or keep yours.</div>' +
@@ -169,6 +183,8 @@
       action = '<button class="btn steal" data-action="steal" data-gift="' + g.id + '">Steal</button>';
     } else if (state.phase === 'finalSwap' && G.swapTargets(state).some(t => t.id === g.id)) {
       action = '<button class="btn steal" data-action="swap" data-gift="' + g.id + '">Swap</button>';
+    } else if (state.phase === 'round2' && G.round2Targets(state).some(t => t.id === g.id)) {
+      action = '<button class="btn steal" data-action="swap2" data-gift="' + g.id + '">Swap</button>';
     }
     const mine = g.ownerId === state.activeId;
     return '<div class="tile opened' + (g.locked ? ' locked' : '') + (mine ? ' mine' : '') + '">' +
@@ -187,10 +203,12 @@
     const gifts = state.gifts.slice().sort((a, b) => a.number - b.number);
     const n = gifts.length;
     const cols = n <= 5 ? n : Math.ceil(n / 2);
-    const order = state.order.map((id, i) => {
+    const inRound2 = state.phase === 'round2';
+    const listOrder = inRound2 ? state.round2Order : state.order;
+    const order = listOrder.map((id, i) => {
       let cls = 'waiting';
       if (id === state.activeId) cls = 'now';
-      else if (i <= state.turnIndex || state.phase !== 'playing') cls = 'done';
+      else if (inRound2 ? i < state.round2Index : (i <= state.turnIndex || state.phase !== 'playing')) cls = 'done';
       const g = G.giftOf(state, id);
       return '<li class="' + cls + '"><span class="pos">' + (i + 1) + '</span><span class="who">' + esc(nameOf(id)) + '</span>' +
         (g ? '<span class="has">#' + g.number + '</span>' : '') + '</li>';
@@ -201,7 +219,7 @@
       '<div class="board-main">' +
         '<div class="grid" style="--cols:' + cols + '">' + gifts.map(tileHtml).join('') + '</div>' +
         '<aside class="sidebar">' +
-          '<h3>Turn order</h3><ol class="turns">' + order + '</ol>' +
+          '<h3>' + (inRound2 ? 'Round 2 order' : 'Turn order') + '</h3><ol class="turns">' + order + '</ol>' +
           (log ? '<h3>What happened</h3><ul class="log">' + log + '</ul>' : '') +
         '</aside>' +
       '</div>' +
@@ -337,8 +355,8 @@
     if (t.dataset.setting === 'lockAfter') {
       const v = Math.max(1, Math.min(9, parseInt(t.value, 10) || 3));
       setState({ ...state, settings: { ...state.settings, lockAfter: v } });
-    } else if (t.dataset.setting === 'finalSwap') {
-      setState({ ...state, settings: { ...state.settings, finalSwap: t.checked } });
+    } else if (t.dataset.setting === 'finalSwap' || t.dataset.setting === 'secondRound') {
+      setState({ ...state, settings: { ...state.settings, [t.dataset.setting]: t.checked } });
     }
   });
 
@@ -408,6 +426,14 @@
         'Swap', () => commit(G.finalSwap(state, giftId)));
     } else if (action === 'keep') {
       commit(G.finalSwap(state, null));
+    } else if (action === 'swap2') {
+      const g = state.gifts.find(x => x.id === giftId);
+      const mine = G.giftOf(state, state.activeId);
+      confirmBox(esc(nameOf(state.activeId)) + ' swaps <b>' + esc(mine ? G.giftLabel(state, mine) : 'nothing') + '</b> for <b>' +
+        esc(G.giftLabel(state, g)) + '</b> with ' + esc(nameOf(g.ownerId)) + '?',
+        'Swap', () => commit(G.round2Move(state, giftId)));
+    } else if (action === 'keep2') {
+      commit(G.round2Move(state, null));
     } else if (action === 'undo') {
       undo();
     } else if (action === 'skip') {
@@ -422,7 +448,7 @@
 
   function resetGame() {
     history = [];
-    setState({ ...state, phase: 'setup', order: [], gifts: [], turnIndex: 0, activeId: null, blockedGiftId: null, log: [] });
+    setState({ ...state, phase: 'setup', order: [], gifts: [], turnIndex: 0, activeId: null, blockedGiftId: null, round2Order: [], round2Index: 0, takeBack: null, log: [] });
   }
 
   function deleteAll() {

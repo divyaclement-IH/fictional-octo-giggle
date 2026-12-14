@@ -294,3 +294,12 @@ input { font: inherit; }
   .board-main { grid-template-columns: 1fr; }
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 260px; }
 }
+
+/* ---------- round 2 ---------- */
+.round-tag {
+  display: inline-block; vertical-align: middle;
+  font-family: "Figtree", sans-serif; font-size: 18px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;
+  background: var(--gold); color: var(--ink); padding: 4px 12px; border-radius: 999px; margin-right: 6px;
+}
+.banner-actions { grid-area: next; display: flex; gap: 12px; align-items: center; }
+body[data-phase="round2"] .banner { border-left-color: var(--gold); }
