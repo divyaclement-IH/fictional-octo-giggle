@@ -968,8 +968,8 @@ button.flow-h:hover{background:#FAFAFA}
 .fy2-done > div{display:flex;flex-direction:column;align-items:center;gap:12px}
 .fy2-done-t{width:338px;max-width:100%;font:700 24px/32px Figtree,sans-serif;color:#000}
 .fy2-done .fy-text{width:272px;max-width:100%}
-/* web, both Ferry experiences: a panel that slides in from the right over the whole page, about 30% of the screen wide */
-.device.desktop .fy .fy-sheet{left:auto;right:0;top:0;bottom:0;width:30%;min-width:360px;height:auto;transform:none;border-radius:0;box-shadow:-8px 0 16px rgba(0,0,0,.12)}
+/* web, both Ferry experiences: a panel that slides in from the right over the whole page, about 40% of the screen wide */
+.device.desktop .fy .fy-sheet{left:auto;right:0;top:0;bottom:0;width:40%;min-width:360px;height:auto;transform:none;border-radius:0;box-shadow:-8px 0 16px rgba(0,0,0,.12)}
 /* Provider profile page (Figma 4489:59126 on mobile; web Provider Match layout on desktop) */
 #flc{background:#fff}
 #flc iframe{display:block;width:100%;height:100%;border:0}
@@ -2648,7 +2648,7 @@ function showFerryReason(instant){
   if (!instant && !reduce() && sh.animate) sh.animate(mode === "mobile" ? [{transform:"translateY(40px)", opacity:.6}, {transform:"none", opacity:1}] : [{opacity:0}, {opacity:1}], {duration:320, easing:"cubic-bezier(.22,.8,.24,1)"});
 }
 /* ===== Ferry experience V2 (Configure): Figma Kly5kjB5lTUOjS5V9kq6ew node 493:5172 =====
-   Web: a panel from the right over the whole page (30% wide, like V1) (Ferry Web 02b, 03, 6, 04); mobile: the same pages in the bottom sheet.
+   Web: a panel from the right over the whole page (40% wide, like V1) (Ferry Web 02b, 03, 6, 04); mobile: the same pages in the bottom sheet.
    Pages: Let us handle booking (how it works, phone) → reason for the visit → what if Dr. Johnson can't see you soon → you're all set.
    Gather availability on the V2 results opens it for the whole group of top choices, which skips the fallback question. */
 let ferryV = "v1", FY_GROUP = null, FY_NAME = null, FY_CHOICE = "others";
