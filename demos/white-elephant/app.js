@@ -153,7 +153,8 @@
       turn = name + '\'s turn';
       sub = 'Open a present or steal one.';
     }
-    const nextId = state.order[state.turnIndex + (state.blockedGiftId ? 0 : 1)];
+    // The next fresh turn, whether or not a steal chain is running now.
+    const nextId = state.order[state.turnIndex + 1];
     const upNext = nextId && nextId !== state.activeId ? '<div class="next">Up next: ' + esc(nameOf(nextId)) + '</div>' : '';
     return '<div class="turn">' + turn + '</div><div class="sub">' + sub + '</div>' + upNext;
   }
@@ -189,7 +190,7 @@
     const order = state.order.map((id, i) => {
       let cls = 'waiting';
       if (id === state.activeId) cls = 'now';
-      else if (i < state.turnIndex || state.phase !== 'playing') cls = 'done';
+      else if (i <= state.turnIndex || state.phase !== 'playing') cls = 'done';
       const g = G.giftOf(state, id);
       return '<li class="' + cls + '"><span class="pos">' + (i + 1) + '</span><span class="who">' + esc(nameOf(id)) + '</span>' +
         (g ? '<span class="has">#' + g.number + '</span>' : '') + '</li>';
@@ -229,10 +230,10 @@
         '<td class="giver">Brought by ' + esc(r.giverName) + '</td></tr>';
     }).join('');
     return '<div class="results">' +
-      '<header class="banner"><div class="turn">Who got what</div></header>' +
+      '<header class="banner"><div class="turn">Who got what</div>' +
+        '<button class="btn primary big" data-action="copy">Copy for Slack</button></header>' +
       '<div class="results-body card">' +
         '<table class="results-table"><tbody>' + rows + '</tbody></table>' +
-        '<button class="btn primary big" data-action="copy">Copy for Slack</button>' +
       '</div>' +
       hostBar() +
     '</div>';
