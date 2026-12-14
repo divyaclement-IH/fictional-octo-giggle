@@ -360,3 +360,28 @@ Content (spec "Screens → 3. Results"): heading "Who got what"; table rows in t
 - [ ] **Step 1: Build it.**
 - [ ] **Step 2: Verify in the browser:** finish a 3-player game including a final swap, confirm results match the board, paste the copied text into the console to check it equals `slackText`. Run `node --test demos/white-elephant/tests/` — all pass.
 - [ ] **Step 3: Commit** `git add demos/white-elephant README.md && git commit -m "White elephant: results and copy for Slack"`
+
+---
+
+## Addendum: Round 2 (spec addendum 2026-12-14)
+
+### Task 7: Engine — round 2
+
+**Files:** Modify `demos/white-elephant/game.js`, `demos/white-elephant/tests/game.test.js`
+
+**Interfaces:**
+- `createState().settings.secondRound = true`. Test helper `started()` defaults `secondRound: false` so existing tests keep testing round 1 + final swap.
+- New state fields: `round2Order: []`, `round2Index: 0`, `takeBack: null | { playerId, giftId }` (gift that player may not take back on their turn).
+- `openGift(state, giftId, rng = Math.random)`: when the last gift opens and `settings.secondRound`, go to `phase: 'round2'`, `round2Order = shuffle(order, rng)`, `round2Index = 0`, `activeId = round2Order[0]`, log `"Round 2 begins"`. Final swap only when `secondRound` is off.
+- `round2Targets(state) -> Gift[]`: opened, unlocked, not the active player's, not `takeBack.giftId` when `takeBack.playerId === activeId`; `[]` if the active player's gift is locked.
+- `round2Move(state, giftId | null) -> State`: `null` keeps (log `"Round 2: <name> kept <gift>"`). Otherwise straight trade: target `steals++`, `locked = steals >= lockAfter`, target → active, active's gift → target's owner; `takeBack = { playerId: targetOwner, giftId: target.id }`; log `"Round 2: <name> swapped <mine> for <theirs> with <owner>"` (+ `" — locked!"`). Keep clears `takeBack`. Then `round2Index++`; next `activeId`, or `phase: 'done'` after the last. Throws on wrong phase or a gift not in `round2Targets`.
+
+Tests (RED first): last open enters round 2 with a permutation of `order`; keep advances; swap trades both gifts and counts a steal; lock on swap; locked own gift → no targets; take-back blocked only for the very next turn of the person swapped from; round 2 ends in `done` after everyone; `secondRound` on skips the final swap; JSON round-trip mid round 2.
+
+### Task 8: UI — round 2
+
+**Files:** Modify `demos/white-elephant/app.js`, `demos/white-elephant/style.css`
+
+- Setup rules: "Second round (new order: swap or keep)" checkbox (`data-setting="secondRound"`); final-swap checkbox shown only when it's off.
+- Board in `round2`: banner "Round 2 · <name>'s turn" / "Swap with any unlocked gift, or keep yours." + "Keep my gift" button + "Up next"; Swap buttons on `round2Targets`; confirm "<name> swaps <mine> for <theirs> with <owner>?"; sidebar shows the round 2 order (done/now/waiting) under "Round 2 order".
+- Verify in the browser: full two-round game, take-back blocked, lock via swap, refresh mid round 2, Undo across the round boundary.

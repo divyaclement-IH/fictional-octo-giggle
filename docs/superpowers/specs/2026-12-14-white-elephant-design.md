@@ -79,3 +79,17 @@ Festive but high contrast, with big type, readable on a shared Zoom/Meet screen 
 - Exact wrapping designs, colors, and unwrap animation.
 - Grid layout and responsive breakpoints for 2–12 gifts.
 - Wording of banners and buttons, within the tone above.
+
+## Addendum (2026-12-14): Round 2
+
+Decided with Divya after the first build.
+
+- **Round 1** is unchanged: open or steal, with steal chains and locks.
+- **Round 2** starts when every present is open. The app shuffles a **new random order** and shows it.
+- On their round 2 turn, each person either **swaps** their gift with any unlocked gift (the other person gets theirs, a straight trade) or **keeps** theirs. **No chains:** one turn per person, then the next person in the round 2 order goes. Round 2 ends after everyone has had one turn, then results.
+- **Swaps count as steals** toward the lock (3 by default, across both rounds). A gift locked to you can't be swapped away.
+- **No immediate take-back:** if your gift was swapped away on the turn right before yours, you can't take that same gift back.
+- **Setup:** a "Second round" checkbox, on by default. While it's on, Player 1's final swap doesn't happen (everyone gets a turn), and the final-swap checkbox is hidden. Turning it off restores the final swap.
+- The log labels round 2 moves ("Round 2: Sam swapped Mug for Candle with Priya").
+
+Approaches considered: chains in round 2 (more chaotic, but with no presents left to open nothing ends a chain except someone choosing to keep) — rejected for straight trades.
