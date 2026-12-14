@@ -26,6 +26,9 @@ Demos:
   - **P2 · Modals**: no Plan Key. A plan summary (no amounts) sits above the map on desktop (above the first provider on mobile); badges are buttons that explain themselves, with a text legend inside the plan summary.
   - **P3 · Deductible tracker**: like P2, plus deductible progress ($1,250 of $3,000, placeholder).
 
+- `demos/white-elephant/`: host-driven virtual white elephant (setup → board → results).
+  Standalone page, not the demo shell. Tests: `node --test 'demos/white-elephant/tests/*.test.js'`.
+
 - `demos/dot-chat/`: a Dot (AI assistant) conversation where a member asks to find
   providers or facilities. Mobile follows the
   [Dot Figma](https://www.figma.com/design/2UJLBp93sigLx4o9mXzzFD/Dot-onboarding-exploration?node-id=1118-28018);
@@ -42,6 +45,12 @@ Demos:
 - `demos/crown-castle/`: "Crown Castle Demo", a copy of the tiering demo above to iterate on
   separately. Its **Traditional** side is `demos/crown-castle-traditional/`; like the original,
   the bare link opens on Traditional.
+
+- `demos/quality-study/`: static stimuli for the PCP quality visualization study (Phase 1:
+  bell curve, icon array, labeled bands; plan in `Research/`). No side panel;
+  `?format=v2a|v2b|v2c&view=list|card&pos=1-5`. Export the PNGs to `Research/stimuli/phase1/` with
+  `uv run --with playwright==1.65.3 python -I demos/quality-study/export.py`.
+  Tests: `node --test demos/quality-study/*.test.js`.
 
 - `demos/quality-badging/`: "Provider Quality Badging", a copy of the tiering demo to try
   quality badging for clients without provider tiers (no Preferred / Standard anywhere), and to try
