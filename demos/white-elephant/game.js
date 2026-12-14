@@ -68,9 +68,134 @@
     };
   }
 
+  // ---- Play ----
+
+  function player(s, id) { return s.players.find(p => p.id === id); }
+  function nameOf(s, id) { const p = player(s, id); return p ? p.name : '?'; }
+  function findGift(s, id) { return s.gifts.find(g => g.id === id); }
+
+  function giftLabel(s, g) {
+    const giver = player(s, g.giverId);
+    return (giver && giver.giftName && giver.giftName.trim()) || 'Gift #' + g.number;
+  }
+
+  function giftOf(s, playerId) {
+    return s.gifts.find(g => g.opened && g.ownerId === playerId) || null;
+  }
+
+  function withGift(s, id, patch) {
+    return s.gifts.map(g => (g.id === id ? { ...g, ...patch } : g));
+  }
+
+  function swapTargets(s) {
+    const first = s.order[0];
+    return s.gifts.filter(g => g.opened && !g.locked && g.ownerId !== first);
+  }
+
+  function openGift(s, giftId) {
+    const g = findGift(s, giftId);
+    if (s.phase !== 'playing') throw new Error('Not playing');
+    if (!g || g.opened) throw new Error('That present is already open');
+    let next = {
+      ...s,
+      gifts: withGift(s, giftId, { opened: true, ownerId: s.activeId }),
+      blockedGiftId: null,
+      log: [...s.log, nameOf(s, s.activeId) + ' opened Gift #' + g.number],
+      turnIndex: s.turnIndex + 1,
+    };
+    if (next.turnIndex < next.order.length) {
+      next.activeId = next.order[next.turnIndex];
+    } else if (next.settings.finalSwap && swapTargets(next).length > 0) {
+      next.phase = 'finalSwap';
+      next.activeId = next.order[0];
+    } else {
+      next.phase = 'done';
+      next.activeId = null;
+    }
+    return next;
+  }
+
+  function canSteal(s, giftId) {
+    const g = findGift(s, giftId);
+    return !!(s.phase === 'playing' && g && g.opened && !g.locked &&
+      g.ownerId !== s.activeId && g.id !== s.blockedGiftId);
+  }
+
+  function stealGift(s, giftId) {
+    if (!canSteal(s, giftId)) throw new Error("That gift can't be stolen right now");
+    const g = findGift(s, giftId);
+    const victim = g.ownerId;
+    const steals = g.steals + 1;
+    const locked = steals >= s.settings.lockAfter;
+    const line = nameOf(s, s.activeId) + ' stole ' + giftLabel(s, g) + ' from ' + nameOf(s, victim) +
+      (locked ? ' — locked!' : '');
+    return {
+      ...s,
+      gifts: withGift(s, giftId, { ownerId: s.activeId, steals: steals, locked: locked }),
+      activeId: victim,
+      blockedGiftId: giftId,
+      log: [...s.log, line],
+    };
+  }
+
+  function canSkip(s) {
+    return s.phase === 'playing' && s.blockedGiftId === null && s.turnIndex < s.order.length - 1;
+  }
+
+  function skipPlayer(s) {
+    if (!canSkip(s)) throw new Error("Can't move this player right now");
+    const order = s.order.slice();
+    const [moved] = order.splice(s.turnIndex, 1);
+    order.push(moved);
+    return {
+      ...s, order: order, activeId: order[s.turnIndex],
+      log: [...s.log, nameOf(s, moved) + ' moved to the end'],
+    };
+  }
+
+  function finalSwap(s, giftId) {
+    if (s.phase !== 'finalSwap') throw new Error('No final swap now');
+    const first = s.order[0];
+    if (giftId === null) {
+      return { ...s, phase: 'done', activeId: null, log: [...s.log, nameOf(s, first) + ' kept their gift'] };
+    }
+    const target = findGift(s, giftId);
+    if (!swapTargets(s).includes(target)) throw new Error("Can't swap for that gift");
+    const mine = giftOf(s, first);
+    const other = target.ownerId;
+    const gifts = s.gifts.map(g => {
+      if (g.id === target.id) return { ...g, ownerId: first };
+      if (mine && g.id === mine.id) return { ...g, ownerId: other };
+      return g;
+    });
+    return {
+      ...s, gifts: gifts, phase: 'done', activeId: null,
+      log: [...s.log, nameOf(s, first) + ' swapped for ' + giftLabel(s, target) + ' with ' + nameOf(s, other)],
+    };
+  }
+
+  function results(s) {
+    return s.order.map(pid => {
+      const g = giftOf(s, pid);
+      return {
+        playerId: pid, playerName: nameOf(s, pid),
+        giftId: g ? g.id : null, giftName: g ? giftLabel(s, g) : '',
+        number: g ? g.number : null, giverName: g ? nameOf(s, g.giverId) : '',
+      };
+    });
+  }
+
+  function slackText(s) {
+    return ['White elephant results']
+      .concat(results(s).map(r => r.playerName + ' got ' + r.giftName + ' (from ' + r.giverName + ')'))
+      .join('\n');
+  }
+
   const api = {
     createState, addPlayer, updatePlayer, removePlayer, playingPlayers,
     shuffleOrder, canStart, startGame,
+    giftOf, giftLabel, openGift, canSteal, stealGift, canSkip, skipPlayer,
+    swapTargets, finalSwap, results, slackText,
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.WEGame = api;

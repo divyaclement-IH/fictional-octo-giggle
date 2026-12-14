@@ -79,3 +79,108 @@ test('startGame numbers gifts 1..N and starts with order[0]', () => {
   assert.equal(s.activeId, s.order[0]);
   assert.ok(s.gifts.every(g => !g.opened && g.ownerId === null && g.steals === 0));
 });
+
+// ---- Task 2: play ----
+const gift = (s, id) => s.gifts.find(g => g.id === id);
+
+test('open assigns gift and advances turn', () => {
+  let s = started(3);
+  s = G.openGift(s, 'gp1');
+  assert.equal(G.giftOf(s, 'p1').id, 'gp1'); assert.equal(s.activeId, 'p2');
+  assert.match(s.log.at(-1), /A opened Gift #1/);
+});
+test('cannot open an opened gift', () => {
+  const s = G.openGift(started(3), 'gp1'); assert.throws(() => G.openGift(s, 'gp1'));
+});
+test('steal hands turn to victim and blocks steal-back', () => {
+  let s = G.openGift(started(3), 'gp1');
+  s = G.stealGift(s, 'gp1');
+  assert.equal(G.giftOf(s, 'p2').id, 'gp1'); assert.equal(s.activeId, 'p1');
+  assert.equal(G.giftOf(s, 'p1'), null);
+  assert.equal(G.canSteal(s, 'gp1'), false);
+  assert.throws(() => G.stealGift(s, 'gp1'));
+  assert.match(s.log.at(-1), /B stole Gift #1 from A/);
+});
+test('steal eligibility: own gift and blocked gift', () => {
+  let s = G.openGift(G.openGift(started(4), 'gp1'), 'gp2');
+  assert.equal(G.canSteal(s, 'gp1'), true);
+  assert.equal(G.canSteal(s, 'gp3'), false); // unopened
+  s = G.openGift(s, 'gp3');
+  s = G.stealGift(s, 'gp3');
+  assert.equal(G.canSteal(s, 'gp3'), false);
+  assert.equal(G.canSteal(s, 'gp1'), true);
+  assert.equal(G.canSteal({ ...s, activeId: 'p1', blockedGiftId: null }, 'gp1'), false);
+});
+test('gift locks on 3rd steal', () => {
+  let s = started(5); s = G.openGift(s, 'gp1');
+  s = G.stealGift(s, 'gp1');
+  s = G.openGift(s, 'gp2');
+  s = G.stealGift(s, 'gp1');
+  s = G.openGift(s, 'gp3');
+  s = G.stealGift(s, 'gp1');
+  assert.equal(gift(s, 'gp1').steals, 3); assert.equal(gift(s, 'gp1').locked, true);
+  assert.equal(s.activeId, 'p3');
+  assert.equal(G.canSteal(s, 'gp1'), false);
+  assert.match(s.log.at(-1), /locked/);
+});
+test('lockAfter setting is respected', () => {
+  let s = started(3, { lockAfter: 1 }); s = G.openGift(s, 'gp1'); s = G.stealGift(s, 'gp1');
+  assert.equal(gift(s, 'gp1').locked, true);
+});
+test('state survives JSON round-trip mid-chain', () => {
+  let s = G.openGift(started(3), 'gp1'); s = G.stealGift(s, 'gp1');
+  const r = JSON.parse(JSON.stringify(s));
+  assert.equal(r.activeId, 'p1'); assert.equal(G.canSteal(r, 'gp1'), false);
+  const r2 = G.openGift(r, 'gp2'); assert.equal(r2.activeId, 'p3');
+});
+test('last open goes to final swap for player 1', () => {
+  let s = started(2); s = G.openGift(s, 'gp1'); s = G.openGift(s, 'gp2');
+  assert.equal(s.phase, 'finalSwap'); assert.equal(s.activeId, 'p1');
+  assert.deepEqual(G.swapTargets(s).map(g => g.id), ['gp2']);
+  s = G.finalSwap(s, 'gp2');
+  assert.equal(G.giftOf(s, 'p1').id, 'gp2'); assert.equal(G.giftOf(s, 'p2').id, 'gp1');
+  assert.equal(s.phase, 'done');
+});
+test('cannot steal or open during final swap', () => {
+  const s = G.openGift(G.openGift(started(2), 'gp1'), 'gp2');
+  assert.equal(G.canSteal(s, 'gp2'), false);
+  assert.throws(() => G.stealGift(s, 'gp2'));
+});
+test('final swap off ends the game', () => {
+  const s = G.openGift(G.openGift(started(2, { finalSwap: false }), 'gp1'), 'gp2');
+  assert.equal(s.phase, 'done');
+});
+test('final swap with all others locked', () => {
+  let s = started(2, { lockAfter: 1 }); s = G.openGift(s, 'gp1');
+  s = G.stealGift(s, 'gp1');
+  s = G.openGift(s, 'gp2');
+  assert.deepEqual(G.swapTargets(s), []); assert.equal(s.phase, 'done');
+});
+test('final swap rejects a locked gift', () => {
+  let s = started(3, { lockAfter: 1 }); s = G.openGift(s, 'gp1');
+  s = G.stealGift(s, 'gp1');            // p2:gp1 locked, p1 active
+  s = G.openGift(s, 'gp2');             // p1:gp2, p3 active
+  s = G.openGift(s, 'gp3');             // final swap
+  assert.equal(s.phase, 'finalSwap');
+  assert.throws(() => G.finalSwap(s, 'gp1'));
+});
+test('finalSwap(null) keeps gifts', () => {
+  let s = G.openGift(G.openGift(started(2), 'gp1'), 'gp2');
+  s = G.finalSwap(s, null); assert.equal(G.giftOf(s, 'p1').id, 'gp1'); assert.equal(s.phase, 'done');
+});
+test('skip moves active player to the end', () => {
+  const s = G.skipPlayer(started(3));
+  assert.deepEqual(s.order, ['p2', 'p3', 'p1']); assert.equal(s.activeId, 'p2');
+});
+test('cannot skip mid-chain or last player', () => {
+  const s = G.stealGift(G.openGift(started(3), 'gp1'), 'gp1'); assert.equal(G.canSkip(s), false);
+  const t = G.openGift(G.openGift(started(3), 'gp1'), 'gp2'); assert.equal(G.canSkip(t), false);
+  assert.throws(() => G.skipPlayer(t));
+});
+test('results and slackText name winner, gift and giver', () => {
+  let s = started(2, {}, { p1: 'Mug' });
+  s = G.finalSwap(G.openGift(G.openGift(s, 'gp1'), 'gp2'), null);
+  const r = G.results(s);
+  assert.deepEqual(r[0], { playerId: 'p1', playerName: 'A', giftId: 'gp1', giftName: 'Mug', number: 1, giverName: 'A' });
+  assert.equal(G.slackText(s), 'White elephant results\nA got Mug (from A)\nB got Gift #2 (from B)');
+});
