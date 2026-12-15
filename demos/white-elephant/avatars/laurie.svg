@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="190 50 420 420" width="240" height="240">
+  <!-- Laurie, drawn to match the design team's illustration style: flat fills, thick dark outlines. -->
+  <rect x="190" y="50" width="420" height="420" fill="#f4f4f4"/>
+  <g stroke="#222" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- cardigan -->
+    <path d="M226 472 C232 444 280 428 336 418 L464 418 C520 428 568 444 574 472 Z" fill="#3c3c3f"/>
+    <!-- long wavy hair, falling over the shoulders -->
+    <path d="M400 110 C318 108 278 158 278 232 C278 288 298 318 284 356 C270 394 290 424 276 452 C272 462 268 468 266 472 L358 472 C352 452 352 432 360 414 L440 414 C448 432 448 452 442 472 L534 472 C532 468 528 462 524 452 C510 424 530 394 516 356 C502 318 522 288 522 232 C522 158 482 108 400 110 Z" fill="#7a5034"/>
+    <!-- rust top -->
+    <path d="M356 418 C368 446 432 446 444 418 L462 472 L338 472 Z" fill="#b5644a"/>
+    <!-- neck -->
+    <path d="M374 360 L374 422 C388 436 412 436 426 422 L426 360 Z" fill="#e9b493"/>
+    <!-- face -->
+    <path d="M320 216 C314 302 340 368 400 394 C460 368 486 302 480 216 C470 170 330 170 320 216 Z" fill="#f4c8a8"/>
+    <!-- hair over the forehead, parted on her right and swept across -->
+    <path d="M400 112 C336 112 312 162 314 240 C328 214 350 196 376 190 C410 206 452 226 486 256 C490 168 462 112 400 112 Z" fill="#7a5034"/>
+  </g>
+  <!-- lighter, sun-caught ends -->
+  <g fill="#b98450">
+    <path d="M284 430 C282 446 276 460 270 472 L304 472 C300 456 300 440 304 424 C296 426 290 428 284 430 Z"/>
+    <path d="M516 430 C518 446 524 460 530 472 L496 472 C500 456 500 440 496 424 C504 426 510 428 516 430 Z"/>
+    <path d="M322 440 C326 456 332 466 340 472 L354 472 C350 456 350 440 354 424 C342 426 330 432 322 440 Z"/>
+    <path d="M478 440 C474 456 468 466 460 472 L446 472 C450 456 450 440 446 424 C458 426 470 432 478 440 Z"/>
+  </g>
+  <!-- waves in the hair -->
+  <g fill="none" stroke="#222" stroke-width="3" stroke-linecap="round">
+    <path d="M302 262 C294 296 312 322 300 356 C292 380 304 400 298 424"/>
+    <path d="M498 262 C506 296 488 322 500 356 C508 380 496 400 502 424"/>
+    <path d="M378 192 C366 176 368 146 384 126"/>
+  </g>
+  <!-- brows and eyes -->
+  <g fill="none" stroke="#3a2a20" stroke-width="4" stroke-linecap="round">
+    <path d="M354 250 C364 242 378 242 388 248"/>
+    <path d="M412 248 C422 242 436 242 446 250"/>
+  </g>
+  <ellipse cx="371" cy="268" rx="5.5" ry="7.5" fill="#222"/>
+  <ellipse cx="429" cy="268" rx="5.5" ry="7.5" fill="#222"/>
+  <g fill="none" stroke="#222" stroke-width="3" stroke-linecap="round">
+    <!-- smile lines at the eyes -->
+    <path d="M356 276 C360 280 365 282 370 282"/>
+    <path d="M444 276 C440 280 435 282 430 282"/>
+    <!-- nose -->
+    <path d="M398 286 C394 302 392 309 400 312 C404 312 407 310 409 308"/>
+    <!-- cheeks -->
+    <path d="M352 324 C354 331 358 335 363 337"/>
+    <path d="M448 324 C446 331 442 335 437 337"/>
+  </g>
+  <!-- big smile -->
+  <path d="M362 330 C382 340 418 340 438 330 C434 358 416 368 400 368 C384 368 366 358 362 330 Z" fill="#fff" stroke="#222" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M370 345 C388 351 412 351 430 345" fill="none" stroke="#222" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

@@ -59,8 +59,60 @@
     return p ? p.name : '';
   }
 
-  function photoFor(gift) {
-    return Store.getPhoto(gift.giverId) || '';
+  // The design team, with illustrated avatars where we have one (others show their initial).
+  const TEAM = [
+    ['Stephen', 'stephen.png'], ['Harold', 'harold.png'], ['Jenn', 'jenn.png'], ['John', 'john.png'],
+    ['David M', 'david-m.png'], ['Preethi', 'preethi.png'], ['Mahad', 'mahad.png'], ['Divya', 'divya.png'],
+    ['Anni', 'anni.png'], ['Laurie', 'laurie.svg'], ['Jourdyn', 'jourdyn.png'],
+  ];
+
+  // The team entry a player's name refers to, by full name or a unique first name.
+  function teamMember(name) {
+    const n = (name || '').trim().toLowerCase();
+    if (!n) return null;
+    const exact = TEAM.find(t => t[0].toLowerCase() === n);
+    if (exact) return exact;
+    const first = n.split(/\s+/)[0];
+    const byFirst = TEAM.filter(t => t[0].toLowerCase().split(/\s+/)[0] === first);
+    return byFirst.length === 1 ? byFirst[0] : null;
+  }
+
+  function avatarFile(name) {
+    const t = teamMember(name);
+    return t ? t[1] : '';
+  }
+
+  // A round avatar for a player: their illustration, or their first initial.
+  function avatarHtml(name, size) {
+    const file = avatarFile(name);
+    const cls = 'avatar' + (size ? ' ' + size : '');
+    return file
+      ? '<img class="' + cls + '" src="avatars/' + file + '" alt="">'
+      : '<span class="' + cls + ' initial" aria-hidden="true">' + esc((name || '?').trim().charAt(0).toUpperCase()) + '</span>';
+  }
+
+  // Team members not already in the player list.
+  function teamToAdd() {
+    const have = state.players.map(p => teamMember(p.name)).filter(Boolean);
+    return TEAM.filter(t => have.indexOf(t) < 0).map(t => t[0]);
+  }
+
+  function avatarOf(id, size) {
+    return avatarHtml(nameOf(id), size);
+  }
+
+  // A gift can have up to two photos: the giver's id holds the first, id + '-2' the second.
+  function photosOf(playerId) {
+    return [Store.getPhoto(playerId), Store.getPhoto(playerId + '-2')].filter(Boolean);
+  }
+
+  function photoImgs(gift) {
+    return photosOf(gift.giverId).map(src => '<img src="' + src + '" alt="">').join('');
+  }
+
+  function photoBox(gift, extra) {
+    const n = photosOf(gift.giverId).length;
+    return '<div class="photo' + (n > 1 ? ' two' : '') + (extra ? ' ' + extra : '') + '"><div class="pics">' + photoImgs(gift) + '</div>';
   }
 
   // ---------- render ----------
@@ -90,14 +142,26 @@
 
   function renderPlayerRow(p) {
     const photo = p.hasPhoto ? Store.getPhoto(p.id) : '';
+    const photo2 = photo ? Store.getPhoto(p.id + '-2') : '';
     const err = photoErrors[p.id];
+    const second = !photo ? '' :
+      '<div class="photo-slot">' +
+        '<label class="photo-drop second' + (photo2 ? ' has-photo' : '') + '" data-slot="2" title="Choose or drop a second photo">' +
+          (photo2 ? '<img src="' + photo2 + '" alt="">' : '<span>+ 2nd photo</span>') +
+          '<input type="file" accept="image/*" data-action="photo" data-slot="2" hidden>' +
+        '</label>' +
+        (photo2 ? '<button class="remove-photo" data-action="remove-photo2" title="Remove second photo" aria-label="Remove second photo">×</button>' : '') +
+      '</div>';
     return '<li class="player' + (p.playing ? '' : ' sitting-out') + '" data-id="' + p.id + '">' +
-      '<label class="photo-drop' + (photo ? ' has-photo' : '') + '" title="Choose or drop a photo">' +
-        (photo ? '<img src="' + photo + '" alt="">' : '<span>+ Photo</span>') +
-        '<input type="file" accept="image/*" data-action="photo" hidden>' +
-      '</label>' +
+      '<div class="photos">' +
+        '<label class="photo-drop' + (photo ? ' has-photo' : '') + '" title="Choose or drop up to 2 photos">' +
+          (photo ? '<img src="' + photo + '" alt="">' : '<span>+ Photo</span>') +
+          '<input type="file" accept="image/*" data-action="photo" multiple hidden>' +
+        '</label>' + second +
+      '</div>' +
       '<div class="fields">' +
-        '<input class="name-input" type="text" value="' + esc(p.name) + '" data-field="name" aria-label="Name">' +
+        '<div class="name-row">' + avatarHtml(p.name) +
+          '<input class="name-input" type="text" value="' + esc(p.name) + '" data-field="name" aria-label="Name"></div>' +
         '<input class="gift-input" type="text" value="' + esc(p.giftName) + '" data-field="giftName" placeholder="Gift name (optional)" aria-label="Gift name">' +
         (err ? '<p class="row-error">' + esc(err) + '</p>' : '') +
       '</div>' +
@@ -112,12 +176,13 @@
     const playing = G.playingPlayers(state);
     const orderNames = state.order.map(nameOf);
     return '<div class="setup">' +
-      '<header class="setup-head"><h1>White Elephant</h1><p>Add everyone\'s name and gift photo, then shuffle and start.</p></header>' +
+      '<header class="setup-head"><h1>White Elephant</h1><p>Add everyone\'s name and gift photo (up to 2), then shuffle and start.</p></header>' +
       '<section class="card players-card">' +
         '<h2>Players <span class="count">' + playing.length + ' playing</span></h2>' +
         '<form id="add-form" class="add-form" autocomplete="off">' +
           '<input name="name" type="text" placeholder="Name" aria-label="New player name">' +
           '<button class="btn" type="submit">Add</button>' +
+          (teamToAdd().length ? '<button class="btn secondary" type="button" data-action="add-team">Add the team</button>' : '') +
         '</form>' +
         (state.players.length
           ? '<ul class="player-list">' + state.players.map(renderPlayerRow).join('') + '</ul>'
@@ -131,11 +196,12 @@
           '<label class="rule"><input type="checkbox" data-setting="finalSwap"' + (state.settings.finalSwap ? ' checked' : '') + '> Player 1 gets a final swap</label>') +
         '<h2>Turn order</h2>' +
         (orderNames.length
-          ? '<ol class="order-list">' + orderNames.map(n => '<li>' + esc(n) + '</li>').join('') + '</ol>'
+          ? '<ol class="order-list">' + orderNames.map(n => '<li>' + avatarHtml(n, 'sm') + '<span class="n">' + esc(n) + '</span></li>').join('') + '</ol>'
           : '<p class="empty">Not shuffled yet. Start will shuffle for you.</p>') +
         '<button class="btn secondary" data-action="shuffle"' + (playing.length < 2 ? ' disabled' : '') + '>' + (orderNames.length ? 'Reshuffle' : 'Shuffle order') + '</button>' +
         '<button class="btn primary big" data-action="start"' + (ready ? '' : ' disabled') + '>Start game</button>' +
         (missing ? '<p class="hint">' + esc(missing) + '</p>' : '') +
+        testGiftControls() +
       '</section>' +
     '</div>';
   }
@@ -147,7 +213,7 @@
     if (state.phase === 'round2') {
       const nextId = state.round2Order[state.round2Index + 1];
       const hasTargets = G.round2Targets(state).length > 0;
-      return '<div class="turn"><span class="round-tag">Round 2</span> ' + name + '\'s turn</div>' +
+      return '<div class="turn">' + avatarOf(state.activeId, 'lg') + '<span class="round-tag">Round 2</span> ' + name + '\'s turn</div>' +
         '<div class="sub">' + (hasTargets ? 'Swap with any unlocked gift, or keep yours.' : 'Nothing to swap for. Keep your gift.') + '</div>' +
         '<div class="banner-actions">' +
           (nextId ? '<div class="next">Up next: ' + esc(nameOf(nextId)) + '</div>' : '') +
@@ -155,7 +221,7 @@
         '</div>';
     }
     if (state.phase === 'finalSwap') {
-      return '<div class="turn">' + name + ', final swap!</div>' +
+      return '<div class="turn">' + avatarOf(state.activeId, 'lg') + name + ', final swap!</div>' +
         '<div class="sub">Trade with any unlocked gift, or keep yours.</div>' +
         '<button class="btn primary" data-action="keep">Keep my gift</button>';
     }
@@ -170,7 +236,7 @@
     // The next fresh turn, whether or not a steal chain is running now.
     const nextId = state.order[state.turnIndex + 1];
     const upNext = nextId && nextId !== state.activeId ? '<div class="next">Up next: ' + esc(nameOf(nextId)) + '</div>' : '';
-    return '<div class="turn">' + turn + '</div><div class="sub">' + sub + '</div>' + upNext;
+    return '<div class="turn">' + avatarOf(state.activeId, 'lg') + turn + '</div><div class="sub">' + sub + '</div>' + upNext;
   }
 
   function tileHtml(g) {
@@ -188,12 +254,12 @@
     }
     const mine = g.ownerId === state.activeId;
     return '<div class="tile opened' + (g.locked ? ' locked' : '') + (mine ? ' mine' : '') + '">' +
-      '<div class="photo"><img src="' + photoFor(g) + '" alt="">' +
+      photoBox(g) +
         (g.locked ? '<span class="badge lock">Locked</span>' : '') +
         '<span class="badge num">#' + g.number + '</span></div>' +
       '<div class="meta">' +
         '<div class="gift-name">' + esc(G.giftLabel(state, g)) + '</div>' +
-        '<div class="owner">' + esc(nameOf(g.ownerId)) + '</div>' +
+        '<div class="owner">' + avatarOf(g.ownerId, 'sm') + '<span>' + esc(nameOf(g.ownerId)) + '</span></div>' +
         '<div class="steals">Steals ' + g.steals + '/' + state.settings.lockAfter + '</div>' +
       '</div>' + action +
     '</div>';
@@ -210,7 +276,7 @@
       if (id === state.activeId) cls = 'now';
       else if (inRound2 ? i < state.round2Index : (i <= state.turnIndex || state.phase !== 'playing')) cls = 'done';
       const g = G.giftOf(state, id);
-      return '<li class="' + cls + '"><span class="pos">' + (i + 1) + '</span><span class="who">' + esc(nameOf(id)) + '</span>' +
+      return '<li class="' + cls + '"><span class="pos">' + (i + 1) + '</span>' + avatarOf(id, 'sm') + '<span class="who">' + esc(nameOf(id)) + '</span>' +
         (g ? '<span class="has">#' + g.number + '</span>' : '') + '</li>';
     }).join('');
     const log = state.log.slice(-3).reverse().map(l => '<li>' + esc(l) + '</li>').join('');
@@ -243,8 +309,8 @@
   function renderResults() {
     const rows = G.results(state).map(r => {
       const g = state.gifts.find(x => x.id === r.giftId);
-      return '<tr><td class="who">' + esc(r.playerName) + '</td>' +
-        '<td class="gift"><img src="' + (g ? photoFor(g) : '') + '" alt=""><span>' + esc(r.giftName) + '</span></td>' +
+      return '<tr><td class="who"><span class="who-cell">' + avatarHtml(r.playerName) + '<span>' + esc(r.playerName) + '</span></span></td>' +
+        '<td class="gift"><span class="thumbs">' + (g ? photoImgs(g) : '') + '</span><span>' + esc(r.giftName) + '</span></td>' +
         '<td class="giver">Brought by ' + esc(r.giverName) + '</td></tr>';
     }).join('');
     return '<div class="results">' +
@@ -306,7 +372,7 @@
       commit(G.openGift(state, giftId));
       showOverlay('<div class="reveal">' +
         '<p class="reveal-who">' + esc(opener) + ' opened Gift #' + g.number + '</p>' +
-        '<img src="' + photoFor(g) + '" alt="">' +
+        photoBox(g, 'reveal-photos') + '</div>' +
         '<p class="reveal-name">' + esc(G.giftLabel(state, g)) + '</p>' +
         '<button class="btn primary" data-overlay="ok" data-autofocus>Nice!</button>' +
       '</div>');
@@ -331,7 +397,7 @@
     const t = e.target;
     const row = t.closest('.player');
     if (t.dataset.action === 'photo' && row) {
-      if (t.files && t.files[0]) addPhoto(row.dataset.id, t.files[0]);
+      if (t.files && t.files.length) addPhotos(row.dataset.id, t.files, t.dataset.slot === '2' ? 2 : 1);
       return;
     }
     if (t.dataset.field && row) {
@@ -362,20 +428,33 @@
 
   // Update the names shown in the turn order and the "needs a photo" hint in place.
   function refreshSetupText() {
-    app.querySelectorAll('.order-list li').forEach((li, i) => { li.textContent = nameOf(state.order[i]); });
+    app.querySelectorAll('.order-list li').forEach((li, i) => {
+      li.innerHTML = avatarHtml(nameOf(state.order[i]), 'sm') + '<span class="n">' + esc(nameOf(state.order[i])) + '</span>';
+    });
+    app.querySelectorAll('.player').forEach(row => {
+      const av = row.querySelector('.name-row .avatar');
+      if (av) av.outerHTML = avatarHtml(nameOf(row.dataset.id));
+    });
     const hint = app.querySelector('.hint');
     if (hint) hint.textContent = missingText();
   }
 
-  function addPhoto(id, file) {
-    Store.resizeImage(file).then(dataUrl => {
-      if (!Store.setPhoto(id, dataUrl)) {
-        photoErrors[id] = 'Out of space for photos. Try a smaller one.';
-        render();
-        return;
+  // Save photos starting at the given slot (1 or 2). Choosing two files at once fills both slots.
+  function addPhotos(id, fileList, slot) {
+    const files = Array.from(fileList).slice(0, slot === 2 ? 1 : 2);
+    Promise.all(files.map(f => Store.resizeImage(f))).then(urls => {
+      for (let i = 0; i < urls.length; i++) {
+        const key = slot + i === 1 ? id : id + '-2';
+        if (!Store.setPhoto(key, urls[i])) {
+          photoErrors[id] = 'Out of space for photos. Try a smaller one.';
+          setState(state);
+          return;
+        }
+        if (key === id) state = G.updatePlayer(state, id, { hasPhoto: true });
       }
       delete photoErrors[id];
-      setState(G.updatePlayer(state, id, { hasPhoto: true }));
+      if (slot === 1) { const all = testGifts(); if (id in all) { delete all[id]; saveTestGifts(all); } }
+      setState(state);
     }).catch(() => {
       photoErrors[id] = 'That photo couldn\'t be read. Save it as JPG or PNG and try again.';
       render();
@@ -394,8 +473,8 @@
     const drop = e.target.closest('.photo-drop');
     if (!drop) return;
     e.preventDefault();
-    const file = e.dataTransfer.files && e.dataTransfer.files[0];
-    if (file) addPhoto(drop.closest('.player').dataset.id, file);
+    const files = e.dataTransfer.files;
+    if (files && files.length) addPhotos(drop.closest('.player').dataset.id, files, drop.dataset.slot === '2' ? 2 : 1);
   });
 
   app.addEventListener('click', e => {
@@ -408,8 +487,20 @@
       const id = b.closest('.player').dataset.id;
       confirmBox('Remove ' + esc(nameOf(id)) + '?', 'Remove', () => {
         Store.deletePhoto(id);
+        Store.deletePhoto(id + '-2');
         setState(G.removePlayer({ ...state, order: [] }, id));
       });
+    } else if (action === 'add-team') {
+      let next = state;
+      teamToAdd().forEach(name => { next = G.addPlayer(next, { name: name }); });
+      setState({ ...next, order: [] });
+    } else if (action === 'fill-test') {
+      fillTestGifts();
+    } else if (action === 'clear-test') {
+      clearTestGifts();
+    } else if (action === 'remove-photo2') {
+      Store.deletePhoto(b.closest('.player').dataset.id + '-2');
+      render();
     } else if (action === 'shuffle') {
       setState(G.shuffleOrder(state));
     } else if (action === 'start') {
@@ -451,7 +542,95 @@
     setState({ ...state, phase: 'setup', order: [], gifts: [], turnIndex: 0, activeId: null, blockedGiftId: null, round2Order: [], round2Index: 0, takeBack: null, log: [] });
   }
 
+  // ----- placeholder gifts for trying the game out -----
+
+  const TEST_KEY = 'we-test-gifts';
+  const TEST_GIFTS = [
+    ['🧦', 'Cozy socks', '#c0392b'], ['☕', 'Coffee mug', '#2c6e8f'], ['🕯️', 'Scented candle', '#b9770e'],
+    ['🧩', 'Puzzle', '#6c3483'], ['🪴', 'Desk plant', '#1e8449'], ['🌶️', 'Hot sauce set', '#a93226'],
+    ['🎲', 'Board game', '#1f618d'], ['📖', 'Cookbook', '#7d6608'], ['🔊', 'Tiny speaker', '#283747'],
+    ['🧣', 'Fuzzy scarf', '#943126'], ['🍫', 'Chocolate box', '#6e2c00'], ['💡', 'Mini lamp', '#b7950b'],
+    ['🧸', 'Teddy bear', '#a04000'], ['🎧', 'Headphones', '#1b4f72'], ['🍪', 'Cookie tin', '#7e5109'],
+  ];
+
+  // Players whose photo is a placeholder: { playerId: giftName set by us, or '' }.
+  function testGifts() {
+    try {
+      const all = JSON.parse(localStorage.getItem(TEST_KEY) || '{}');
+      Object.keys(all).forEach(id => { if (!state.players.some(p => p.id === id)) delete all[id]; });
+      return all;
+    } catch (e) { return {}; }
+  }
+
+  function saveTestGifts(all) {
+    if (Object.keys(all).length) localStorage.setItem(TEST_KEY, JSON.stringify(all));
+    else localStorage.removeItem(TEST_KEY);
+  }
+
+  function testGiftControls() {
+    const needPhoto = state.players.some(p => !p.hasPhoto);
+    const haveTest = Object.keys(testGifts()).length > 0;
+    if (!needPhoto && !haveTest) return '';
+    return '<div class="test-gifts">' +
+      '<span>Just trying it out?</span>' +
+      (needPhoto ? '<button class="link-btn" data-action="fill-test">Fill in placeholder gifts</button>' : '') +
+      (haveTest ? '<button class="link-btn" data-action="clear-test">Remove placeholders</button>' : '') +
+    '</div>';
+  }
+
+  function placeholderPhoto(emoji, label, color) {
+    const c = document.createElement('canvas');
+    c.width = 600; c.height = 450;
+    const x = c.getContext('2d');
+    x.fillStyle = color; x.fillRect(0, 0, 600, 450);
+    x.fillStyle = 'rgba(255,255,255,0.12)';
+    for (let i = -450; i < 600; i += 60) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i + 450, 450); x.lineTo(i + 480, 450); x.lineTo(i + 30, 0); x.fill(); }
+    x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#fff';
+    x.font = '170px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
+    x.fillText(emoji, 300, 190);
+    x.fillStyle = '#fff'; x.font = 'bold 44px system-ui, sans-serif';
+    x.fillText(label, 300, 360);
+    x.font = 'bold 22px system-ui, sans-serif'; x.fillStyle = 'rgba(255,255,255,0.75)';
+    x.fillText('PLACEHOLDER', 300, 410);
+    return c.toDataURL('image/jpeg', 0.8);
+  }
+
+  // Give every player without a photo a placeholder gift (and a gift name if they have none).
+  function fillTestGifts() {
+    const all = testGifts();
+    let next = state, k = Object.keys(all).length;
+    for (const p of state.players) {
+      if (p.hasPhoto) continue;
+      const [emoji, label, color] = TEST_GIFTS[k++ % TEST_GIFTS.length];
+      if (!Store.setPhoto(p.id, placeholderPhoto(p.giftName ? '🎁' : emoji, p.giftName || label, color))) {
+        photoErrors[p.id] = 'Out of space for photos.';
+        break;
+      }
+      all[p.id] = p.giftName ? '' : label;
+      next = G.updatePlayer(next, p.id, { hasPhoto: true, giftName: p.giftName || label });
+    }
+    saveTestGifts(all);
+    setState(next);
+  }
+
+  // Take the placeholders back out, leaving any real photos and names alone.
+  function clearTestGifts() {
+    const all = testGifts();
+    let next = { ...state, order: state.order };
+    Object.keys(all).forEach(id => {
+      const p = next.players.find(x => x.id === id);
+      Store.deletePhoto(id);
+      Store.deletePhoto(id + '-2');
+      const patch = { hasPhoto: false };
+      if (all[id] && p.giftName === all[id]) patch.giftName = '';
+      next = G.updatePlayer(next, id, patch);
+    });
+    saveTestGifts({});
+    setState(next);
+  }
+
   function deleteAll() {
+    localStorage.removeItem(TEST_KEY);
     Store.clearAll();
     history = [];
     setState(G.createState());
