@@ -63,7 +63,7 @@
   const TEAM = [
     ['Stephen', 'stephen.png'], ['Harold', 'harold.png'], ['Jenn', 'jenn.png'], ['John', 'john.png'],
     ['David M', 'david-m.png'], ['Preethi', 'preethi.png'], ['Mahad', 'mahad.png'], ['Divya', 'divya.png'],
-    ['Anni', 'anni.png'], ['Laurie', 'laurie.svg'], ['Jourdyn', 'jourdyn.png'],
+    ['Anni', 'anni.png'], ['Laurie', 'laurie.png'], ['Jourdyn', 'jourdyn.png'],
   ];
 
   // The team entry a player's name refers to, by full name or a unique first name.
